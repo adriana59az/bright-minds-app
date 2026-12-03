@@ -378,13 +378,13 @@ const G={
        {type:"choose",q:"¿Qué letra falta?",prompt:"🦊  f _ x",opts:["e","o","u"],a:"o"},
        {type:"spell",q:"Ordena las letras",say:"pig",prompt:"🐷  G I P",word:"pig"},
        {type:"spell",q:"Escucha y deletrea",say:"box",prompt:"📦",word:"box"}]},
-     {id:"g1u1p6",t:"Numbers 1–10",s:"Escucha y cuenta",sk:["L","R"],sticker:"st-star",ex:[
+     {id:"g1u1p6",t:"Numbers 1–10",s:"Escucha y cuenta",sk:["L","R","W"],sticker:"st-star",ex:[
        {type:"listen",say:"seven",q:"¿Qué número escuchaste?",opts:[{k:"7",big:1},{k:"5",big:1},{k:"9",big:1},{k:"1",big:1}],a:"7"},
-       {type:"match",q:"Une cada número con su palabra",pairs:[["3","three"],["8","eight"],["2","two"],["10","ten"]]},
-       {type:"choose",q:"How many?",prompt:"⭐ ⭐ ⭐ ⭐ ⭐",opts:["four","five","six"],a:"five"},
+       {type:"match",q:"Conecta el número con su palabra",pairs:[["1","one"],["4","four"],["6","six"],["9","nine"]]},
+       {type:"choose",q:"Count the apples",prompt:"🍎 🍎 🍎 🍎 🍎",opts:["four","five","six"],a:"five"},
        {type:"listen",say:"four",q:"¿Qué número escuchaste?",opts:[{k:"6",big:1},{k:"4",big:1},{k:"2",big:1},{k:"10",big:1}],a:"4"},
-       {type:"choose",q:"How many?",prompt:"🎈 🎈 🎈 🎈 🎈 🎈 🎈 🎈 🎈",opts:["nine","eight","ten"],a:"nine"},
-       {type:"spell",q:"Escribe el número",say:"six",prompt:"6",word:"six"}]},
+       {type:"choose",q:"Count the pencils",prompt:"✏️ ✏️ ✏️ ✏️ ✏️ ✏️ ✏️ ✏️",opts:["seven","eight","ten"],a:"eight"},
+       {type:"spell",q:"Count the fish and write the number",say:"",prompt:"🐟 🐟 🐟",word:"three"}]},
      {id:"g1u1p7",t:"Numbers 11–20",s:"Números más grandes",sk:["L","R"],sticker:"st-ball",ex:[
        {type:"listen",say:"fifteen",q:"¿Qué número escuchaste?",opts:[{k:"15",big:1},{k:"50",big:1},{k:"5",big:1}],a:"15"},
        {type:"match",q:"Une cada número con su palabra",pairs:[["11","eleven"],["12","twelve"],["16","sixteen"],["20","twenty"]]},
@@ -450,6 +450,8 @@ const save=()=>{try{localStorage.setItem("bmh-demo",JSON.stringify(state))}catch
 const $=s=>document.querySelector(s);
 const el=(tag,attrs={},html="")=>{const e=document.createElement(tag);for(const k in attrs){if(k==="on")for(const ev in attrs.on)e.addEventListener(ev,attrs.on[ev]);else e.setAttribute(k,attrs[k]);}if(html)e.innerHTML=html;return e;};
 const SK={L:"Listening",S:"Speaking",R:"Reading",W:"Writing"};
+/* Revolver: Fisher-Yates. Las respuestas nunca salen en el orden en que están escritas. */
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 
 /* ---------------- Roles ---------------- */
 document.querySelectorAll(".roles button").forEach(b=>b.addEventListener("click",()=>{
@@ -523,8 +525,7 @@ function renderEx(){
     if(isSpell){ex.words=ex.word.split("");ex.a=ex.word;}
     const out=el("div",{class:"chips answer"+(isSpell?" letters":""),"aria-label":isSpell?"Tu palabra":"Tu oración"}),bank=el("div",{class:"chips"+(isSpell?" letters":"")});
     const picked=[];
-    const shuffled=[...ex.words].sort(()=>Math.random()-.5);
-    if(shuffled.join(" ")===ex.words.join(" "))shuffled.reverse();
+    let shuffled;do{shuffled=shuffle(ex.words);}while(ex.words.length>1&&shuffled.join(" ")===ex.words.join(" "));
     shuffled.forEach(w=>{const c=el("button",{class:"chip"},w);
       c.addEventListener("click",()=>{if(checked)return;c.classList.add("used");const o=el("button",{class:"chip"},w);
         o.addEventListener("click",()=>{if(checked)return;o.remove();c.classList.remove("used");picked.splice(picked.indexOf(o),1);upd();});
@@ -535,8 +536,9 @@ function renderEx(){
   if(ex.type==="match"){
     const pairs=el("div",{class:"pairs"}),a=el("div",{class:"col"}),b=el("div",{class:"col"});
     let selA=null,found=0;
-    const rights=[...ex.pairs].sort(()=>Math.random()-.5);
-    ex.pairs.forEach(([l])=>{const x=el("button",{class:"opt","data-k":l},ex.small?l:`<span class="big" style="font-size:30px">${l}</span>`);
+    const lefts=shuffle(ex.pairs);
+    let rights;do{rights=shuffle(ex.pairs);}while(rights.some((p,i)=>p[0]===lefts[i][0]));
+    lefts.forEach(([l])=>{const x=el("button",{class:"opt","data-k":l},ex.small?l:`<span class="big" style="font-size:30px">${l}</span>`);
       x.addEventListener("click",()=>{if(x.classList.contains("ok"))return;a.querySelectorAll(".opt").forEach(o=>o.setAttribute("aria-pressed",o===x));selA=x;});a.append(x);});
     rights.forEach(([l,r])=>{const y=el("button",{class:"opt"},r);
       y.addEventListener("click",()=>{if(!selA||y.classList.contains("ok"))return;
@@ -562,9 +564,13 @@ function renderEx(){
   }
   B.append(wrap);
 }
+let lastPos=-1;
 function options(list){
   const box=el("div",{class:"opts"});
-  list.forEach(o=>{const b=el("button",{class:"opt","aria-pressed":"false"},o.html);b.dataset.k=o.k;
+  const ex=L.ex[idx];
+  let order;do{order=shuffle(list);}while(list.length>2&&order.findIndex(o=>o.k===ex.a)===lastPos);
+  lastPos=order.findIndex(o=>o.k===ex.a);
+  order.forEach(o=>{const b=el("button",{class:"opt","aria-pressed":"false"},o.html);b.dataset.k=o.k;
     b.addEventListener("click",()=>{if(checked)return;box.querySelectorAll(".opt").forEach(x=>x.setAttribute("aria-pressed",x===b));ans=o.k;setReady(true);});box.append(b);});
   return box;
 }
