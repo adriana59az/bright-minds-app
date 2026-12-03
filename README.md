@@ -27,6 +27,7 @@ La vista 3D necesita que la página esté publicada (GitHub Pages). Si abres `de
 - [x] Página de inicio con alta por código (maestra → papá → alumno con clave de dibujos)
 - [x] Mundo de aventura: islas por unidad, camino de niveles, sonidos y confeti
 - [x] Mundo 3D tipo maqueta (Three.js) con vista sencilla para equipos lentos
+- [x] Isla 3D animada en la página de inicio
 - [ ] Validación con papás y directores
 - [ ] Legal y fiscal (figura, pacto de socias, marca, aviso de privacidad)
 - [ ] MVP con cuentas, pagos y avance real
