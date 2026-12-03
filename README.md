@@ -7,11 +7,11 @@ Plataforma de inglés para practicar en casa (primaria, 1.º a 6.º), basada en 
 | Carpeta | Contenido |
 |---|---|
 | `demo/` | Demo navegable (`index.html`): vista de alumno, papá o mamá y maestra |
-| `docs/` | Plan y previos, tracker de seguimiento y programa curricular |
+| `index.html` | Redirige a la demo, para que la liga principal del sitio funcione |
 
 ## Ver la demo
 
-Abre `demo/index.html` en Chrome. Para publicarla gratis: **Settings → Pages → Branch: main → carpeta `/ (root)`** y entra a `https://adriana59az.github.io/bright-minds-app/demo/`.
+Abre `demo/index.html` en Chrome. Para publicarla gratis: **Settings → Pages → Branch: main → carpeta `/ (root)`** y entra a `https://adriana59az.github.io/bright-minds-app/`.
 
 ## Estado
 
@@ -23,5 +23,5 @@ Abre `demo/index.html` en Chrome. Para publicarla gratis: **Settings → Pages �
 
 ## Notas
 
-- Los workbooks no se suben al repo público: contienen material con derechos.
+- El repo es público: aquí solo va la demo. Los workbooks, el plan de negocio y el tracker se quedan en Drive.
 - Contenido © Bright Minds Tutoring Services.
