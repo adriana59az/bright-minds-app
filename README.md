@@ -8,6 +8,8 @@ Plataforma de inglés para practicar en casa (primaria, 1.º a 6.º), basada en 
 |---|---|
 | `demo/` | Demo navegable (`index.html`): vista de alumno, papá o mamá y maestra |
 | `index.html` | Redirige a la demo, para que la liga principal del sitio funcione |
+| `CLAUDE.md` | Reglas del proyecto para Claude Code |
+| `tests/` | Prueba que juega todas las páginas |
 
 ## Ver la demo
 
