@@ -70,7 +70,7 @@ main{max-width:1080px;margin:0 auto;padding:28px 20px 80px}
 .page:hover:not([disabled]){transform:rotate(-2deg) translateY(-2px)}
 .page .pt{font-family:"Baloo 2",system-ui,sans-serif;font-weight:600;font-size:17px;display:block}
 .page .ps{font-size:13px;color:var(--muted)}
-.page .skills{display:flex;gap:4px;margin-top:8px}
+.page .skills{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
 .page .skills em{font-style:normal;font-size:11px;font-weight:700;padding:0 6px;border-radius:4px;background:var(--soft)}
 .page[disabled]{opacity:.45;cursor:not-allowed;border-style:dashed}
 .page .stk{position:absolute;right:-12px;top:-14px;width:46px;height:46px}
@@ -107,6 +107,7 @@ main{max-width:1080px;margin:0 auto;padding:28px 20px 80px}
 .answer{border-bottom:3px solid var(--ink);padding:6px 0 10px;margin-bottom:18px}
 .chip{border:2px solid var(--ink);background:#fff;border-radius:10px;padding:6px 14px;font-weight:700;font-size:19px}
 .chip.used{visibility:hidden}
+.letters .chip{min-width:52px;font-family:"Baloo 2",system-ui,sans-serif;font-size:26px;font-weight:800;text-align:center;padding:4px 10px}
 .pairs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .pairs .col{display:grid;gap:10px}
 .mic{width:110px;height:110px;border-radius:50%;border:3px solid var(--ink);background:var(--coral);color:#fff;display:grid;place-items:center;margin:8px auto 12px;box-shadow:4px 4px 0 var(--ink)}
@@ -326,6 +327,11 @@ select{font:inherit;border:2px solid var(--ink);border-radius:10px;padding:8px 1
   <symbol id="st-book" viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" fill="#fff" stroke="#1E2A5A" stroke-width="3"/><path d="M14 20q8-4 16 1v22q-8-5-16-1zM46 20q-8-4-16 1v22q8-5 16-1z" fill="#2F9E62" stroke="#1E2A5A" stroke-width="2.5" stroke-linejoin="round"/></symbol>
   <symbol id="st-ball" viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" fill="#fff" stroke="#1E2A5A" stroke-width="3"/><circle cx="30" cy="30" r="14" fill="#3E95D8" stroke="#1E2A5A" stroke-width="2.5"/><path d="M16 30h28M30 16c-6 8-6 20 0 28M30 16c6 8 6 20 0 28" fill="none" stroke="#fff" stroke-width="2"/></symbol>
   <symbol id="st-sun" viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" fill="#fff" stroke="#1E2A5A" stroke-width="3"/><circle cx="30" cy="30" r="9" fill="#FFC93C" stroke="#1E2A5A" stroke-width="2.5"/><g stroke="#1E2A5A" stroke-width="2.5" stroke-linecap="round"><path d="M30 12v6M30 42v6M12 30h6M42 30h6M17 17l4 4M39 39l4 4M43 17l-4 4M21 39l-4 4"/></g></symbol>
+  <symbol id="st-moon" viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" fill="#fff" stroke="#1E2A5A" stroke-width="3"/><path d="M34 14a16 16 0 1 0 12 26 13 13 0 0 1-12-26z" fill="#7E57C2" stroke="#1E2A5A" stroke-width="2.5" stroke-linejoin="round"/></symbol>
+  <symbol id="st-cal" viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" fill="#fff" stroke="#1E2A5A" stroke-width="3"/><rect x="16" y="18" width="28" height="26" rx="4" fill="#fff" stroke="#1E2A5A" stroke-width="2.5"/><path d="M16 26h28" stroke="#1E2A5A" stroke-width="2.5"/><rect x="16" y="18" width="28" height="8" fill="#EF5B7F" stroke="#1E2A5A" stroke-width="2.5"/><path d="M23 14v7M37 14v7" stroke="#1E2A5A" stroke-width="2.5" stroke-linecap="round"/><circle cx="30" cy="35" r="4" fill="#FFC93C"/></symbol>
+  <symbol id="st-abc" viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" fill="#fff" stroke="#1E2A5A" stroke-width="3"/><text x="30" y="38" text-anchor="middle" font-family="Baloo 2,system-ui,sans-serif" font-weight="800" font-size="20" fill="#3E95D8">ABC</text></symbol>
+  <symbol id="st-bee" viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" fill="#fff" stroke="#1E2A5A" stroke-width="3"/><ellipse cx="24" cy="21" rx="6" ry="8" fill="#DDEEFB" stroke="#1E2A5A" stroke-width="2"/><ellipse cx="36" cy="21" rx="6" ry="8" fill="#DDEEFB" stroke="#1E2A5A" stroke-width="2"/><ellipse cx="30" cy="34" rx="12" ry="9" fill="#FFC93C" stroke="#1E2A5A" stroke-width="2.5"/><path d="M26 26v16M33 26v16" stroke="#1E2A5A" stroke-width="3"/></symbol>
+  <symbol id="st-trophy" viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" fill="#fff" stroke="#1E2A5A" stroke-width="3"/><path d="M21 15h18v8a9 9 0 0 1-18 0z" fill="#FFC93C" stroke="#1E2A5A" stroke-width="2.5"/><path d="M21 18h-5a5 5 0 0 0 6 7M39 18h5a5 5 0 0 1-6 7" fill="none" stroke="#1E2A5A" stroke-width="2.5"/><path d="M30 32v6M23 44h14v-3a3 3 0 0 0-3-3h-8a3 3 0 0 0-3 3z" fill="#FFC93C" stroke="#1E2A5A" stroke-width="2.5"/></symbol>
   <!-- momentos del día -->
   <symbol id="t-morning" viewBox="0 0 80 60"><rect width="80" height="60" rx="8" fill="#FFE9B0"/><path d="M0 46h80v14H0z" fill="#2F9E62"/><circle cx="40" cy="46" r="14" fill="#FFC93C" stroke="#1E2A5A" stroke-width="2.5"/></symbol>
   <symbol id="t-afternoon" viewBox="0 0 80 60"><rect width="80" height="60" rx="8" fill="#BFE0F7"/><path d="M0 46h80v14H0z" fill="#2F9E62"/><circle cx="40" cy="20" r="12" fill="#FFC93C" stroke="#1E2A5A" stroke-width="2.5"/></symbol>
@@ -337,20 +343,67 @@ select{font:inherit;border:2px solid var(--ink);border-radius:10px;padding:8px 1
 const STICKERS=["st-star","st-heart","st-rain","st-book","st-ball","st-sun"];
 const G={
  1:{title:"Discovering English",level:"Pre-A1 inicial",units:[
-   {t:"Hello, English!",w:"Saludos, despedidas, números 1–20",pages:[
+   {t:"Hello, English!",w:"Saludos, despedidas, días, abecedario, deletrear y números 1–20",pages:[
      {id:"g1u1p1",t:"Good morning!",s:"Saludos del día",sk:["L","S"],sticker:"st-sun",ex:[
        {type:"listen",say:"Good morning",q:"¿Qué escuchaste?",opts:[{k:"Good morning",img:"t-morning"},{k:"Good afternoon",img:"t-afternoon"},{k:"Good evening",img:"t-evening"}],a:"Good morning"},
+       {type:"choose",q:"¿Cuál también es un saludo?",prompt:"Hello!",opts:["Hi!","Goodbye!","Thank you."],a:"Hi!"},
+       {type:"listen",say:"Good afternoon",q:"¿Qué escuchaste?",opts:[{k:"Good morning",img:"t-morning"},{k:"Good afternoon",img:"t-afternoon"},{k:"Good evening",img:"t-evening"}],a:"Good afternoon"},
        {type:"choose",q:"Elige la respuesta",prompt:"How are you?",opts:["I'm fine, thank you.","My name is Ana.","Goodbye!"],a:"I'm fine, thank you."},
        {type:"listen",say:"Good evening",q:"¿Qué escuchaste?",opts:[{k:"Good morning",img:"t-morning"},{k:"Good afternoon",img:"t-afternoon"},{k:"Good evening",img:"t-evening"}],a:"Good evening"},
        {type:"speak",q:"Dilo en voz alta",phrase:"Hello! How are you?"}]},
-     {id:"g1u1p2",t:"Numbers 1–10",s:"Escucha y cuenta",sk:["L","R"],sticker:"st-star",ex:[
+     {id:"g1u1p2",t:"Bye-bye!",s:"Despedidas",sk:["L","S"],sticker:"st-moon",ex:[
+       {type:"listen",say:"Good night",q:"¿Qué escuchaste?",opts:[{k:"Good night",img:"t-evening"},{k:"Good morning",img:"t-morning"},{k:"Good afternoon",img:"t-afternoon"}],a:"Good night"},
+       {type:"choose",q:"Ya te vas a dormir. ¿Qué dices?",prompt:"🛏️ 🌙",opts:["Good night!","Good morning!","Hello!"],a:"Good night!"},
+       {type:"choose",q:"Mañana ves otra vez a tu amiga. ¿Qué le dices?",prompt:"👋 🎒",opts:["See you tomorrow!","How are you?","Good afternoon!"],a:"See you tomorrow!"},
+       {type:"match",q:"Termina la rima",pairs:[["See you later…","alligator!"],["In a while…","crocodile!"],["Bye-bye…","butterfly!"]],small:true},
+       {type:"listen",say:"Have a nice day",q:"¿Qué escuchaste?",opts:[{k:"Have a nice day"},{k:"Take care"},{k:"See you later"}],a:"Have a nice day"},
+       {type:"speak",q:"Dilo en voz alta",phrase:"See you tomorrow!"}]},
+     {id:"g1u1p3",t:"Days of the week",s:"Los días en inglés",sk:["R","L"],sticker:"st-cal",ex:[
+       {type:"match",q:"Une cada día con su nombre en español",pairs:[["Monday","lunes"],["Wednesday","miércoles"],["Friday","viernes"],["Sunday","domingo"]],small:true},
+       {type:"listen",say:"Tuesday",q:"¿Qué día escuchaste?",opts:[{k:"Tuesday"},{k:"Thursday"},{k:"Saturday"}],a:"Tuesday"},
+       {type:"choose",q:"¿Qué día sigue?",prompt:"Monday, Tuesday, ___",opts:["Wednesday","Friday","Sunday"],a:"Wednesday"},
+       {type:"listen",say:"Saturday",q:"¿Qué día escuchaste?",opts:[{k:"Sunday"},{k:"Saturday"},{k:"Thursday"}],a:"Saturday"},
+       {type:"order",q:"Ordena la oración",words:["Today","is","Monday."],a:"Today is Monday."}]},
+     {id:"g1u1p4",t:"The alphabet",s:"Letras y sus sonidos",sk:["L","R"],sticker:"st-abc",ex:[
+       {type:"listen",say:"B",q:"¿Qué letra escuchaste?",opts:[{k:"B",big:1},{k:"D",big:1},{k:"P",big:1}],a:"B"},
+       {type:"choose",q:"¿Con qué letra empieza?",prompt:"🎩  _at",opts:["h","c","b"],a:"h"},
+       {type:"listen",say:"G",q:"¿Qué letra escuchaste?",opts:[{k:"J",big:1},{k:"G",big:1},{k:"Z",big:1}],a:"G"},
+       {type:"choose",q:"¿Con qué letra empieza?",prompt:"🔔  _ell",opts:["b","t","s"],a:"b"},
+       {type:"match",q:"Une cada letra con su animal",pairs:[["A","alligator"],["E","elephant"],["L","lion"],["Z","zebra"]]},
+       {type:"listen",say:"E",q:"¿Qué letra escuchaste?",opts:[{k:"I",big:1},{k:"A",big:1},{k:"E",big:1}],a:"E"}]},
+     {id:"g1u1p5",t:"Spelling bee",s:"Deletrea palabras",sk:["W","L"],sticker:"st-bee",ex:[
+       {type:"spell",q:"Escucha y deletrea",say:"cat",prompt:"🐱",word:"cat"},
+       {type:"choose",q:"¿Qué letra falta?",prompt:"🐶  d _ g",opts:["o","a","i"],a:"o"},
+       {type:"spell",q:"Escucha y deletrea",say:"fish",prompt:"🐟",word:"fish"},
+       {type:"choose",q:"¿Qué letra falta?",prompt:"🦊  f _ x",opts:["e","o","u"],a:"o"},
+       {type:"spell",q:"Ordena las letras",say:"pig",prompt:"🐷  G I P",word:"pig"},
+       {type:"spell",q:"Escucha y deletrea",say:"box",prompt:"📦",word:"box"}]},
+     {id:"g1u1p6",t:"Numbers 1–10",s:"Escucha y cuenta",sk:["L","R"],sticker:"st-star",ex:[
        {type:"listen",say:"seven",q:"¿Qué número escuchaste?",opts:[{k:"7",big:1},{k:"5",big:1},{k:"9",big:1},{k:"1",big:1}],a:"7"},
        {type:"match",q:"Une cada número con su palabra",pairs:[["3","three"],["8","eight"],["2","two"],["10","ten"]]},
-       {type:"listen",say:"four",q:"¿Qué número escuchaste?",opts:[{k:"6",big:1},{k:"4",big:1},{k:"2",big:1},{k:"10",big:1}],a:"4"}]},
-     {id:"g1u1p3",t:"My name is…",s:"Preséntate",sk:["W","S"],sticker:"st-heart",ex:[
+       {type:"choose",q:"How many?",prompt:"⭐ ⭐ ⭐ ⭐ ⭐",opts:["four","five","six"],a:"five"},
+       {type:"listen",say:"four",q:"¿Qué número escuchaste?",opts:[{k:"6",big:1},{k:"4",big:1},{k:"2",big:1},{k:"10",big:1}],a:"4"},
+       {type:"choose",q:"How many?",prompt:"🎈 🎈 🎈 🎈 🎈 🎈 🎈 🎈 🎈",opts:["nine","eight","ten"],a:"nine"},
+       {type:"spell",q:"Escribe el número",say:"six",prompt:"6",word:"six"}]},
+     {id:"g1u1p7",t:"Numbers 11–20",s:"Números más grandes",sk:["L","R"],sticker:"st-ball",ex:[
+       {type:"listen",say:"fifteen",q:"¿Qué número escuchaste?",opts:[{k:"15",big:1},{k:"50",big:1},{k:"5",big:1}],a:"15"},
+       {type:"match",q:"Une cada número con su palabra",pairs:[["11","eleven"],["12","twelve"],["16","sixteen"],["20","twenty"]]},
+       {type:"listen",say:"thirteen",q:"¿Qué número escuchaste?",opts:[{k:"30",big:1},{k:"13",big:1},{k:"3",big:1}],a:"13"},
+       {type:"choose",q:"¿Qué número sigue?",prompt:"seventeen, eighteen, ___",opts:["nineteen","twenty","sixteen"],a:"nineteen"},
+       {type:"listen",say:"twenty",q:"¿Qué número escuchaste?",opts:[{k:"12",big:1},{k:"2",big:1},{k:"20",big:1}],a:"20"}]},
+     {id:"g1u1p8",t:"My name is…",s:"Preséntate",sk:["W","S"],sticker:"st-heart",ex:[
+       {type:"choose",q:"Elige la respuesta",prompt:"What's your name?",opts:["My name is Sofi.","I'm fine.","Good night!"],a:"My name is Sofi."},
        {type:"order",q:"Ordena la oración",words:["My","name","is","Ana."],a:"My name is Ana."},
        {type:"order",q:"Ordena la pregunta",words:["What's","your","name?"],a:"What's your name?"},
-       {type:"speak",q:"Dilo en voz alta",phrase:"My name is Sofi."}]}]},
+       {type:"spell",q:"Deletrea el nombre",say:"Tom. T, O, M.",prompt:"👦",word:"Tom"},
+       {type:"speak",q:"Dilo en voz alta",phrase:"Hello! My name is Sofi."}]},
+     {id:"g1u1p9",t:"Show what you know",s:"Repaso de la unidad",sk:["L","S","R","W"],sticker:"st-trophy",ex:[
+       {type:"listen",say:"Good afternoon",q:"¿Qué escuchaste?",opts:[{k:"Good morning",img:"t-morning"},{k:"Good afternoon",img:"t-afternoon"},{k:"Good evening",img:"t-evening"}],a:"Good afternoon"},
+       {type:"choose",q:"Elige la despedida",prompt:"👋",opts:["Take care!","Good morning!","How are you?"],a:"Take care!"},
+       {type:"choose",q:"¿Qué día sigue?",prompt:"Friday, Saturday, ___",opts:["Sunday","Monday","Thursday"],a:"Sunday"},
+       {type:"listen",say:"eighteen",q:"¿Qué número escuchaste?",opts:[{k:"8",big:1},{k:"18",big:1},{k:"80",big:1}],a:"18"},
+       {type:"spell",q:"Escucha y deletrea",say:"dog",prompt:"🐶",word:"dog"},
+       {type:"speak",q:"Dilo en voz alta",phrase:"Good morning! My name is Sofi."}]}]},
    {t:"My classroom",w:"Colores, útiles escolares, Stand up / Sit down",pages:[
      {id:"g1u2p1",t:"Colors",s:"Los colores del arcoíris",sk:["L","R"],sticker:"st-rain",ex:[
        {type:"listen",say:"yellow",q:"Toca el color que escuchaste",opts:[{k:"yellow",sw:"#FFC93C"},{k:"blue",sw:"#3E95D8"},{k:"red",sw:"#E53E3E"},{k:"green",sw:"#2F9E62"}],a:"yellow"},
@@ -443,7 +496,7 @@ function openLesson(p){L=p;idx=0;lastFocus=document.activeElement;$("#player").c
 function closeLesson(){$("#player").classList.remove("on");try{speechSynthesis.cancel()}catch(e){};L=null;renderKid();if(lastFocus)lastFocus.focus();}
 $("#p-close").addEventListener("click",closeLesson);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&L)closeLesson();});
-const KIND={listen:"Listening",choose:"Reading",match:"Reading",order:"Writing",speak:"Speaking"};
+const KIND={listen:"Listening",choose:"Reading",match:"Reading",order:"Writing",spell:"Writing",speak:"Speaking"};
 
 function setReady(v){$("#p-check").disabled=!v;}
 function renderEx(){
@@ -461,8 +514,14 @@ function renderEx(){
     setTimeout(()=>speak(ex.say),300);
   }
   if(ex.type==="choose"){wrap.append(el("div",{class:"prompt"},ex.prompt));wrap.append(options(ex.opts.map(o=>({k:o,html:o}))));}
-  if(ex.type==="order"){
-    const out=el("div",{class:"chips answer","aria-label":"Tu oración"}),bank=el("div",{class:"chips"});
+  if(ex.type==="spell"){
+    wrap.append(el("div",{class:"prompt"},ex.prompt));
+    if(ex.say){wrap.append(el("button",{class:"listen",on:{click:()=>speak(ex.say)}},"Escuchar"));setTimeout(()=>speak(ex.say),300);}
+  }
+  if(ex.type==="order"||ex.type==="spell"){
+    const isSpell=ex.type==="spell";
+    if(isSpell){ex.words=ex.word.split("");ex.a=ex.word;}
+    const out=el("div",{class:"chips answer"+(isSpell?" letters":""),"aria-label":isSpell?"Tu palabra":"Tu oración"}),bank=el("div",{class:"chips"+(isSpell?" letters":"")});
     const picked=[];
     const shuffled=[...ex.words].sort(()=>Math.random()-.5);
     if(shuffled.join(" ")===ex.words.join(" "))shuffled.reverse();
@@ -470,14 +529,14 @@ function renderEx(){
       c.addEventListener("click",()=>{if(checked)return;c.classList.add("used");const o=el("button",{class:"chip"},w);
         o.addEventListener("click",()=>{if(checked)return;o.remove();c.classList.remove("used");picked.splice(picked.indexOf(o),1);upd();});
         out.append(o);picked.push(o);upd();});bank.append(c);});
-    function upd(){ans=picked.map(p=>p.textContent).join(" ");setReady(picked.length===ex.words.length);}
+    function upd(){ans=picked.map(p=>p.textContent).join(isSpell?"":" ");setReady(picked.length===ex.words.length);}
     wrap.append(out,bank);
   }
   if(ex.type==="match"){
     const pairs=el("div",{class:"pairs"}),a=el("div",{class:"col"}),b=el("div",{class:"col"});
     let selA=null,found=0;
     const rights=[...ex.pairs].sort(()=>Math.random()-.5);
-    ex.pairs.forEach(([l])=>{const x=el("button",{class:"opt","data-k":l},`<span class="big" style="font-size:30px">${l}</span>`);
+    ex.pairs.forEach(([l])=>{const x=el("button",{class:"opt","data-k":l},ex.small?l:`<span class="big" style="font-size:30px">${l}</span>`);
       x.addEventListener("click",()=>{if(x.classList.contains("ok"))return;a.querySelectorAll(".opt").forEach(o=>o.setAttribute("aria-pressed",o===x));selA=x;});a.append(x);});
     rights.forEach(([l,r])=>{const y=el("button",{class:"opt"},r);
       y.addEventListener("click",()=>{if(!selA||y.classList.contains("ok"))return;

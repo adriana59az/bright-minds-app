@@ -15,10 +15,10 @@ Abre `demo/index.html` en Chrome. Para publicarla gratis: **Settings → Pages �
 
 ## Estado
 
-- [x] Demo de interfaz (8 páginas jugables en 1.º, 3.º y 6.º)
+- [x] Demo de interfaz (vistas de alumno, papá o mamá y maestra)
+- [x] Unidad 1 de 1.º completa: 9 páginas basadas en el workbook
 - [ ] Validación con papás y directores
 - [ ] Legal y fiscal (figura, pacto de socias, marca, aviso de privacidad)
-- [ ] Digitalizar unidad piloto completa de 1.º
 - [ ] MVP con cuentas, pagos y avance real
 
 ## Notas
