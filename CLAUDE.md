@@ -29,6 +29,7 @@ Tipos de ejercicio: `listen` (escuchar y elegir), `choose` (elegir), `match` (un
 - **No uses logos ni marcas de Cambridge.** Se puede decir "alineado al MCER" y "prepara para A2 Key for Schools".
 - Ni personajes ni marcas conocidas: la mascota es **Bri**, un lápiz propio.
 - **Las respuestas siempre van revueltas**: la correcta no puede quedar en la misma posición en dos preguntas seguidas, y en `match` ningún par puede quedar en el mismo renglón. Esto ya lo hace el reproductor; no pongas las opciones en un orden fijo esperando que se vean así.
+- Cada página lleva **mínimo 10 ejercicios**, mezclando los tipos que van con sus habilidades.
 - Cada página nueva lleva su estampa (`sticker`). Si es nueva, se dibuja como `<symbol id="st-...">` en el SVG del final del archivo, con el mismo estilo: círculo blanco con borde tinta.
 - Cada unidad cierra con una página de repaso **"Show what you know"** que practica las 4 habilidades.
 - Vocabulario: usa la lista A2 Key de Cambridge y el reparto por grado del programa curricular.
