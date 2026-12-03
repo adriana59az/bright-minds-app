@@ -103,6 +103,7 @@ main{max-width:1080px;margin:0 auto;padding:28px 20px 80px}
 .opt.ok{background:#DDF3E6;border-color:var(--grass)}
 .opt.bad{background:#FCE1E8;border-color:var(--coral)}
 .swatch{width:54px;height:54px;border-radius:50%;border:2px solid var(--ink)}
+.emo{font-size:52px;line-height:1}
 .big{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:44px;line-height:1}
 .chips{display:flex;flex-wrap:wrap;gap:10px;min-height:56px}
 .answer{border-bottom:3px solid var(--ink);padding:6px 0 10px;margin-bottom:18px}
@@ -531,6 +532,13 @@ select{font:inherit;border:2px solid var(--ink);border-radius:10px;padding:8px 1
   <symbol id="st-bee" viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" fill="#fff" stroke="#1E2A5A" stroke-width="3"/><ellipse cx="24" cy="21" rx="6" ry="8" fill="#DDEEFB" stroke="#1E2A5A" stroke-width="2"/><ellipse cx="36" cy="21" rx="6" ry="8" fill="#DDEEFB" stroke="#1E2A5A" stroke-width="2"/><ellipse cx="30" cy="34" rx="12" ry="9" fill="#FFC93C" stroke="#1E2A5A" stroke-width="2.5"/><path d="M26 26v16M33 26v16" stroke="#1E2A5A" stroke-width="3"/></symbol>
   <symbol id="st-trophy" viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" fill="#fff" stroke="#1E2A5A" stroke-width="3"/><path d="M21 15h18v8a9 9 0 0 1-18 0z" fill="#FFC93C" stroke="#1E2A5A" stroke-width="2.5"/><path d="M21 18h-5a5 5 0 0 0 6 7M39 18h5a5 5 0 0 1-6 7" fill="none" stroke="#1E2A5A" stroke-width="2.5"/><path d="M30 32v6M23 44h14v-3a3 3 0 0 0-3-3h-8a3 3 0 0 0-3 3z" fill="#FFC93C" stroke="#1E2A5A" stroke-width="2.5"/></symbol>
   <!-- momentos del día -->
+  <symbol id="st-palette" viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" fill="#fff" stroke="#1E2A5A" stroke-width="3"/><path d="M30 13c-10 0-17 7-17 16s7 17 15 17c3 0 4-2 3-4s0-4 3-4h5c5 0 8-3 8-8 0-10-8-17-17-17z" fill="#FFE9B0" stroke="#1E2A5A" stroke-width="2.5" stroke-linejoin="round"/><circle cx="22" cy="25" r="3" fill="#E53E3E"/><circle cx="30" cy="20" r="3" fill="#3E95D8"/><circle cx="38" cy="25" r="3" fill="#2F9E62"/><circle cx="22" cy="34" r="3" fill="#7E57C2"/></symbol>
+  <symbol id="st-pencil" viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" fill="#fff" stroke="#1E2A5A" stroke-width="3"/><path d="M18 42l3-9 17-17 6 6-17 17z" fill="#FFC93C" stroke="#1E2A5A" stroke-width="2.5" stroke-linejoin="round"/><path d="M18 42l3-9 6 6z" fill="#FFE9B0" stroke="#1E2A5A" stroke-width="2.5" stroke-linejoin="round"/><path d="M35 19l6 6" stroke="#1E2A5A" stroke-width="2.5"/></symbol>
+  <symbol id="st-bag" viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" fill="#fff" stroke="#1E2A5A" stroke-width="3"/><rect x="17" y="21" width="26" height="24" rx="6" fill="#EF5B7F" stroke="#1E2A5A" stroke-width="2.5"/><path d="M24 21v-3a6 6 0 0 1 12 0v3" fill="none" stroke="#1E2A5A" stroke-width="2.5"/><rect x="22" y="32" width="16" height="8" rx="2" fill="#fff" stroke="#1E2A5A" stroke-width="2.5"/></symbol>
+  <symbol id="st-hand" viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" fill="#fff" stroke="#1E2A5A" stroke-width="3"/><path d="M22 44c-3-3-5-8-5-12v-8a2.5 2.5 0 0 1 5 0v6V17a2.5 2.5 0 0 1 5 0v12V15a2.5 2.5 0 0 1 5 0v14V18a2.5 2.5 0 0 1 5 0v15c0 6-3 11-8 12z" fill="#FFE9B0" stroke="#1E2A5A" stroke-width="2.5" stroke-linejoin="round"/></symbol>
+  <symbol id="st-chair" viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" fill="#fff" stroke="#1E2A5A" stroke-width="3"/><path d="M21 14h18v16H21z" fill="#3E95D8" stroke="#1E2A5A" stroke-width="2.5" stroke-linejoin="round"/><path d="M18 30h24v5H18z" fill="#2F9E62" stroke="#1E2A5A" stroke-width="2.5"/><path d="M21 35v10M39 35v10" stroke="#1E2A5A" stroke-width="2.5" stroke-linecap="round"/></symbol>
+  <symbol id="st-crayon" viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" fill="#fff" stroke="#1E2A5A" stroke-width="3"/><path d="M16 38l18-18 6 6-18 18h-6z" fill="#7E57C2" stroke="#1E2A5A" stroke-width="2.5" stroke-linejoin="round"/><path d="M34 20l4-4 6 6-4 4z" fill="#7E57C2" stroke="#1E2A5A" stroke-width="2.5" stroke-linejoin="round"/><path d="M22 32l6 6" stroke="#fff" stroke-width="2.5"/></symbol>
+  <symbol id="st-medal" viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" fill="#fff" stroke="#1E2A5A" stroke-width="3"/><path d="M22 12l8 14 8-14" fill="none" stroke="#3E95D8" stroke-width="5"/><circle cx="30" cy="36" r="10" fill="#FFC93C" stroke="#1E2A5A" stroke-width="2.5"/><text x="30" y="40.5" text-anchor="middle" font-family="Baloo 2,system-ui,sans-serif" font-weight="800" font-size="13" fill="#1E2A5A">2</text></symbol>
   <symbol id="t-morning" viewBox="0 0 80 60"><rect width="80" height="60" rx="8" fill="#FFE9B0"/><path d="M0 46h80v14H0z" fill="#2F9E62"/><circle cx="40" cy="46" r="14" fill="#FFC93C" stroke="#1E2A5A" stroke-width="2.5"/></symbol>
   <symbol id="t-afternoon" viewBox="0 0 80 60"><rect width="80" height="60" rx="8" fill="#BFE0F7"/><path d="M0 46h80v14H0z" fill="#2F9E62"/><circle cx="40" cy="20" r="12" fill="#FFC93C" stroke="#1E2A5A" stroke-width="2.5"/></symbol>
   <symbol id="t-evening" viewBox="0 0 80 60"><rect width="80" height="60" rx="8" fill="#1E2A5A"/><path d="M0 46h80v14H0z" fill="#245C45"/><path d="M46 12a12 12 0 1 0 8 20 10 10 0 0 1-8-20z" fill="#FFF3C4"/><circle cx="18" cy="16" r="1.6" fill="#fff"/><circle cx="62" cy="10" r="1.4" fill="#fff"/></symbol>
@@ -603,11 +611,69 @@ const G={
        {type:"spell",q:"Escucha y deletrea",say:"dog",prompt:"🐶",word:"dog"},
        {type:"speak",q:"Dilo en voz alta",phrase:"Good morning! My name is Sofi."}]}]},
    {t:"My classroom",w:"Colores, útiles escolares, Stand up / Sit down",pages:[
-     {id:"g1u2p1",t:"Colors",s:"Los colores del arcoíris",sk:["L","R"],sticker:"st-rain",ex:[
+     {id:"g1u2p1",t:"Colors",s:"Los colores del arcoíris",sk:["L","R","S"],sticker:"st-rain",ex:[
        {type:"listen",say:"yellow",q:"Toca el color que escuchaste",opts:[{k:"yellow",sw:"#FFC93C"},{k:"blue",sw:"#3E95D8"},{k:"red",sw:"#E53E3E"},{k:"green",sw:"#2F9E62"}],a:"yellow"},
        {type:"match",q:"Une cada color con su nombre",pairs:[["🟥","red"],["🟦","blue"],["🟩","green"],["🟪","purple"]]},
-       {type:"listen",say:"purple",q:"Toca el color que escuchaste",opts:[{k:"orange",sw:"#F28C28"},{k:"purple",sw:"#7E57C2"},{k:"pink",sw:"#EF5B7F"},{k:"blue",sw:"#3E95D8"}],a:"purple"}]},
-     {id:"g1u2p2",t:"Stand up!",s:"Instrucciones de clase",sk:["L"],sticker:"st-book",locked:true}]},
+       {type:"listen",say:"purple",q:"Toca el color que escuchaste",opts:[{k:"orange",sw:"#F28C28"},{k:"purple",sw:"#7E57C2"},{k:"pink",sw:"#EF5B7F"},{k:"blue",sw:"#3E95D8"}],a:"purple"},
+       {type:"choose",q:"What color is it?",prompt:"☀️",opts:["yellow","blue","green"],a:"yellow"},
+       {type:"listen",say:"green",q:"Toca el color que escuchaste",opts:[{k:"red",sw:"#E53E3E"},{k:"yellow",sw:"#FFC93C"},{k:"green",sw:"#2F9E62"},{k:"purple",sw:"#7E57C2"}],a:"green"},
+       {type:"speak",q:"Dilo en voz alta",phrase:"Red, yellow and blue!"}]},
+     {id:"g1u2p2",t:"What color is it?",s:"Los colores de las cosas",sk:["R","L","W"],sticker:"st-palette",ex:[
+       {type:"choose",q:"What color is it?",prompt:"🍌",opts:["yellow","purple","blue"],a:"yellow"},
+       {type:"listen",say:"orange",q:"Toca el color que escuchaste",opts:[{k:"orange",sw:"#F28C28"},{k:"pink",sw:"#EF5B7F"},{k:"brown",sw:"#8B5A2B"},{k:"black",sw:"#1E1E1E"}],a:"orange"},
+       {type:"choose",q:"What color is it?",prompt:"🐸",opts:["pink","green","orange"],a:"green"},
+       {type:"match",q:"Une cada cosa con su color",pairs:[["🍫","brown"],["🐷","pink"],["🍊","orange"],["⬛","black"]]},
+       {type:"listen",say:"white",q:"Toca el color que escuchaste",opts:[{k:"black",sw:"#1E1E1E"},{k:"white",sw:"#FFFFFF"},{k:"brown",sw:"#8B5A2B"},{k:"pink",sw:"#EF5B7F"}],a:"white"},
+       {type:"spell",q:"Escucha y deletrea",say:"red",prompt:"🍎",word:"red"}]},
+     {id:"g1u2p3",t:"School things",s:"Útiles escolares",sk:["L","R"],sticker:"st-pencil",ex:[
+       {type:"listen",say:"pencil",q:"¿Qué escuchaste?",opts:[{k:"pencil",em:"✏️"},{k:"ruler",em:"📏"},{k:"scissors",em:"✂️"}],a:"pencil"},
+       {type:"listen",say:"bag",q:"¿Qué escuchaste?",opts:[{k:"book",em:"📕"},{k:"bag",em:"🎒"},{k:"crayon",em:"🖍️"}],a:"bag"},
+       {type:"match",q:"Une cada útil con su nombre",pairs:[["✏️","pencil"],["📏","ruler"],["✂️","scissors"],["📓","notebook"]]},
+       {type:"listen",say:"crayon",q:"¿Qué escuchaste?",opts:[{k:"pen",em:"🖊️"},{k:"crayon",em:"🖍️"},{k:"pencil",em:"✏️"}],a:"crayon"},
+       {type:"choose",q:"¿Cómo se llama?",prompt:"✂️",opts:["scissors","ruler","book"],a:"scissors"},
+       {type:"listen",say:"book",q:"¿Qué escuchaste?",opts:[{k:"ruler",em:"📏"},{k:"crayon",em:"🖍️"},{k:"book",em:"📕"}],a:"book"}]},
+     {id:"g1u2p4",t:"What's this?",s:"Pregunta y responde",sk:["R","W","S"],sticker:"st-bag",ex:[
+       {type:"choose",q:"Elige la respuesta",prompt:"✏️ What's this?",opts:["It's a pencil.","It's a ruler.","It's a bag."],a:"It's a pencil."},
+       {type:"order",q:"Ordena la pregunta",words:["What's","this?"],a:"What's this?"},
+       {type:"choose",q:"Elige la respuesta",prompt:"🎒 What's this?",opts:["It's a book.","It's a bag.","It's a crayon."],a:"It's a bag."},
+       {type:"order",q:"Ordena la oración",words:["It's","a","ruler."],a:"It's a ruler."},
+       {type:"choose",q:"¿Cuál está bien escrita?",prompt:"🖊️",opts:["It's a pen.","Is a pen.","It's pen a."],a:"It's a pen."},
+       {type:"speak",q:"Dilo en voz alta",phrase:"What's this? It's a pencil."}]},
+     {id:"g1u2p5",t:"A green book",s:"Color + útil",sk:["R","L","W"],sticker:"st-book",ex:[
+       {type:"choose",q:"What color is the book?",prompt:"📗",opts:["red","green","blue"],a:"green"},
+       {type:"listen",say:"a red book",q:"¿Qué libro escuchaste?",opts:[{k:"green book",em:"📗"},{k:"blue book",em:"📘"},{k:"red book",em:"📕"}],a:"red book"},
+       {type:"choose",q:"Completa",prompt:"📘 It's a ___ book.",opts:["yellow","blue","pink"],a:"blue"},
+       {type:"order",q:"Ordena la oración",words:["It's","a","green","book."],a:"It's a green book."},
+       {type:"choose",q:"Count the crayons",prompt:"🖍️ 🖍️ 🖍️ 🖍️",opts:["three","four","five"],a:"four"},
+       {type:"spell",q:"Escucha y deletrea",say:"blue",prompt:"📘",word:"blue"}]},
+     {id:"g1u2p6",t:"Stand up!",s:"Instrucciones de clase",sk:["L","S"],sticker:"st-hand",ex:[
+       {type:"listen",say:"Stand up",q:"¿Qué tienes que hacer?",opts:[{k:"Stand up",em:"🧍"},{k:"Sit down",em:"🪑"},{k:"Raise your hand",em:"✋"}],a:"Stand up"},
+       {type:"listen",say:"Sit down",q:"¿Qué tienes que hacer?",opts:[{k:"Stand up",em:"🧍"},{k:"Sit down",em:"🪑"},{k:"Raise your hand",em:"✋"}],a:"Sit down"},
+       {type:"listen",say:"Open your book",q:"¿Qué tienes que hacer?",opts:[{k:"Be quiet",em:"🤫"},{k:"Open your book",em:"📖"},{k:"Listen",em:"👂"}],a:"Open your book"},
+       {type:"match",q:"Une cada dibujo con la instrucción",pairs:[["🧍","Stand up"],["✋","Raise your hand"],["🤫","Be quiet"],["👂","Listen"]]},
+       {type:"listen",say:"Raise your hand",q:"¿Qué tienes que hacer?",opts:[{k:"Sit down",em:"🪑"},{k:"Raise your hand",em:"✋"},{k:"Open your book",em:"📖"}],a:"Raise your hand"},
+       {type:"speak",q:"Dilo en voz alta",phrase:"Stand up, please!"}]},
+     {id:"g1u2p7",t:"Simon says",s:"Juega: ¿te mueves o no?",sk:["L","R","S"],sticker:"st-chair",ex:[
+       {type:"choose",q:"Simón dice… ¿qué haces?",prompt:"Simon says: sit down!",opts:["🪑","🧍","✋"],a:"🪑"},
+       {type:"choose",q:"¡Cuidado! No dijo «Simon says». ¿Qué haces?",prompt:"Stand up!",opts:["🧍 Me paro","🙅 No me muevo"],a:"🙅 No me muevo"},
+       {type:"listen",say:"Simon says: close your book",q:"¿Qué tienes que hacer?",opts:[{k:"Open your book",em:"📖"},{k:"Close your book",em:"📕"},{k:"Stand up",em:"🧍"}],a:"Close your book"},
+       {type:"choose",q:"Simón dice… ¿qué haces?",prompt:"Simon says: raise your hand!",opts:["📖","🪑","✋"],a:"✋"},
+       {type:"order",q:"Ordena la instrucción",words:["Simon","says:","stand","up!"],a:"Simon says: stand up!"},
+       {type:"speak",q:"Ahora tú eres Simón. Dilo en voz alta",phrase:"Simon says: sit down!"}]},
+     {id:"g1u2p8",t:"Spelling bee",s:"Deletrea cosas del salón",sk:["W","L"],sticker:"st-crayon",ex:[
+       {type:"spell",q:"Escucha y deletrea",say:"pen",prompt:"🖊️",word:"pen"},
+       {type:"choose",q:"¿Qué letra falta?",prompt:"🎒  b _ g",opts:["a","e","o"],a:"a"},
+       {type:"spell",q:"Escucha y deletrea",say:"red",prompt:"🟥",word:"red"},
+       {type:"choose",q:"¿Qué letras faltan?",prompt:"📕  b _ _ k",opts:["oo","ee","aa"],a:"oo"},
+       {type:"spell",q:"Ordena las letras",say:"pink",prompt:"🐷  K N I P",word:"pink"},
+       {type:"spell",q:"Escucha y deletrea",say:"bag",prompt:"🎒",word:"bag"}]},
+     {id:"g1u2p9",t:"Show what you know",s:"Repaso de la unidad",sk:["L","S","R","W"],sticker:"st-medal",ex:[
+       {type:"listen",say:"purple",q:"Toca el color que escuchaste",opts:[{k:"pink",sw:"#EF5B7F"},{k:"blue",sw:"#3E95D8"},{k:"purple",sw:"#7E57C2"},{k:"red",sw:"#E53E3E"}],a:"purple"},
+       {type:"choose",q:"Elige la respuesta",prompt:"📏 What's this?",opts:["It's a ruler.","It's a pen.","It's a bag."],a:"It's a ruler."},
+       {type:"listen",say:"Sit down",q:"¿Qué tienes que hacer?",opts:[{k:"Stand up",em:"🧍"},{k:"Sit down",em:"🪑"},{k:"Raise your hand",em:"✋"}],a:"Sit down"},
+       {type:"choose",q:"What color is it?",prompt:"🍊",opts:["brown","orange","pink"],a:"orange"},
+       {type:"spell",q:"Escucha y deletrea",say:"pencil",prompt:"✏️",word:"pencil"},
+       {type:"speak",q:"Dilo en voz alta",phrase:"Open your book, please."}]}]},
    {t:"My family and body",w:"Familia, partes del cuerpo, emociones",pages:[]},
    {t:"Animals and toys",w:"Animales, juguetes, big / small",pages:[]}]},
  2:{title:"My World",level:"Pre-A1 consolidado",units:[{t:"All about me",w:"Edad, cumpleaños, meses",pages:[]},{t:"My house",w:"There is / There are",pages:[]},{t:"Food and drinks",w:"I like / I don't like",pages:[]},{t:"Clothes and weather",w:"I'm wearing… / It's sunny",pages:[]}]},
@@ -765,7 +831,7 @@ function renderEx(){
   wrap.append(el("h2",{},ex.q));
   if(ex.type==="listen"){
     const btn=el("button",{class:"listen",on:{click:()=>speak(ex.say)}},`<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#1E2A5A"/><path d="M16 8a5 5 0 0 1 0 8M18.5 5.5a8.5 8.5 0 0 1 0 13" fill="none" stroke="#1E2A5A" stroke-width="2" stroke-linecap="round"/></svg> Escuchar`);
-    wrap.append(btn);wrap.append(options(ex.opts.map(o=>({k:o.k,html:o.img?`<svg width="96" height="72"><use href="#${o.img}"/></svg>${o.k}`:o.sw?`<span class="swatch" style="background:${o.sw}"></span>`:o.big?`<span class="big">${o.k}</span>`:o.k}))));
+    wrap.append(btn);wrap.append(options(ex.opts.map(o=>({k:o.k,html:o.img?`<svg width="96" height="72"><use href="#${o.img}"/></svg>${o.k}`:o.sw?`<span class="swatch" style="background:${o.sw}"></span>`:o.em?`<span class="emo" aria-hidden="true">${o.em}</span>`:o.big?`<span class="big">${o.k}</span>`:o.k,label:(o.sw||o.em)?o.k:null}))));
     setTimeout(()=>speak(ex.say),300);
   }
   if(ex.type==="choose"){wrap.append(el("div",{class:"prompt"},ex.prompt));wrap.append(options(ex.opts.map(o=>({k:o,html:o}))));}
@@ -823,7 +889,7 @@ function options(list){
   const ex=L.ex[idx];
   let order;do{order=shuffle(list);}while(list.length>2&&order.findIndex(o=>o.k===ex.a)===lastPos);
   lastPos=order.findIndex(o=>o.k===ex.a);
-  order.forEach(o=>{const b=el("button",{class:"opt","aria-pressed":"false"},o.html);b.dataset.k=o.k;
+  order.forEach(o=>{const b=el("button",{class:"opt","aria-pressed":"false"},o.html);b.dataset.k=o.k;if(o.label)b.setAttribute("aria-label",o.label);
     b.addEventListener("click",()=>{if(checked)return;box.querySelectorAll(".opt").forEach(x=>x.setAttribute("aria-pressed",x===b));ans=o.k;setReady(true);});box.append(b);});
   return box;
 }
@@ -833,6 +899,7 @@ $("#p-check").addEventListener("click",()=>{
   if(checked){idx++;if(idx>=L.ex.length)finish();else renderEx();return;}
   let ok;
   if(ex.type==="speak")ok=ans==="self"||norm(ans).includes(norm(ex.phrase).split(" ").slice(0,2).join(" "));
+  else if(ex.type==="choose"||ex.type==="listen")ok=ans===ex.a; // la opción elegida trae su clave exacta (algunas son solo dibujos)
   else ok=norm(ans)===norm(ex.a);
   if(ex.type==="speak"&&!ok)ok=true; // en la demo se acepta el intento de habla
   checked=true;sfx(ok?"ok":"bad");
