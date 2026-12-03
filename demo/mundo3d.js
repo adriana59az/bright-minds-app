@@ -1,0 +1,373 @@
+/* Mundo 3D de Bright Minds Home
+   Cada unidad es una isla-maqueta. Las bases del camino son los niveles.
+   Usa variables globales de index.html: G, state, openLesson, sfx. */
+import * as THREE from 'three';
+import { OrbitControls } from './vendor/OrbitControls.js';
+
+const host = document.getElementById('world3d');
+
+function webglOK() {
+  try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); }
+  catch (e) { return false; }
+}
+
+if (host && webglOK()) init();
+
+function init() {
+  const C = {
+    dirt: 0xB9825A, dirtDark: 0x9A6743, grass: 0x8ED07E, grassSoon: 0xB8CDB4,
+    sand: 0xF3DCA2, road: 0x6E7687, white: 0xffffff, ink: 0x1E2A5A,
+    sun: 0xFFC93C, coral: 0xEF5B7F, sky: 0x3E95D8, lilac: 0xB9A3E8,
+    tree: [0x6CC36A, 0x5AB25C, 0x8FD67C], trunk: 0x8A5A3B, wall: 0xFFF3DE, roof: 0xEF5B7F,
+  };
+  const ISLE_W = 15, ISLE_D = 12.5, TOP = 1.9, SPACING = 20;
+
+  /* ---------- escena ---------- */
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  host.querySelector('.w3d-stage').appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 200);
+  camera.position.set(0, 20, 17);
+
+  scene.add(new THREE.HemisphereLight(0xEAF6FF, 0xC9E3B5, 1.9));
+  const sunLight = new THREE.DirectionalLight(0xffffff, 2.3);
+  sunLight.position.set(9, 16, 8);
+  sunLight.castShadow = true;
+  sunLight.shadow.mapSize.set(1024, 1024);
+  Object.assign(sunLight.shadow.camera, { left: -13, right: 13, top: 13, bottom: -13, near: 1, far: 50 });
+  sunLight.shadow.bias = -0.0015;
+  scene.add(sunLight, sunLight.target);
+
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.ShadowMaterial({ opacity: 0.13 }));
+  floor.rotation.x = -Math.PI / 2; floor.position.y = -2.6; floor.receiveShadow = true;
+  scene.add(floor);
+
+  const controls = new OrbitControls(camera, renderer.domElement);
+  Object.assign(controls, {
+    enableDamping: true, dampingFactor: 0.08, enablePan: false,
+    minPolarAngle: 0.4, maxPolarAngle: 1.1,
+    minAzimuthAngle: -0.9, maxAzimuthAngle: 0.9, rotateSpeed: 0.6,
+  });
+
+  /* ---------- utilidades ---------- */
+  const mat = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.85, metalness: 0, flatShading: !!o.flat, ...o.extra });
+  function mesh(geo, material, { cast = true, receive = true } = {}) {
+    const m = new THREE.Mesh(geo, material); m.castShadow = cast; m.receiveShadow = receive; return m;
+  }
+  function roundedRect(w, d, r) {
+    const s = new THREE.Shape(), x = -w / 2, y = -d / 2;
+    s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r);
+    s.lineTo(x + w, y + d - r); s.quadraticCurveTo(x + w, y + d, x + w - r, y + d);
+    s.lineTo(x + r, y + d); s.quadraticCurveTo(x, y + d, x, y + d - r);
+    s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y);
+    return s;
+  }
+  function slab(w, d, r, h, color, bevel = 0.18) {
+    const g = new THREE.ExtrudeGeometry(roundedRect(w, d, r), { depth: h, bevelEnabled: true, bevelSize: bevel, bevelThickness: bevel, bevelSegments: 3, curveSegments: 10 });
+    g.rotateX(-Math.PI / 2);
+    return mesh(g, mat(color));
+  }
+  function canvasTex(draw, w = 256, h = 256) {
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    draw(c.getContext('2d'), w, h);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+  }
+  const FONT = '"Baloo 2", system-ui, sans-serif';
+  let seed = 7;
+  const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+
+  /* ---------- piezas ---------- */
+  function tree(x, z, purple = false) {
+    const g = new THREE.Group();
+    const h = 0.9 + rnd() * 0.5;
+    const trunk = mesh(new THREE.CylinderGeometry(0.13, 0.18, h, 6), mat(C.trunk, { flat: true }));
+    trunk.position.y = h / 2; g.add(trunk);
+    const col = purple ? C.lilac : C.tree[Math.floor(rnd() * C.tree.length)];
+    const puffs = purple ? 4 : 3;
+    for (let i = 0; i < puffs; i++) {
+      const r = 0.55 + rnd() * 0.3;
+      const p = mesh(new THREE.IcosahedronGeometry(r, 1), mat(col, { flat: true }));
+      p.position.set((rnd() - 0.5) * 0.6, h + 0.3 + i * 0.32, (rnd() - 0.5) * 0.6);
+      g.add(p);
+    }
+    g.position.set(x, TOP, z); return g;
+  }
+  function school() {
+    const g = new THREE.Group();
+    const body = mesh(new THREE.BoxGeometry(2.8, 1.7, 2.2), mat(C.wall)); body.position.y = 0.85; g.add(body);
+    const roof = mesh(new THREE.ConeGeometry(2.2, 1.1, 4), mat(C.roof, { flat: true }));
+    roof.rotation.y = Math.PI / 4; roof.scale.set(1.05, 1, 0.82); roof.position.y = 2.25; g.add(roof);
+    const door = mesh(new THREE.BoxGeometry(0.6, 0.95, 0.06), mat(C.sky)); door.position.set(0, 0.48, 1.11); g.add(door);
+    [-0.95, 0.95].forEach(x => { const w = mesh(new THREE.BoxGeometry(0.55, 0.5, 0.06), mat(0xBFE3FA)); w.position.set(x, 1.05, 1.11); g.add(w); });
+    const pole = mesh(new THREE.CylinderGeometry(0.04, 0.04, 1.4, 6), mat(0xdddddd)); pole.position.set(1.1, 3.1, 0); g.add(pole);
+    const flag = mesh(new THREE.BoxGeometry(0.55, 0.32, 0.03), mat(C.sun)); flag.position.set(1.38, 3.6, 0); g.add(flag);
+    g.userData.flag = flag;
+    return g;
+  }
+  function signBoard(text1, text2) {
+    const g = new THREE.Group();
+    const post = mesh(new THREE.CylinderGeometry(0.08, 0.08, 1.4, 6), mat(C.trunk)); post.position.y = 0.7; g.add(post);
+    const tex = canvasTex((x, w, h) => {
+      x.fillStyle = '#B9773F'; x.fillRect(0, 0, w, h);
+      x.strokeStyle = '#1E2A5A'; x.lineWidth = 10; x.strokeRect(5, 5, w - 10, h - 10);
+      x.fillStyle = '#fff'; x.textAlign = 'center';
+      x.font = `700 34px ${FONT}`; x.fillText(text1, w / 2, 56);
+      let size = 60; x.font = `800 ${size}px ${FONT}`;
+      while (x.measureText(text2).width > w - 40 && size > 28) { size -= 2; x.font = `800 ${size}px ${FONT}`; }
+      x.fillText(text2, w / 2, 128);
+    }, 512, 160);
+    const board = mesh(new THREE.BoxGeometry(3.2, 1, 0.12), [mat(C.trunk), mat(C.trunk), mat(C.trunk), mat(C.trunk), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.9 }), mat(C.trunk)]);
+    board.position.y = 1.55; g.add(board);
+    return g;
+  }
+  function cloud(x, y, z, s = 1) {
+    const g = new THREE.Group();
+    [[0, 0, 0, 0.9], [0.9, -0.1, 0.1, 0.7], [-0.9, -0.15, 0, 0.65], [0.3, 0.45, 0, 0.6]].forEach(([a, b, c, r]) => {
+      const p = mesh(new THREE.IcosahedronGeometry(r, 1), mat(0xffffff, { flat: true }), { cast: true, receive: false });
+      p.position.set(a, b, c); g.add(p);
+    });
+    g.position.set(x, y, z); g.scale.setScalar(s); return g;
+  }
+  function bri() {
+    const g = new THREE.Group();
+    const body = mesh(new THREE.CylinderGeometry(0.32, 0.32, 1.05, 6), mat(C.sun, { flat: true })); body.position.y = 0.95; g.add(body);
+    const band = mesh(new THREE.CylinderGeometry(0.33, 0.33, 0.16, 6), mat(0xB7C3D6, { flat: true })); band.position.y = 1.55; g.add(band);
+    const eraser = mesh(new THREE.CylinderGeometry(0.3, 0.32, 0.34, 12), mat(C.coral)); eraser.position.y = 1.8; g.add(eraser);
+    const wood = mesh(new THREE.ConeGeometry(0.32, 0.55, 6), mat(0xF7DDB6, { flat: true })); wood.rotation.x = Math.PI; wood.position.y = 0.15; g.add(wood);
+    const lead = mesh(new THREE.ConeGeometry(0.1, 0.17, 6), mat(C.ink)); lead.rotation.x = Math.PI; lead.position.y = -0.06; g.add(lead);
+    const eyeM = mat(C.ink);
+    [-0.12, 0.12].forEach(x => { const e = mesh(new THREE.SphereGeometry(0.055, 10, 8), eyeM); e.position.set(x, 1.12, 0.29); g.add(e); });
+    const smile = mesh(new THREE.TorusGeometry(0.1, 0.022, 6, 12, Math.PI), eyeM); smile.rotation.z = Math.PI; smile.position.set(0, 0.97, 0.3); g.add(smile);
+    g.rotation.z = -0.15; g.scale.setScalar(0.9);
+    return g;
+  }
+  const padTex = {};
+  function padTexture(kind, label) {
+    const key = kind + label;
+    if (padTex[key]) return padTex[key];
+    const bg = { done: '#FFC93C', now: '#EF5B7F', open: '#FFFFFF', locked: '#D9DEE8' }[kind];
+    const fg = { done: '#1E2A5A', now: '#FFFFFF', open: '#1E2A5A', locked: '#8892AA' }[kind];
+    const tx = canvasTex((x, w, h) => {
+      x.fillStyle = bg; x.beginPath(); x.arc(w / 2, h / 2, w / 2 - 2, 0, Math.PI * 2); x.fill();
+      x.fillStyle = fg; x.textAlign = 'center'; x.textBaseline = 'middle';
+      x.font = `800 ${kind === 'open' ? 130 : 120}px ${FONT}`;
+      x.fillText(label, w / 2, h / 2 + 8);
+    });
+    return (padTex[key] = tx);
+  }
+
+  /* ---------- islas ---------- */
+  const world = new THREE.Group(); scene.add(world);
+  let isles = [], pads = [], briObj = null, nowPad = null, focus = 0, flags = [];
+  const labelsEl = host.querySelector('.w3d-labels');
+
+  function stopLayout(n) {
+    const cols = [-5, -1.5, 2];
+    const rows = Math.ceil(n / 3);
+    const zs = Array.from({ length: rows }, (_, r) => -4 + r * (rows > 1 ? 6.2 / (rows - 1) : 0));
+    const pts = [];
+    for (let i = 0; i < n; i++) {
+      const r = Math.floor(i / 3), c = i % 3;
+      const x = r % 2 === 0 ? cols[c] : cols[2 - c];
+      pts.push(new THREE.Vector3(x, TOP + 0.02, zs[r]));
+    }
+    return pts;
+  }
+
+  function buildIsland(u, i) {
+    const g = new THREE.Group(); g.position.x = i * SPACING;
+    const soon = !u.pages.length;
+    const dirt = slab(ISLE_W, ISLE_D, 1.8, 1.45, C.dirt); dirt.position.y = 0; g.add(dirt);
+    const dirtBand = slab(ISLE_W - 0.3, ISLE_D - 0.3, 1.7, 0.4, C.dirtDark, 0.12); dirtBand.position.y = -0.35; g.add(dirtBand);
+    const grass = slab(ISLE_W + 0.15, ISLE_D + 0.15, 1.85, 0.25, soon ? C.grassSoon : C.grass, 0.14); grass.position.y = 1.5; g.add(grass);
+
+    // camino de autos al frente
+    const road = mesh(new THREE.BoxGeometry(ISLE_W - 1.2, 0.05, 1.3), mat(C.road)); road.position.set(0, TOP + 0.01, 5.1); g.add(road);
+    for (let k = -6; k <= 6; k += 1.6) { const d = mesh(new THREE.BoxGeometry(0.7, 0.02, 0.1), mat(C.white), { cast: false }); d.position.set(k, TOP + 0.045, 5.1); g.add(d); }
+
+    // árboles en las orillas
+    seed = 11 + i * 17;
+    [[-6.6, -5.2], [-6.7, -1.2], [6.5, 1.2], [-6.6, 3.2, true], [6.2, -5.3], [3.4, -5.4, i % 2 === 0], [-3.2, -5.5]].forEach(([x, z, p]) => g.add(tree(x, z, p)));
+
+    const sign = signBoard(`Isla ${i + 1}`, u.t); sign.position.set(4.9, TOP, 3.4); sign.rotation.y = -0.3; g.add(sign);
+
+    if (soon) {
+      g.add(cloud(-2, TOP + 2.2, -0.5, 1.4), cloud(2.5, TOP + 2.8, 0.5, 1.2), cloud(0.5, TOP + 1.6, 2, 1));
+      g.userData = { soon: true, title: u.t };
+      return g;
+    }
+    const sch = school(); sch.position.set(5.2, TOP, -2.4); sch.rotation.y = -0.35; g.add(sch); flags.push(sch.userData.flag);
+
+    const pts = stopLayout(u.pages.length);
+    if (pts.length > 1) {
+      const curve = new THREE.CatmullRomCurve3(pts, false, 'catmullrom', 0.3);
+      const tube = mesh(new THREE.TubeGeometry(curve, 120, 0.36, 8, false), mat(C.sand), { cast: false });
+      tube.scale.y = 0.18; tube.position.y = TOP * 0.82 + 0.05; g.add(tube);
+    }
+    let nowFound = isles.some(x => x.userData.hasNow);
+    u.pages.forEach((p, j) => {
+      const done = !!state.done[p.id], locked = !!(p.locked || !p.ex);
+      let kind = done ? 'done' : locked ? 'locked' : 'open';
+      if (kind === 'open' && !nowFound) { kind = 'now'; nowFound = true; g.userData.hasNow = true; }
+      const label = { done: '✓', locked: '🔒', now: '▶', open: String(j + 1) }[kind];
+      const colors = { done: C.sun, now: C.coral, open: C.white, locked: 0xD9DEE8 };
+      const pad = new THREE.Group();
+      const base = mesh(new THREE.CylinderGeometry(0.82, 0.9, 0.22, 32), mat(C.ink)); base.position.y = 0.11; pad.add(base);
+      const top = mesh(new THREE.CylinderGeometry(0.72, 0.76, 0.32, 32), mat(colors[kind]));
+      top.position.y = 0.38; pad.add(top);
+      // número o símbolo en un plano plano encima: queda derecho viendo desde el frente
+      const face = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 1.4), new THREE.MeshStandardMaterial({ map: padTexture(kind, label), transparent: true, roughness: 0.7 }));
+      face.rotation.x = -Math.PI / 2; face.position.y = 0.545; face.receiveShadow = true; pad.add(face);
+      pad.position.copy(pts[j]);
+      pad.userData = { page: p, locked, kind, title: p.t, j };
+      top.userData.pad = pad; base.userData.pad = pad;
+      pads.push(top, base);
+      g.add(pad);
+      if (kind === 'now') nowPad = pad;
+    });
+    g.userData.pts = pts;
+    return g;
+  }
+
+  function clearWorld() {
+    world.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) [].concat(o.material).forEach(m => m.dispose()); });
+    world.clear(); isles = []; pads = []; flags = []; nowPad = null; labelsEl.innerHTML = '';
+  }
+
+  function rebuild() {
+    clearWorld();
+    const units = G[state.grade].units;
+    units.forEach((u, i) => { const g = buildIsland(u, i); isles.push(g); world.add(g); });
+    briObj = bri(); world.add(briObj);
+    const nowIsle = isles.findIndex(g => g.userData.hasNow);
+    if (rebuild.grade !== state.grade) { focus = nowIsle >= 0 ? nowIsle : 0; rebuild.grade = state.grade; jump(); }
+    placeLabels(); updateNav();
+  }
+
+  /* ---------- etiquetas HTML ---------- */
+  let labelEls = [];
+  function placeLabels() {
+    labelsEl.innerHTML = ''; labelEls = [];
+    world.children.forEach(g => g.children.forEach(o => {
+      if (o.userData && o.userData.page) {
+        const d = document.createElement('div');
+        d.className = 'w3d-lbl' + (o.userData.kind === 'now' ? ' now' : '');
+        d.textContent = o.userData.title;
+        labelsEl.appendChild(d); labelEls.push([o, d]);
+      }
+    }));
+  }
+  const v = new THREE.Vector3();
+  function updateLabels() {
+    const w = renderer.domElement.clientWidth, h = renderer.domElement.clientHeight;
+    const compact = w < 600; // en celular solo se ve el nombre del nivel que sigue, para que no se encimen
+    labelEls.forEach(([o, d]) => {
+      if (compact && o.userData.kind !== 'now') { d.style.display = 'none'; return; }
+      o.getWorldPosition(v); v.y += 0.05; v.z += 1.05; v.project(camera);
+      const vis = v.z < 1 && Math.abs(v.x) < 1.1 && Math.abs(v.y) < 1.1;
+      d.style.display = vis ? '' : 'none';
+      if (vis) d.style.transform = `translate(-50%,0) translate(${(v.x * 0.5 + 0.5) * w}px,${(-v.y * 0.5 + 0.5) * h}px)`;
+    });
+  }
+
+  /* ---------- navegación entre islas ---------- */
+  const navName = host.querySelector('.w3d-name');
+  const prev = host.querySelector('.w3d-prev'), next = host.querySelector('.w3d-next');
+  let fly = null;
+  // Distancia para que la isla quepa a lo ancho (en celular vertical se aleja la cámara)
+  const BASE_DIR = new THREE.Vector3(0, 20, 17).normalize();
+  function fitDist() {
+    const half = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect;
+    return Math.min(50, Math.max(26, 7.2 / half));
+  }
+  function jump() {
+    const tx = focus * SPACING;
+    controls.target.set(tx, 1.2, 0);
+    camera.position.copy(controls.target).addScaledVector(BASE_DIR, fitDist());
+    controls.update();
+  }
+  function goTo(i) {
+    const units = G[state.grade].units;
+    focus = Math.max(0, Math.min(units.length - 1, i));
+    const from = controls.target.clone(), fromCam = camera.position.clone();
+    const to = new THREE.Vector3(focus * SPACING, 1.2, 0), off = fromCam.clone().sub(from);
+    fly = { t0: performance.now(), from, to, off };
+    updateNav(); if (typeof sfx === 'function') sfx('tap');
+  }
+  function updateNav() {
+    const units = G[state.grade].units, u = units[focus];
+    navName.innerHTML = `<small>Isla ${focus + 1} de ${units.length}</small>${u.t}${u.pages.length ? '' : ' · <em>Muy pronto</em>'}`;
+    prev.disabled = focus === 0; next.disabled = focus === units.length - 1;
+  }
+  prev.addEventListener('click', () => goTo(focus - 1));
+  next.addEventListener('click', () => goTo(focus + 1));
+  host.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') goTo(focus - 1); if (e.key === 'ArrowRight') goTo(focus + 1); });
+
+  /* ---------- tocar una base ---------- */
+  const ray = new THREE.Raycaster(), mouse = new THREE.Vector2();
+  let downAt = null, hover = null;
+  function pick(e) {
+    const r = renderer.domElement.getBoundingClientRect();
+    mouse.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(mouse, camera);
+    const hit = ray.intersectObjects(pads, false)[0];
+    return hit ? hit.object.userData.pad : null;
+  }
+  renderer.domElement.addEventListener('pointerdown', e => { downAt = [e.clientX, e.clientY]; });
+  renderer.domElement.addEventListener('pointermove', e => {
+    hover = pick(e);
+    renderer.domElement.style.cursor = hover && !hover.userData.locked ? 'pointer' : 'grab';
+  });
+  renderer.domElement.addEventListener('pointerup', e => {
+    if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 8) return;
+    const pad = pick(e); if (!pad) return;
+    if (pad.userData.locked) { if (typeof sfx === 'function') sfx('bad'); return; }
+    if (typeof sfx === 'function') sfx('tap');
+    openLesson(pad.userData.page);
+  });
+
+  /* ---------- tamaño y animación ---------- */
+  function resize() {
+    const w = host.clientWidth, h = host.clientHeight;
+    if (!w || !h) return;
+    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+    const d = fitDist(); controls.minDistance = d * 0.55; controls.maxDistance = d * 1.3;
+    if (!fly) { const off = camera.position.clone().sub(controls.target); camera.position.copy(controls.target).add(off.setLength(d)); }
+  }
+  new ResizeObserver(resize).observe(host);
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clock = new THREE.Clock();
+  function loop() {
+    requestAnimationFrame(loop);
+    if (!host.offsetParent) return;
+    const t = clock.getElapsedTime();
+    if (fly) {
+      const k = Math.min(1, (performance.now() - fly.t0) / 900), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      controls.target.lerpVectors(fly.from, fly.to, e);
+      camera.position.copy(controls.target).add(fly.off);
+      if (k === 1) fly = null;
+    }
+    sunLight.position.set(controls.target.x + 9, 16, 8); sunLight.target.position.copy(controls.target);
+    if (briObj && nowPad) {
+      nowPad.getWorldPosition(v);
+      briObj.position.set(v.x, v.y + 0.55 + (still ? 0 : Math.abs(Math.sin(t * 3.2)) * 0.55), v.z);
+      briObj.rotation.y = still ? 0 : Math.sin(t * 1.6) * 0.3;
+      if (!still) nowPad.scale.setScalar(1 + Math.sin(t * 4) * 0.05);
+    } else if (briObj) briObj.visible = false;
+    pads.forEach(m => { const p = m.userData.pad; if (p !== nowPad) p.scale.setScalar(p === hover && !p.userData.locked ? 1.08 : 1); });
+    if (!still) flags.forEach((f, i) => { f.rotation.y = Math.sin(t * 3 + i) * 0.35; });
+    controls.update();
+    renderer.render(scene, camera);
+    updateLabels();
+  }
+  resize(); loop();
+
+  window.World3D = { rebuild, goTo };
+  host.dataset.ready = '1';
+  if (typeof renderKid === 'function') renderKid();
+}

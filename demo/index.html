@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bright Minds Home · Demo</title>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/baloo-2@5/600.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/baloo-2@5/800.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/nunito@5/400.css">
@@ -280,6 +281,23 @@ select{font:inherit;border:2px solid var(--ink);border-radius:10px;padding:8px 1
   .stop{width:110px}.stop button{width:64px;height:64px;font-size:26px}.stop.now button::after{width:64px;height:64px}
   .stop .lbl{font-size:12px}
 }
+
+/* ---------- mundo 3D ---------- */
+.w3d{position:relative;height:min(74vh,660px);min-height:420px;border:3px solid var(--ink);border-radius:30px;overflow:hidden;margin:0 auto 30px;max-width:880px;
+  background:linear-gradient(180deg,#E6F4FF 0%,#F6FBFF 55%,#FFF6E6 100%);box-shadow:0 8px 0 var(--ink)}
+.w3d-stage,.w3d-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.w3d-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.w3d-lbl{position:absolute;left:0;top:0;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:0 10px;font-weight:800;font-size:13px;white-space:nowrap;box-shadow:0 2px 0 var(--ink)}
+.w3d-lbl.now{background:var(--coral);color:#fff}
+.w3d-nav{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.92);border:3px solid var(--ink);border-radius:999px;padding:6px;box-shadow:0 4px 0 var(--ink)}
+.w3d-nav button{width:44px;height:44px;border-radius:50%;border:3px solid var(--ink);background:var(--sun);font-size:18px;font-weight:800}
+.w3d-nav button[disabled]{background:#E3E7EF;color:#9AA3B8;border-color:#9AA3B8;cursor:not-allowed}
+.w3d-name{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:18px;line-height:1.05;padding:0 8px;min-width:150px}
+.w3d-name small{display:block;font-family:"Nunito",system-ui,sans-serif;font-size:12px;font-weight:700;color:var(--muted)}
+.w3d-name em{font-style:normal;color:var(--coral)}
+.w3d-hint{position:absolute;right:16px;top:14px;background:rgba(255,255,255,.9);border:2px solid var(--ink);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700}
+.vt{border:3px solid var(--ink);background:#fff;border-radius:999px;padding:6px 14px;font-weight:800;font-size:14px}
+@media (max-width:760px){.w3d{height:62vh;min-height:380px;border-radius:22px}.w3d-name{font-size:15px;min-width:0}.w3d-hint{display:none}}
 @media (max-width:760px){
   .top{flex-wrap:wrap;padding:10px 14px}
   .roles{margin-left:0;width:100%;justify-content:space-between}
@@ -362,10 +380,17 @@ select{font:inherit;border:2px solid var(--ink);border-radius:10px;padding:8px 1
         <div class="hud-right">
           <span class="counter" title="Estampas ganadas"><svg viewBox="0 0 60 60" aria-hidden="true"><use href="#st-star"/></svg><span id="nb-goal">0</span></span>
           <button class="snd" id="snd" aria-label="Sonido"></button>
+          <button class="vt" id="view-toggle" hidden></button>
           <div class="grade-pick" role="group" aria-label="Grado"></div>
         </div>
       </div>
       <div class="grade-title"><h2 id="nb-title"></h2><span id="nb-level"></span></div>
+      <div class="w3d" id="world3d" tabindex="0" hidden aria-label="Mapa 3D de islas. Usa las flechas para cambiar de isla.">
+        <div class="w3d-stage"></div>
+        <div class="w3d-labels" aria-hidden="true"></div>
+        <span class="w3d-hint">Arrastra para girar · toca una base para jugar</span>
+        <div class="w3d-nav"><button class="w3d-prev" aria-label="Isla anterior">◀</button><div class="w3d-name" aria-live="polite"></div><button class="w3d-next" aria-label="Isla siguiente">▶</button></div>
+      </div>
       <div id="units"></div>
       <div class="chest">
         <h3><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="16" width="32" height="20" rx="3" fill="#B9773F" stroke="#1E2A5A" stroke-width="3"/><path d="M4 18a16 10 0 0 1 32 0" fill="#D08A4C" stroke="#1E2A5A" stroke-width="3"/><rect x="17" y="18" width="6" height="7" rx="1" fill="#FFC93C" stroke="#1E2A5A" stroke-width="2"/></svg>Mi cofre de estampas</h3>
@@ -625,6 +650,7 @@ document.querySelectorAll(".roles button").forEach(b=>b.addEventListener("click"
   document.querySelectorAll(".roles button").forEach(x=>x.setAttribute("aria-pressed",x===b));
   document.querySelectorAll(".view").forEach(v=>v.classList.remove("on"));
   $("#v-"+b.dataset.role).classList.add("on");
+  if(b.dataset.role==="kid")renderKid();
 }));
 
 /* ---------------- Vista alumno ---------------- */
@@ -670,7 +696,10 @@ function renderKid(){
   const all=[];Object.values(G).forEach(g=>g.units.forEach(u=>u.pages.forEach(p=>{if(p.ex)all.push(p)})));
   all.forEach(p=>A.append(el("div",{class:"slot",title:p.t},state.done[p.id]?`<svg width="56" height="56" viewBox="0 0 60 60"><use href="#${p.sticker}"/></svg>`:"")));
   $("#nb-goal").textContent=`${Object.keys(state.done).length} / ${all.length}`;
-  revealIsles();
+  const use3d=!!window.World3D&&!state.lite;
+  $("#world3d").hidden=!use3d;$("#units").hidden=use3d;
+  const vt=$("#view-toggle");vt.hidden=!window.World3D;vt.textContent=use3d?"Vista sencilla":"Vista 3D";
+  if(use3d)World3D.rebuild();else revealIsles();
 }
 /* Aparición de islas al hacer scroll (un solo efecto, respeta movimiento reducido) */
 let io=null;
@@ -693,6 +722,7 @@ function sfx(kind){
     o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.02);t+=d*.85;});
 }
 function drawSnd(){$("#snd").textContent=state.mute?"🔇":"🔊";$("#snd").setAttribute("aria-pressed",!state.mute);}
+$("#view-toggle").addEventListener("click",()=>{state.lite=!state.lite;save();sfx("tap");renderKid();});
 $("#snd").addEventListener("click",()=>{state.mute=!state.mute;save();drawSnd();sfx("tap");});
 drawSnd();
 /* Confeti */
@@ -991,5 +1021,6 @@ renderCodes();renderAccess();
 
 renderKid();
 </script>
+<script type="module" src="mundo3d.js"></script>
 </body>
 </html>

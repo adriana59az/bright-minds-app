@@ -11,7 +11,7 @@ Plataforma de inglés para practicar en casa (primaria, 1.º a 6.º), basada en 
 
 ## Ver la demo
 
-Abre `demo/index.html` en Chrome. Para publicarla gratis: **Settings → Pages → Branch: main → carpeta `/ (root)`** y entra a `https://adriana59az.github.io/bright-minds-app/`.
+La vista 3D necesita que la página esté publicada (GitHub Pages). Si abres `demo/index.html` directo desde tu compu, se muestra la vista sencilla. Para publicarla gratis: **Settings → Pages → Branch: main → carpeta `/ (root)`** y entra a `https://adriana59az.github.io/bright-minds-app/`.
 
 ## Cómo probar el acceso
 
@@ -26,9 +26,14 @@ Abre `demo/index.html` en Chrome. Para publicarla gratis: **Settings → Pages �
 - [x] Unidad 1 de 1.º completa: 9 páginas basadas en el workbook
 - [x] Página de inicio con alta por código (maestra → papá → alumno con clave de dibujos)
 - [x] Mundo de aventura: islas por unidad, camino de niveles, sonidos y confeti
+- [x] Mundo 3D tipo maqueta (Three.js) con vista sencilla para equipos lentos
 - [ ] Validación con papás y directores
 - [ ] Legal y fiscal (figura, pacto de socias, marca, aviso de privacidad)
 - [ ] MVP con cuentas, pagos y avance real
+
+## Créditos
+
+- [Three.js](https://threejs.org) (licencia MIT), incluido en `demo/vendor/`.
 
 ## Notas
 
