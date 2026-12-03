@@ -46,7 +46,23 @@ def main():
         pg.goto(DEMO.as_uri())
         pg.evaluate("localStorage.clear()")
         pg.reload()
-        pg.click("[data-role=kid]")
+        # Entra como alumno desde la portada, igual que un niño nuevo:
+        # Soy alumno -> código -> datos del papá -> privacidad -> clave de dibujos
+        pg.click("#ch-kid")
+        pg.fill("#code-in", "BM3A-K7P2")
+        pg.click("#code-go")
+        pg.fill("#p-name", "Prueba")
+        pg.fill("#p-phone", "5512345678")
+        pg.click("#w-next")
+        pg.check("#c1")
+        pg.click("#w-next")
+        clave = ["🐶", "🌙", "⭐"]
+        for d in clave:
+            pg.click(f'.pics button[data-p="{d}"]')
+        pg.click("#w-done")
+        pg.click("#w-kid")
+        for d in clave:
+            pg.click(f'.pics button[data-p="{d}"]')
         # La primera vez el alumno arma su personaje (opciones en inglés)
         if not pg.is_visible("#avmaker"):
             fallas.append("No apareció la pantalla para armar el personaje")

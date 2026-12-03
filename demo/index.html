@@ -227,6 +227,65 @@ select{font:inherit;border:2px solid var(--ink);border-radius:10px;padding:8px 1
 .admin-login{max-width:440px;margin:20px auto}
 .site-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:1080px;margin:0 auto;padding:16px 16px 28px;border-top:2px dashed var(--rule);font-size:13px;color:var(--muted)}
 .site-foot a{color:var(--muted)}
+.foot-links{display:flex;gap:16px;flex-wrap:wrap}
+/* ---------- portada: secciones ---------- */
+.site-nav{margin-left:auto;display:flex;gap:2px}
+.site-nav button{border:0;background:none;color:#fff;padding:6px 12px;border-radius:999px;font-weight:700;font-size:14px;opacity:.85}
+.site-nav button:hover{opacity:1;background:rgba(255,255,255,.12)}
+.enter-btn{border:2px solid var(--ink);background:var(--sun);color:var(--ink);border-radius:999px;padding:6px 18px;font-weight:800;font-size:14px;box-shadow:2px 2px 0 #0B1233}
+body[data-view=home] .roles{display:none}
+body:not([data-view=home]) .site-nav,body:not([data-view=home]) .enter-btn{display:none}
+body:not([data-view=home]) .roles{margin-left:auto;width:auto}
+.badges{display:flex;gap:8px;flex-wrap:wrap}
+.badges span{background:#fff;border:2px solid var(--ink);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700}
+.sec,#access{scroll-margin-top:90px}
+.sec{margin-top:72px}
+.sec h2{font-size:36px;font-weight:800;margin-bottom:14px}
+.kicker{margin:0 0 4px;font-weight:800;color:var(--coral);text-transform:uppercase;letter-spacing:1px;font-size:13px}
+.sec-lead{color:var(--muted);margin:-4px 0 20px;max-width:60ch}
+.sec-note{color:var(--muted);margin:16px 0 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:18px;box-shadow:4px 4px 0 var(--ink);display:flex;flex-direction:column;gap:4px}
+.card .ic{width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-size:24px;margin-bottom:6px}
+.card b{font-family:"Baloo 2",system-ui,sans-serif;font-size:20px;font-weight:800;line-height:1.15}
+.card>span:not(.ic){color:var(--muted);font-size:15px}
+.steps-row{grid-template-columns:repeat(3,1fr)}
+.steps-row li{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:16px;box-shadow:4px 4px 0 var(--ink)}
+.grades .card .num{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:30px;line-height:1;width:56px;height:56px;border-radius:14px;border:2px solid var(--ink);display:grid;place-items:center;margin-bottom:8px}
+.grades .card .lvl{font-size:13px;font-weight:700;color:var(--ink);background:var(--soft);border-radius:6px;padding:1px 8px;align-self:flex-start}
+.grades .card ul{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:14px}
+.about{display:flex;gap:22px;align-items:center;background:var(--paper);border:2px solid var(--ink);border-radius:18px;padding:24px;box-shadow:6px 6px 0 var(--ink)}
+.about p:last-child{margin:0;max-width:62ch}
+.price-card{background:var(--ink);color:#fff;border:2px solid var(--ink);border-radius:18px;padding:24px 26px;box-shadow:6px 6px 0 var(--sun);max-width:520px}
+.price-card b.disp{font-size:24px;font-weight:800}
+.price-card .amount{font-family:"Baloo 2",system-ui,sans-serif;font-size:48px;font-weight:800;line-height:1.1}
+.price-card .amount small{font-family:"Nunito",system-ui,sans-serif;font-size:15px;font-weight:600;opacity:.8}
+.price-card ul{padding-left:20px;margin:12px 0}
+.price-card .note{opacity:.8;font-size:14px}
+.price-card .btn{background:var(--sun);color:var(--ink);border-color:var(--sun)}
+.faq{display:grid;gap:10px;max-width:760px}
+.faq details{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:12px 16px}
+.faq summary{font-weight:800;cursor:pointer}
+.faq details p{margin:8px 0 0;color:var(--muted)}
+@media (max-width:760px){
+  .site-nav{order:5;width:100%;margin-left:0;overflow-x:auto;justify-content:space-between}
+  .site-nav button{padding:6px 8px;font-size:13px;white-space:nowrap}
+  .enter-btn{margin-left:auto;padding:5px 14px}
+  .top{gap:10px}
+  .brand svg{width:30px;height:30px}
+  .brand b{font-size:18px}.brand small{display:none}
+  .demo-tag{font-size:11px;padding:1px 6px}
+  .sec,#access{scroll-margin-top:110px}
+  /* en celular: título, luego los botones de entrar y después la isla */
+  .home{display:flex;flex-direction:column}
+  .home>div:first-child{display:contents}
+  .home h1{order:1}.home .lead{order:2;margin-bottom:0}.home .access{order:3}.hero3d,.hero-scene{order:4;margin:0 auto}.home .badges{order:5}
+  .hero3d{height:220px}
+  .steps-row{grid-template-columns:1fr}
+  .sec{margin-top:52px}.sec h2{font-size:28px}
+  .about{flex-direction:column;align-items:flex-start;padding:20px}
+  .price-card .amount{font-size:40px}
+}
 .site-foot a:hover{color:var(--ink)}
 @media (max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
 .codebox{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:16px;text-align:center;margin-top:10px}
@@ -399,7 +458,7 @@ select{font:inherit;border:2px solid var(--ink);border-radius:10px;padding:8px 1
   .hello .me{width:58px;height:58px}.hello .me svg.mono{width:50px;height:50px}.char{width:70px}}
 </style>
 </head>
-<body>
+<body data-view="home">
 
 <header class="top">
   <div class="brand">
@@ -407,11 +466,13 @@ select{font:inherit;border:2px solid var(--ink);border-radius:10px;padding:8px 1
     <div><b>Bright Minds Home</b><br><small>Inglés en casa · 1.º a 6.º</small></div>
   </div>
   <span class="demo-tag">Demo</span>
-  <nav class="roles" aria-label="Ver como">
-    <button data-role="home" aria-pressed="true">Inicio</button>
-    <button data-role="kid" aria-pressed="false">Alumno</button>
-    <button data-role="parent" aria-pressed="false">Papá o mamá</button>
+  <nav class="site-nav" aria-label="Secciones">
+    <button data-sec="como">Cómo funciona</button><button data-sec="grados">Grados</button><button data-sec="precio">Precio</button><button data-sec="preguntas">Preguntas</button>
   </nav>
+  <nav class="roles" aria-label="Volver">
+    <button data-role="home" aria-pressed="true">Inicio</button>
+  </nav>
+  <button class="enter-btn" id="enter-btn">Entrar</button>
 </header>
 
 <main>
@@ -437,16 +498,91 @@ select{font:inherit;border:2px solid var(--ink);border-radius:10px;padding:8px 1
         </svg>
         <h1>Lo que ven en clase, para practicar en casa</h1>
         <p class="lead">Ejercicios cortos de inglés con lo mismo que trabaja la maestra en el salón. Tu hijo gana estampas y tú ves su avance.</p>
-        <ol class="steps">
-          <li><div><b>La maestra da de alta a tu hijo</b><span>Te manda un código por WhatsApp o en un papelito.</span></div></li>
-          <li><div><b>Tocan “Soy alumno” y escriben el código</b><span>Tus datos, el aviso de privacidad y una clave de dibujos para tu hijo.</span></div></li>
-          <li><div><b>Tu hijo practica 10 minutos al día</b><span>Entra con su clave de dibujos, sin correo ni contraseña.</span></div></li>
-        </ol>
+        <div class="badges"><span>De 1.º a 6.º de primaria</span><span>Alineado al MCER</span><span>Prepara para A2 Key for Schools</span></div>
       </div>
-      <div class="access">
+      <div class="access" id="access">
         <div class="access-body" id="access-body" aria-live="polite"></div>
       </div>
     </div>
+
+    <section class="sec" id="como" aria-labelledby="como-t">
+      <p class="kicker">Cómo funciona</p>
+      <h2 id="como-t">Empezar toma 5 minutos</h2>
+      <ol class="steps steps-row">
+        <li><div><b>La maestra da de alta a tu hijo</b><span>Te manda un código por WhatsApp o en un papelito.</span></div></li>
+        <li><div><b>Tocan “Soy alumno” y escriben el código</b><span>Tus datos, el aviso de privacidad y una clave de dibujos para tu hijo.</span></div></li>
+        <li><div><b>Tu hijo practica 10 minutos al día</b><span>Entra con su clave de dibujos, sin correo ni contraseña.</span></div></li>
+      </ol>
+    </section>
+
+    <section class="sec" id="practica" aria-labelledby="practica-t">
+      <p class="kicker">Lo que practica tu hijo</p>
+      <h2 id="practica-t">Las 4 habilidades, jugando</h2>
+      <div class="cards">
+        <div class="card"><span class="ic" style="background:#CFE6F7" aria-hidden="true">🎧</span><b>Escuchar</b><span>Oye palabras y frases en inglés y elige la correcta.</span></div>
+        <div class="card"><span class="ic" style="background:#FBD3DD" aria-hidden="true">🎤</span><b>Hablar</b><span>Repite frases en voz alta con el micrófono.</span></div>
+        <div class="card"><span class="ic" style="background:#D5EFDF" aria-hidden="true">📖</span><b>Leer</b><span>Une palabras con dibujos y ordena oraciones.</span></div>
+        <div class="card"><span class="ic" style="background:#FFEAB0" aria-hidden="true">✏️</span><b>Escribir</b><span>Deletrea palabras letra por letra.</span></div>
+      </div>
+      <p class="sec-note">Cada página terminada le da una estampa para su cofre, y avanza de isla en isla por su mapa.</p>
+    </section>
+
+    <section class="sec" id="grados" aria-labelledby="grados-t">
+      <p class="kicker">Grados</p>
+      <h2 id="grados-t">Un camino de 1.º a 6.º rumbo a A2</h2>
+      <p class="sec-lead">Sigue el programa de Bright Minds. Cada grado tiene sus unidades, con lo mismo que ven en el taller.</p>
+      <div class="cards grades" id="grados-list"></div>
+    </section>
+
+    <section class="sec" id="papas" aria-labelledby="papas-t">
+      <p class="kicker">Para papás y mamás</p>
+      <h2 id="papas-t">Tú ves su avance</h2>
+      <div class="cards">
+        <div class="card"><span class="ic" style="background:#D5EFDF" aria-hidden="true">📊</span><b>Avance por habilidad</b><span>Cuánto lleva en escuchar, hablar, leer y escribir.</span></div>
+        <div class="card"><span class="ic" style="background:#CFE6F7" aria-hidden="true">💬</span><b>Reporte por WhatsApp</b><span>Un resumen cada semana, si tú lo pides.</span></div>
+        <div class="card"><span class="ic" style="background:#FFEAB0" aria-hidden="true">🔒</span><b>Su privacidad</b><span>La cuenta es tuya. De tu hijo solo pedimos su nombre y su grupo.</span></div>
+      </div>
+    </section>
+
+    <section class="sec about" id="nosotros" aria-labelledby="nosotros-t">
+      <svg width="84" height="84" viewBox="0 0 64 64" aria-hidden="true"><use href="#bri"/></svg>
+      <div>
+        <p class="kicker">Quiénes somos</p>
+        <h2 id="nosotros-t">Hecho por las maestras de Bright Minds</h2>
+        <p>Bright Minds da el taller de inglés en la escuela. Miss Esmeralda y su equipo arman cada unidad de la app con lo que trabajan en el salón, para que en casa se practique lo mismo.</p>
+      </div>
+    </section>
+
+    <section class="sec" id="precio" aria-labelledby="precio-t">
+      <p class="kicker">Precio</p>
+      <h2 id="precio-t">Un plan para toda la familia</h2>
+      <div class="price-card">
+        <div><b class="disp">Plan Familia</b><div class="amount">$129 <small>MXN al mes, IVA incluido</small></div></div>
+        <ul>
+          <li>Hasta 3 hijos en una cuenta</li>
+          <li>Todos los grados y unidades</li>
+          <li>Reporte semanal por WhatsApp</li>
+          <li>Paga con tarjeta, en OXXO o por transferencia</li>
+        </ul>
+        <p class="note">Es opcional: la clase de inglés en la escuela no depende de este plan.</p>
+        <button class="btn" id="price-go">Empezar con mi código</button>
+      </div>
+    </section>
+
+    <section class="sec" id="preguntas" aria-labelledby="preguntas-t">
+      <p class="kicker">Preguntas frecuentes</p>
+      <h2 id="preguntas-t">Lo que más nos preguntan</h2>
+      <div class="faq">
+        <details><summary>¿De dónde saco el código?</summary><p>Te lo da la maestra de Bright Minds de tu escuela, por WhatsApp o en un papelito. Cada código es de un solo uso.</p></details>
+        <details><summary>¿Para qué edades es?</summary><p>Para niños de 1.º a 6.º de primaria. Cada grado tiene su propio camino de unidades.</p></details>
+        <details><summary>¿Cuánto tiempo al día?</summary><p>Con 10 minutos al día es suficiente. Cada página dura pocos minutos.</p></details>
+        <details><summary>¿Funciona en mi celular?</summary><p>Sí. Si el celular es sencillo, la app usa una vista más ligera.</p></details>
+        <details><summary>¿Qué datos piden de mi hijo?</summary><p>Solo su nombre y su grupo, que ya trae el código. No pedimos foto, CURP ni dirección.</p></details>
+        <details><summary>¿Quién escucha las grabaciones de voz?</summary><p>Solo su maestra, y solo si tú lo autorizas. Se borran al terminar el ciclo escolar.</p></details>
+        <details><summary>¿Es obligatorio pagar?</summary><p>No. La clase de inglés en la escuela no depende de este plan.</p></details>
+        <details><summary>¿Qué nivel alcanzan?</summary><p>El programa va rumbo al nivel A2 del MCER y prepara para el examen A2 Key for Schools.</p></details>
+      </div>
+    </section>
   </section>
   <!-- ===== ALUMNO ===== -->
   <section class="view" id="v-kid">
@@ -602,7 +738,7 @@ select{font:inherit;border:2px solid var(--ink);border-radius:10px;padding:8px 1
     </div>
   </section>
 </main>
-<footer class="site-foot"><span>Bright Minds en Casa · Alineado al MCER</span><a href="#admin" id="team-link">Acceso del equipo</a></footer>
+<footer class="site-foot"><span>Bright Minds en Casa · Alineado al MCER</span><span class="foot-links"><a href="#" onclick="return false">Aviso de privacidad</a><a href="#admin" id="team-link">Acceso del equipo</a></span></footer>
 
 <!-- ===== REPRODUCTOR ===== -->
 <div class="player" id="player" role="dialog" aria-modal="true" aria-label="Lección">
@@ -978,6 +1114,7 @@ function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Ma
 
 /* ---------------- Roles ---------------- */
 function show(view){
+  document.body.dataset.view=view;
   document.querySelectorAll(".roles button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.role===view));
   document.querySelectorAll(".view").forEach(v=>v.classList.remove("on"));
   $("#v-"+view).classList.add("on");
@@ -1727,6 +1864,17 @@ $("#gen-code").addEventListener("click",()=>{
 });
 renderCodes();renderAccess();
 if(location.hash==="#admin")openAdmin();
+
+/* Portada: grados, menú de secciones y botón Entrar */
+const GCOL=["#FFC93C","#3E95D8","#2F9E62","#EF5B7F","#FFC93C","#3E95D8"];
+for(let g=1;g<=6;g++){const d=G[g];
+  $("#grados-list").insertAdjacentHTML("beforeend",`<div class="card"><span class="num" style="background:${GCOL[g-1]}">${g}.º</span><b>${d.title}</b><span class="lvl">${d.level}</span><ul>${d.units.map(u=>`<li>${u.t}</li>`).join("")}</ul></div>`);}
+const toSec=id=>{if(document.body.dataset.view!=="home")show("home");document.getElementById(id).scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});};
+document.querySelectorAll(".site-nav button").forEach(b=>b.addEventListener("click",()=>toSec(b.dataset.sec)));
+const toAccess=t=>{if(document.body.dataset.view!=="home")show("home");tab=t;wiz=null;renderAccess();toSec("access");
+  const f=$("#access-body button:not(.back-link), #access-body input");if(f)f.focus({preventScroll:true});};
+$("#enter-btn").addEventListener("click",()=>toAccess("choose"));
+$("#price-go").addEventListener("click",()=>toAccess("activate"));
 
 renderKid();
 </script>
