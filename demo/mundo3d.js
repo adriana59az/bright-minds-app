@@ -146,12 +146,72 @@ function init() {
     g.rotation.z = -0.15; g.scale.setScalar(0.9);
     return g;
   }
+  /* El personaje del alumno en 3D: de bloques, con su ropa, peinado y extra */
+  function mono3d(a) {
+    const g = new THREE.Group();
+    const CL = { red: 0xE5484D, orange: 0xF5A048, yellow: 0xFFC93C, green: 0x2F9E62, blue: 0x3E95D8, purple: 0x7E57C2, pink: 0xEF5B7F, black: 0x2A2F45, white: 0xF4F6FA, gray: 0x9AA3B8, brown: 0x8B5A2B };
+    const HC = { black: 0x2B1B12, brown: 0x6B3F22, blonde: 0xF1D27A, red: 0xB4452B, blue: 0x3E95D8, pink: 0xEF5B7F };
+    const box = (w, h, d, color, x, y, z) => { const m = mesh(new THREE.BoxGeometry(w, h, d), mat(color)); m.position.set(x, y, z); g.add(m); return m; };
+    const skin = new THREE.Color(a.skin || '#F1C08F').getHex();
+    const T = CL[a.topC] ?? CL.blue, B = CL[a.bottomC] ?? CL.blue, F = CL[a.shoesC] ?? CL.white, H = HC[a.hairC] ?? HC.brown;
+    const dress = a.top === 'dress', longS = ['hoodie', 'sweater', 'jacket'].includes(a.top);
+    // zapatos y piernas
+    const shoeH = a.shoes === 'boots' ? 0.32 : 0.14;
+    [-0.17, 0.17].forEach(x => {
+      box(0.3, shoeH, 0.4, F, x, shoeH / 2, 0.04);
+      const legC = dress || a.bottom === 'skirt' ? skin : B;
+      box(0.28, 0.62 - shoeH, 0.28, legC, x, shoeH + (0.62 - shoeH) / 2, 0);
+      if (!dress && a.bottom === 'shorts') box(0.29, 0.3, 0.29, B, x, 0.48, 0);
+    });
+    if (!dress && a.bottom === 'skirt') { const s = mesh(new THREE.CylinderGeometry(0.3, 0.48, 0.3, 4), mat(B)); s.rotation.y = Math.PI / 4; s.position.y = 0.52; g.add(s); }
+    // torso y brazos
+    box(0.66, 0.62, 0.36, T, 0, 0.93, 0);
+    if (dress) { const s = mesh(new THREE.CylinderGeometry(0.4, 0.58, 0.42, 4), mat(T)); s.rotation.y = Math.PI / 4; s.position.y = 0.5; g.add(s); }
+    if (a.top === 'jacket') box(0.16, 0.6, 0.02, CL.white, 0, 0.93, 0.18);
+    [-0.45, 0.45].forEach(x => {
+      box(0.22, 0.6, 0.24, longS ? T : skin, x, 0.92, 0);
+      if (!longS && !dress) box(0.23, 0.22, 0.25, T, x, 1.11, 0);
+    });
+    // cabeza
+    box(0.56, 0.52, 0.5, skin, 0, 1.52, 0);
+    const eyeM = mat(C.ink);
+    [-0.12, 0.12].forEach((x, i) => {
+      const e = a.face === 'wink' && i === 1 ? mesh(new THREE.BoxGeometry(0.1, 0.025, 0.02), eyeM) : mesh(new THREE.SphereGeometry(0.045, 10, 8), eyeM);
+      e.position.set(x, 1.56, 0.26); g.add(e);
+    });
+    if (a.face === 'surprised') { const m = mesh(new THREE.SphereGeometry(0.05, 10, 8), eyeM); m.position.set(0, 1.4, 0.26); g.add(m); }
+    else { const smile = mesh(new THREE.TorusGeometry(a.face === 'big smile' ? 0.1 : 0.08, 0.02, 6, 12, Math.PI), eyeM); smile.rotation.z = Math.PI; smile.position.set(0, 1.45, 0.26); g.add(smile); }
+    // pelo
+    if (a.hair !== 'bald') {
+      if (a.hair === 'curly') {
+        [[-0.2, 1.82, 0.05], [0, 1.85, 0.05], [0.2, 1.82, 0.05], [-0.2, 1.82, -0.18], [0.2, 1.82, -0.18], [0, 1.85, -0.18], [-0.3, 1.68, -0.05], [0.3, 1.68, -0.05]]
+          .forEach(([x, y, z]) => { const b = mesh(new THREE.SphereGeometry(0.15, 10, 8), mat(H)); b.position.set(x, y, z); g.add(b); });
+      } else if (a.hair === 'spiky') {
+        box(0.6, 0.12, 0.54, H, 0, 1.8, -0.01);
+        [[-0.18, 0.1], [0, -0.05], [0.18, 0.1], [0, 0.2]].forEach(([x, z]) => { const c = mesh(new THREE.ConeGeometry(0.1, 0.24, 4), mat(H)); c.position.set(x, 1.95, z - 0.05); g.add(c); });
+      } else {
+        box(0.6, 0.14, 0.54, H, 0, 1.81, -0.01);
+        box(0.6, 0.36, 0.1, H, 0, 1.64, -0.25);
+        if (a.hair === 'long') { box(0.62, 0.6, 0.14, H, 0, 1.45, -0.26); [-0.3, 0.3].forEach(x => box(0.06, 0.55, 0.46, H, x, 1.5, -0.02)); }
+        if (a.hair === 'pigtails') [-0.38, 0.38].forEach(x => box(0.16, 0.3, 0.16, H, x, 1.58, -0.1));
+        if (a.hair === 'bun') { const b = mesh(new THREE.SphereGeometry(0.16, 10, 8), mat(H)); b.position.set(0, 1.96, -0.12); g.add(b); }
+      }
+    }
+    // extras
+    if (a.acc === 'cap') { box(0.62, 0.18, 0.56, C.coral, 0, 1.86, 0); box(0.5, 0.04, 0.28, C.coral, 0, 1.79, 0.36); }
+    if (a.acc === 'crown') [-0.18, 0, 0.18].forEach(x => { const c = mesh(new THREE.ConeGeometry(0.1, 0.24, 4), mat(C.sun)); c.position.set(x, 2.0, 0); g.add(c); });
+    if (a.acc === 'glasses') [-0.12, 0.12].forEach(x => { const r = mesh(new THREE.TorusGeometry(0.08, 0.018, 6, 16), eyeM); r.position.set(x, 1.56, 0.27); g.add(r); });
+    if (a.acc === 'headphones') { box(0.64, 0.06, 0.08, C.ink, 0, 1.84, 0); [-0.31, 0.31].forEach(x => box(0.08, 0.2, 0.2, C.sky, x, 1.55, 0)); }
+    if (a.acc === 'bow') [-0.1, 0.1].forEach(x => { const c = mesh(new THREE.ConeGeometry(0.08, 0.16, 4), mat(C.coral)); c.rotation.z = x > 0 ? -Math.PI / 2 : Math.PI / 2; c.position.set(0.22 + x, 1.9, 0); g.add(c); });
+    g.scale.setScalar(1.15);
+    return g;
+  }
   const padTex = {};
   function padTexture(kind, label) {
     const key = kind + label;
     if (padTex[key]) return padTex[key];
-    const bg = { done: '#FFC93C', now: '#EF5B7F', open: '#FFFFFF', locked: '#D9DEE8' }[kind];
-    const fg = { done: '#1E2A5A', now: '#FFFFFF', open: '#1E2A5A', locked: '#8892AA' }[kind];
+    const bg = { done: '#FFC93C', now: '#EF5B7F', open: '#FFFFFF', locked: '#D9DEE8', special: '#FFE7A0', specialDone: '#FFC93C' }[kind];
+    const fg = { done: '#1E2A5A', now: '#FFFFFF', open: '#1E2A5A', locked: '#8892AA', special: '#1E2A5A', specialDone: '#1E2A5A' }[kind];
     const tx = canvasTex((x, w, h) => {
       x.fillStyle = bg; x.beginPath(); x.arc(w / 2, h / 2, w / 2 - 2, 0, Math.PI * 2); x.fill();
       x.fillStyle = fg; x.textAlign = 'center'; x.textBaseline = 'middle';
@@ -203,19 +263,22 @@ function init() {
     }
     const sch = school(); sch.position.set(5.2, TOP, -2.4); sch.rotation.y = -0.35; g.add(sch); flags.push(sch.userData.flag);
 
-    const pts = stopLayout(u.pages.length);
+    // lección especial (opcional): una base dorada al final del camino
+    const sp = typeof SPECIAL_BY !== 'undefined' ? SPECIAL_BY['g' + state.grade + 'u' + (i + 1)] : null;
+    const stops = sp ? [...u.pages, sp] : u.pages;
+    const pts = stopLayout(stops.length);
     if (pts.length > 1) {
       const curve = new THREE.CatmullRomCurve3(pts, false, 'catmullrom', 0.3);
       const tube = mesh(new THREE.TubeGeometry(curve, 120, 0.36, 8, false), mat(C.sand), { cast: false });
       tube.scale.y = 0.18; tube.position.y = TOP * 0.82 + 0.05; g.add(tube);
     }
     let nowFound = isles.some(x => x.userData.hasNow);
-    u.pages.forEach((p, j) => {
+    stops.forEach((p, j) => {
       const done = !!state.done[p.id], locked = !!(p.locked || !p.ex);
-      let kind = done ? 'done' : locked ? 'locked' : 'open';
+      let kind = p.special ? (done ? 'specialDone' : 'special') : done ? 'done' : locked ? 'locked' : 'open';
       if (kind === 'open' && !nowFound) { kind = 'now'; nowFound = true; g.userData.hasNow = true; }
-      const label = { done: '✓', locked: '🔒', now: '▶', open: String(j + 1) }[kind];
-      const colors = { done: C.sun, now: C.coral, open: C.white, locked: 0xD9DEE8 };
+      const label = { done: '✓', locked: '🔒', now: '▶', open: String(j + 1), special: '★', specialDone: '★' }[kind];
+      const colors = { done: C.sun, now: C.coral, open: C.white, locked: 0xD9DEE8, special: 0xFFE7A0, specialDone: C.sun };
       const pad = new THREE.Group();
       const base = mesh(new THREE.CylinderGeometry(0.82, 0.9, 0.22, 32), mat(C.ink)); base.position.y = 0.11; pad.add(base);
       const top = mesh(new THREE.CylinderGeometry(0.72, 0.76, 0.32, 32), mat(colors[kind]));
@@ -224,7 +287,7 @@ function init() {
       const face = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 1.4), new THREE.MeshStandardMaterial({ map: padTexture(kind, label), transparent: true, roughness: 0.7 }));
       face.rotation.x = -Math.PI / 2; face.position.y = 0.545; face.receiveShadow = true; pad.add(face);
       pad.position.copy(pts[j]);
-      pad.userData = { page: p, locked, kind, title: p.t, j };
+      pad.userData = { page: p, locked, kind, title: p.special ? '★ Especial +30' : p.t, j };
       top.userData.pad = pad; base.userData.pad = pad;
       pads.push(top, base);
       g.add(pad);
@@ -243,7 +306,8 @@ function init() {
     clearWorld();
     const units = G[state.grade].units;
     units.forEach((u, i) => { const g = buildIsland(u, i); isles.push(g); world.add(g); });
-    briObj = bri(); world.add(briObj);
+    const me = typeof window.myAvatar === 'function' ? window.myAvatar() : null;
+    briObj = me ? mono3d(me) : bri(); world.add(briObj);
     const nowIsle = isles.findIndex(g => g.userData.hasNow);
     if (rebuild.grade !== state.grade) { focus = nowIsle >= 0 ? nowIsle : 0; rebuild.grade = state.grade; jump(); }
     placeLabels(); updateNav();

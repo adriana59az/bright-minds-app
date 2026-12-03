@@ -9,6 +9,7 @@ grado e isla, contesta cada ejercicio y revisa que la app diga que está bien.
 Termina con código 1 si algo falla.
 """
 import pathlib
+import re
 import sys
 
 from playwright.sync_api import sync_playwright
@@ -29,7 +30,9 @@ def contestar(pg, ex):
     elif t in ("order", "spell"):
         piezas = ex["words"] if t == "order" else list(ex["word"])
         for w in piezas:
-            pg.locator("#p-body .chips:not(.answer) .chip:not(.used)", has_text=w).first.click()
+            # texto exacto: "in" no debe tocar la ficha "morning."
+            pg.locator("#p-body .chips:not(.answer) .chip:not(.used)",
+                       has_text=re.compile("^" + re.escape(w) + "$")).first.click()
     pg.click("#p-check")
 
 
@@ -43,7 +46,34 @@ def main():
         pg.goto(DEMO.as_uri())
         pg.evaluate("localStorage.clear()")
         pg.reload()
-        pg.evaluate("show('kid')")  # el menú ya no tiene acceso directo al alumno
+        # Entra como alumno desde la portada, igual que un niño nuevo:
+        # Soy alumno -> código -> datos del papá -> privacidad -> clave de dibujos
+        pg.click("#ch-kid")
+        pg.fill("#code-in", "BM3A-K7P2")
+        pg.click("#code-go")
+        pg.fill("#p-name", "Prueba")
+        pg.fill("#p-phone", "5512345678")
+        pg.click("#w-next")
+        pg.check("#c1")
+        pg.click("#w-next")
+        clave = ["🐶", "🌙", "⭐"]
+        for d in clave:
+            pg.click(f'.pics button[data-p="{d}"]')
+        pg.click("#w-done")
+        pg.click("#w-kid")
+        for d in clave:
+            pg.click(f'.pics button[data-p="{d}"]')
+        # La primera vez el alumno arma su personaje (opciones en inglés)
+        if not pg.is_visible("#avmaker"):
+            fallas.append("No apareció la pantalla para armar el personaje")
+        else:
+            pg.click('#av-body [data-tab="1"]')
+            pg.click('#av-body button[data-k=hair][data-v=curly]')
+            pg.click('#av-body [data-tab="2"]')
+            pg.click('#av-body button[data-k=top][data-v=hoodie]')
+            pg.click("#av-done")
+            if pg.evaluate("!myAvatar() || myAvatar().hair !== 'curly' || myAvatar().top !== 'hoodie'"):
+                fallas.append("El personaje no se guardó")
         for g in range(1, 7):
             pg.locator(".grade-pick button").nth(g - 1).click()
             islas = pg.locator(".isle")
@@ -63,8 +93,12 @@ def main():
                         pg.click("#p-check")
                     pg.click("#back")
                     paginas += 1
+        puntos = pg.evaluate("points()")
+        ganados = pg.evaluate("allChars().filter(c => c.won).map(c => c.n)")
+        especiales = pg.evaluate("Object.keys(SPECIAL).length")
         b.close()
-    print(f"Páginas jugadas: {paginas}")
+    print(f"Páginas jugadas: {paginas} (incluye {especiales} lecciones especiales)")
+    print(f"Puntos: {puntos} · Personajes ganados: {', '.join(ganados)}")
     for f in fallas + errores:
         print("FALLA:", f)
     sys.exit(1 if fallas or errores else 0)
