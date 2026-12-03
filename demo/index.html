@@ -339,6 +339,64 @@ select{font:inherit;border:2px solid var(--ink);border-radius:10px;padding:8px 1
   .ex{padding:20px 18px}.ex h2{font-size:24px}
   .foot{padding:14px 18px 18px}
 }
+
+/* ---------- mono del alumno, personajes y lecciones especiales ---------- */
+.hello .me{flex:none;position:relative;width:70px;height:70px;border:3px solid var(--ink);border-radius:50%;background:#DDEEFB;padding:0;display:grid;place-items:center;box-shadow:0 3px 0 var(--ink)}
+.hello .me svg.mono{width:60px;height:60px;margin-top:6px}
+.hello .me .bud{position:absolute;right:-14px;bottom:-8px;width:34px;height:34px}
+.hello .me .pen{position:absolute;left:-6px;top:-6px;width:24px;height:24px;border-radius:50%;background:var(--sun);border:2px solid var(--ink);font-size:12px;display:grid;place-items:center}
+.counter.pts{background:#fff}
+.grade-title .guide{display:inline-flex;align-items:center;gap:8px;margin:10px auto 0;background:#fff;color:var(--ink);text-shadow:none;border:3px solid var(--ink);border-radius:999px;padding:2px 14px 2px 4px;font-weight:800;font-size:15px;box-shadow:0 3px 0 var(--ink)}
+.grade-title .guide svg{width:38px;height:38px}
+.grade-title .guide span{background:none;padding:0;border-radius:0;font-size:15px;color:var(--ink)}
+.grade-title .guide small{font-weight:700;color:var(--muted);font-size:13px}
+.stop .me-on{position:absolute;bottom:100%;margin-bottom:-8px;display:flex;align-items:flex-end;pointer-events:none;animation:hop 1.1s ease-in-out infinite}
+.stop .me-on .mono{width:46px;height:74px}
+.stop .me-on .bud{width:34px;height:34px;margin-left:-10px}
+.stop.special button{background:#FFE7A0;border-style:dashed;font-size:32px}
+.stop.special.done button{background:var(--sun);border-style:solid}
+.stop.special .lbl{background:var(--sun)}
+.chest.friends{margin-top:24px;background:#DDEEFB}
+.chest.friends h3 .cnt{margin-left:auto;font-size:18px;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:0 12px}
+.chest.friends h4{font-family:"Baloo 2",system-ui,sans-serif;font-size:17px;margin:12px 0 6px}
+.chars-help{margin:-4px 0 4px;color:var(--muted);font-size:14px}
+.char-row{display:flex;gap:8px;flex-wrap:wrap}
+.char{width:78px;display:flex;flex-direction:column;align-items:center;gap:2px;border:3px solid var(--ink);border-radius:14px;background:#fff;padding:6px 2px 4px;box-shadow:0 3px 0 var(--ink)}
+.char b{font-family:"Baloo 2",system-ui,sans-serif;font-size:14px;line-height:1.1}
+.char[aria-pressed=true]{background:var(--sun)}
+.char.locked{border-style:dashed;border-color:rgba(30,42,90,.4);box-shadow:none;background:rgba(255,255,255,.5);color:var(--muted)}
+.char svg.sil{filter:grayscale(1) brightness(1.6) opacity(.35)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.won-new{display:flex;align-items:center;gap:12px;justify-content:center;flex-wrap:wrap;margin:6px auto 16px;background:#DDEEFB;border:3px solid var(--ink);border-radius:16px;padding:10px 16px;max-width:420px;text-align:left}
+.won-new svg{flex:none;animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+.pts-won{display:inline-block;background:var(--sun);border:2px solid var(--ink);border-radius:999px;padding:0 12px;font-weight:800;margin-bottom:12px}
+.avmaker{position:fixed;inset:0;background:rgba(30,42,90,.55);display:none;align-items:center;justify-content:center;z-index:25;padding:16px}
+.avmaker.on{display:flex}
+.avmaker .sheet{background-image:none}
+.av-head{display:flex;align-items:center;gap:18px;padding:18px 22px 6px}
+.av-intro{min-width:0}
+.av-head h2{font-size:28px;font-weight:800}
+.av-head p.es,.av-panel p.es{margin:4px 0 8px;color:var(--muted);font-size:14px}
+.av-say{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:8px 10px;font-weight:700;font-size:15px}
+.av-say .listen{margin:0;padding:6px 10px;font-size:18px;flex:none}
+.av-prev{flex:none;width:150px;height:190px;border-radius:24px;background:linear-gradient(#DDEEFB 70%,#BFE3B4 70%);border:3px solid var(--ink);display:grid;place-items:center;box-shadow:0 5px 0 var(--ink)}
+.av-tabs{display:flex;gap:6px;padding:10px 22px 0;overflow-x:auto;border-bottom:3px solid var(--ink)}
+.av-tabs button{border:3px solid var(--ink);border-bottom:0;border-radius:12px 12px 0 0;background:#fff;padding:6px 14px;font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:17px;flex:none}
+.av-tabs button[aria-selected=true]{background:var(--sun)}
+.av-panel{padding:4px 0 4px;min-height:230px}
+.av-row{padding:10px 22px 0}
+.av-row h3{font-size:17px;margin-bottom:6px}
+.av-opts{display:flex;gap:8px;flex-wrap:wrap}
+.av-opts .sw{width:44px;height:44px;border-radius:50%;border:3px solid var(--ink)}
+.av-opts .sw[aria-pressed=true],.av-opts .swn[aria-pressed=true] i{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--ink)}
+.av-opts .swn{display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;padding:2px 2px 0;font-weight:700;font-size:13px;min-width:52px}
+.av-opts .swn i{width:40px;height:40px;border-radius:50%;border:3px solid var(--ink)}
+.av-opts .txt{display:flex;flex-direction:column;align-items:center;gap:2px;border:2px solid var(--ink);background:#fff;border-radius:12px;padding:4px 8px;font-weight:700;font-size:13px;min-width:70px}
+.av-opts .txt[aria-pressed=true]{background:var(--sun);border-width:3px}
+.avmaker .foot{justify-content:flex-end;position:sticky;bottom:0;background:var(--paper);border-top:2px solid var(--ink);margin-top:14px}
+.won-new>div{flex:1;min-width:180px}
+@media (max-width:760px){.av-head{padding:14px 14px 4px;gap:12px;align-items:flex-start}.av-row{padding:8px 14px 0}.av-tabs{padding:8px 10px 0;gap:4px}.av-tabs button{padding:4px 6px;font-size:13.5px;border-width:2px}.av-prev{width:96px;height:130px;border-radius:18px}.av-prev svg{width:72px;height:116px}.av-head h2{font-size:21px}.av-say{font-size:13px}
+  .hello .me{width:58px;height:58px}.hello .me svg.mono{width:50px;height:50px}.char{width:70px}}
 </style>
 </head>
 <body>
@@ -397,17 +455,18 @@ select{font:inherit;border:2px solid var(--ink);border-radius:10px;padding:8px 1
     <div class="world">
       <div class="hud">
         <div class="hello">
-          <svg width="58" height="58" viewBox="0 0 64 64" aria-hidden="true"><use href="#bri"/></svg>
+          <button class="me" id="me-btn" aria-label="Change my character (cambiar mi personaje)" title="Change my character"></button>
           <div><h1>Hi, Sofi!</h1><p>¿A qué isla vamos hoy?</p></div>
         </div>
         <div class="hud-right">
           <span class="counter" title="Estampas ganadas"><svg viewBox="0 0 60 60" aria-hidden="true"><use href="#st-star"/></svg><span id="nb-goal">0</span></span>
+          <span class="counter pts" title="Puntos"><svg viewBox="0 0 60 60" aria-hidden="true"><use href="#st-bonus"/></svg><span id="nb-pts">0</span></span>
           <button class="snd" id="snd" aria-label="Sonido"></button>
           <button class="vt" id="view-toggle" hidden></button>
           <div class="grade-pick" role="group" aria-label="Grado"></div>
         </div>
       </div>
-      <div class="grade-title"><h2 id="nb-title"></h2><span id="nb-level"></span></div>
+      <div class="grade-title"><h2 id="nb-title"></h2><span id="nb-level"></span><br><span class="guide" id="nb-guide"></span></div>
       <div class="w3d" id="world3d" tabindex="0" hidden aria-label="Mapa 3D de islas. Usa las flechas para cambiar de isla.">
         <div class="w3d-stage"></div>
         <div class="w3d-labels" aria-hidden="true"></div>
@@ -418,6 +477,10 @@ select{font:inherit;border:2px solid var(--ink);border-radius:10px;padding:8px 1
       <div class="chest">
         <h3><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="16" width="32" height="20" rx="3" fill="#B9773F" stroke="#1E2A5A" stroke-width="3"/><path d="M4 18a16 10 0 0 1 32 0" fill="#D08A4C" stroke="#1E2A5A" stroke-width="3"/><rect x="17" y="18" width="6" height="7" rx="1" fill="#FFC93C" stroke="#1E2A5A" stroke-width="2"/></svg>Mi cofre de estampas</h3>
         <div class="slots" id="album"></div>
+      </div>
+      <div class="chest friends">
+        <h3><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><use href="#bri"/></svg>Mis personajes<span class="cnt" id="chars-count"></span></h3>
+        <div id="chars"></div>
       </div>
     </div>
   </section>
@@ -557,6 +620,14 @@ select{font:inherit;border:2px solid var(--ink);border-radius:10px;padding:8px 1
 </div>
 <div class="toast" id="toast" role="status"></div>
 
+<!-- ===== ARMAR EL MONO ===== -->
+<div class="avmaker" id="avmaker" role="dialog" aria-modal="true" aria-label="Make your character">
+  <div class="sheet">
+    <div id="av-body"></div>
+    <div class="foot"><button class="btn alt" id="av-cancel">Cancel</button><button class="btn" id="av-done">I'm ready!</button></div>
+  </div>
+</div>
+
 <!-- ===== SVG: mascota y estampas ===== -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <!-- Bri: un lápiz con cara -->
@@ -571,6 +642,40 @@ select{font:inherit;border:2px solid var(--ink);border-radius:10px;padding:8px 1
       <path d="M27 36 Q32 40 37 36" fill="none" stroke="#1E2A5A" stroke-width="2.6" stroke-linecap="round"/>
     </g>
   </symbol>
+  <!-- Guías por grado (2.º a 6.º). Mismo estilo que Bri: útiles escolares con cara -->
+  <symbol id="ch-gomi" viewBox="0 0 64 64"><g transform="rotate(-10 32 32)">
+    <rect x="13" y="12" width="38" height="42" rx="7" fill="#EF5B7F" stroke="#1E2A5A" stroke-width="3"/>
+    <path d="M13 36h38v11a7 7 0 0 1-7 7H20a7 7 0 0 1-7-7z" fill="#3E95D8" stroke="#1E2A5A" stroke-width="3"/>
+    <circle cx="27" cy="23" r="2.6" fill="#1E2A5A"/><circle cx="37" cy="23" r="2.6" fill="#1E2A5A"/>
+    <path d="M27 29q5 4 10 0" fill="none" stroke="#1E2A5A" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M20 44h24" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></g></symbol>
+  <symbol id="ch-regi" viewBox="0 0 64 64"><g transform="rotate(12 32 32)">
+    <rect x="21" y="3" width="22" height="58" rx="4" fill="#2F9E62" stroke="#1E2A5A" stroke-width="3"/>
+    <path d="M21 12h6M21 20h9M21 28h6M21 44h6M21 52h9" stroke="#1E2A5A" stroke-width="2.5"/>
+    <circle cx="32" cy="32" r="2.4" fill="#1E2A5A"/><circle cx="39" cy="32" r="2.4" fill="#1E2A5A"/>
+    <path d="M31 37.5q4 3.5 8 0" fill="none" stroke="#1E2A5A" stroke-width="2.4" stroke-linecap="round"/></g></symbol>
+  <symbol id="ch-crayo" viewBox="0 0 64 64"><g transform="rotate(16 32 32)">
+    <path d="M22 18L32 3l10 15z" fill="#7E57C2" stroke="#1E2A5A" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="21" y="18" width="22" height="42" rx="3" fill="#7E57C2" stroke="#1E2A5A" stroke-width="3"/>
+    <rect x="21" y="24" width="22" height="24" fill="#FFC93C" stroke="#1E2A5A" stroke-width="3"/>
+    <path d="M21 54h22" stroke="#fff" stroke-width="2.5"/>
+    <circle cx="28" cy="32" r="2.4" fill="#1E2A5A"/><circle cx="36" cy="32" r="2.4" fill="#1E2A5A"/>
+    <path d="M28 38q4 3.5 8 0" fill="none" stroke="#1E2A5A" stroke-width="2.4" stroke-linecap="round"/></g></symbol>
+  <symbol id="ch-libi" viewBox="0 0 64 64"><g transform="rotate(-8 32 32)">
+    <rect x="16" y="8" width="38" height="48" rx="4" fill="#fff" stroke="#1E2A5A" stroke-width="3"/>
+    <rect x="11" y="6" width="38" height="48" rx="4" fill="#3E95D8" stroke="#1E2A5A" stroke-width="3"/>
+    <path d="M17 6v48" stroke="#1E2A5A" stroke-width="3"/><path d="M40 6v14l4-3 4 3V6" fill="#EF5B7F" stroke="#1E2A5A" stroke-width="2.5" stroke-linejoin="round"/>
+    <circle cx="27" cy="30" r="2.6" fill="#1E2A5A"/><circle cx="37" cy="30" r="2.6" fill="#1E2A5A"/>
+    <path d="M27 36q5 4 10 0" fill="none" stroke="#1E2A5A" stroke-width="2.6" stroke-linecap="round"/></g></symbol>
+  <symbol id="ch-mochi" viewBox="0 0 64 64">
+    <path d="M22 14v-4a10 10 0 0 1 20 0v4" fill="none" stroke="#1E2A5A" stroke-width="3.5"/>
+    <rect x="11" y="13" width="42" height="46" rx="14" fill="#EF5B7F" stroke="#1E2A5A" stroke-width="3"/>
+    <rect x="18" y="38" width="28" height="16" rx="6" fill="#FFC93C" stroke="#1E2A5A" stroke-width="3"/>
+    <path d="M18 45h28" stroke="#1E2A5A" stroke-width="2.5"/>
+    <circle cx="26" cy="25" r="2.6" fill="#1E2A5A"/><circle cx="38" cy="25" r="2.6" fill="#1E2A5A"/>
+    <path d="M27 31q5 4 10 0" fill="none" stroke="#1E2A5A" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <!-- Estampa de lección especial: estrella dorada con chispas -->
+  <symbol id="st-bonus" viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" fill="#fff" stroke="#1E2A5A" stroke-width="3"/><path d="M30 10l5.6 11.6 12.8 1.8-9.2 9 2.2 12.7L30 39.1l-11.4 6 2.2-12.7-9.2-9 12.8-1.8z" fill="#FFC93C" stroke="#1E2A5A" stroke-width="2.5" stroke-linejoin="round"/><text x="30" y="35" text-anchor="middle" font-family="Baloo 2,system-ui,sans-serif" font-weight="800" font-size="12" fill="#1E2A5A">+</text><path d="M48 10v6M45 13h6M10 44v5M7.5 46.5h5" stroke="#EF5B7F" stroke-width="2.5" stroke-linecap="round"/></symbol>
   <symbol id="st-star" viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" fill="#fff" stroke="#1E2A5A" stroke-width="3"/><path d="M30 12l5.3 11 12 1.7-8.7 8.4 2 12L30 39.4 19.4 45l2-12-8.7-8.4 12-1.7z" fill="#FFC93C" stroke="#1E2A5A" stroke-width="2.5" stroke-linejoin="round"/></symbol>
   <symbol id="st-heart" viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" fill="#fff" stroke="#1E2A5A" stroke-width="3"/><path d="M30 45S14 35 14 24a8 8 0 0 1 16-2 8 8 0 0 1 16 2c0 11-16 21-16 21z" fill="#EF5B7F" stroke="#1E2A5A" stroke-width="2.5"/></symbol>
   <symbol id="st-rain" viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" fill="#fff" stroke="#1E2A5A" stroke-width="3"/><path d="M12 38a18 18 0 0 1 36 0" fill="none" stroke="#EF5B7F" stroke-width="4"/><path d="M17 38a13 13 0 0 1 26 0" fill="none" stroke="#FFC93C" stroke-width="4"/><path d="M22 38a8 8 0 0 1 16 0" fill="none" stroke="#3E95D8" stroke-width="4"/></symbol>
@@ -900,9 +1005,10 @@ function renderKid(){
     isle.append(el("div",{class:"sign"},`<small>Isla ${i+1}</small><h3>${u.t}</h3>`));
     isle.append(el("p",{class:"what"},u.w));
     if(!u.pages.length){isle.append(el("div",{class:"fog"},"<span>☁️ Muy pronto</span>"));U.append(isle);return;}
-    const step=104,top=70,H=top+step*(u.pages.length-1)+70;
+    const sp=SPECIAL_BY[unitId(state.grade,i)],stops=sp?[...u.pages,sp]:u.pages;
+    const step=104,top=70,H=top+step*(stops.length-1)+70;
     const trail=el("div",{class:"trail",style:`height:${H}px;margin-top:10px`});
-    const pts=u.pages.map((p,j)=>[XS[j%XS.length],top+j*step]);
+    const pts=stops.map((p,j)=>[XS[j%XS.length],top+j*step]);
     let dPath=`M${pts[0][0]} ${pts[0][1]}`;
     for(let j=1;j<pts.length;j++){const [x0,y0]=pts[j-1],[x1,y1]=pts[j];dPath+=` C${x0} ${y0+step*.55},${x1} ${y1-step*.55},${x1} ${y1}`;}
     trail.innerHTML=`<svg class="road" viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true">
@@ -919,15 +1025,27 @@ function renderKid(){
       else b.addEventListener("click",()=>{sfx("tap");openLesson(p);});
       st.append(b);
       st.append(el("span",{class:"lbl"},p.t));
-      if(isNow)st.insertAdjacentHTML("afterbegin",`<svg class="bri" viewBox="0 0 64 64" aria-hidden="true"><use href="#bri"/></svg>`);
+      if(isNow)st.insertAdjacentHTML("afterbegin",`<span class="me-on">${monoSVG(myAvatar(),74,"mono")}${charSVG(buddy(),34,"bud")}</span>`);
       trail.append(st);
     });
+    if(sp){const done=!!state.done[sp.id],j=stops.length-1;
+      const st=el("div",{class:"stop special"+(done?" done":""),style:`left:${pts[j][0]}%;top:${pts[j][1]}px`});
+      const b=el("button",{"aria-label":`Lección especial, opcional, ${PTS_SPECIAL} puntos extra${done?", terminada":""}`},done?`<svg viewBox="0 0 60 60"><use href="#st-bonus"/></svg>`:"★");
+      b.addEventListener("click",()=>{sfx("tap");openLesson(sp);});
+      st.append(b,el("span",{class:"lbl"},`Especial · +${PTS_SPECIAL}`));trail.append(st);}
     isle.append(trail);U.append(isle);
   });
   const A=$("#album");A.innerHTML="";
   const all=[];Object.values(G).forEach(g=>g.units.forEach(u=>u.pages.forEach(p=>{if(p.ex)all.push(p)})));
   all.forEach(p=>A.append(el("div",{class:"slot",title:p.t},state.done[p.id]?`<svg width="56" height="56" viewBox="0 0 60 60"><use href="#${p.sticker}"/></svg>`:"")));
-  $("#nb-goal").textContent=`${Object.keys(state.done).length} / ${all.length}`;
+  $("#nb-goal").textContent=`${all.filter(p=>state.done[p.id]).length} / ${all.length}`;
+  $("#nb-pts").textContent=`${points()} pts`;
+  const me=myAvatar(),gd=allChars().find(c=>c.kind==="guide"&&c.g===state.grade);
+  $(".hello h1").textContent=`Hi, ${kidFirst()}!`;
+  $("#me-btn").innerHTML=`${monoSVG(me,60,"mono",true)}${charSVG(buddy(),34,"bud")}<span class="pen" aria-hidden="true">✏️</span>`;
+  $("#nb-guide").innerHTML=`${charSVG(gd,38)}<span>Guía de ${state.grade}.º: ${gd.n} <small>${gd.won?"· ¡ya es tuyo!":"· lo ganas al terminar el grado"}</small></span>`;
+  renderChars();
+  if(!me&&!$("#avmaker").classList.contains("on")&&$("#v-kid").classList.contains("on"))openMaker(true);
   const use3d=!!window.World3D&&!state.lite;
   $("#world3d").hidden=!use3d;$("#units").hidden=use3d;
   const vt=$("#view-toggle");vt.hidden=!window.World3D;vt.textContent=use3d?"Vista sencilla":"Vista 3D";
@@ -954,6 +1072,7 @@ function sfx(kind){
     o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.02);t+=d*.85;});
 }
 function drawSnd(){$("#snd").textContent=state.mute?"🔇":"🔊";$("#snd").setAttribute("aria-pressed",!state.mute);}
+$("#me-btn").addEventListener("click",()=>{sfx("tap");openMaker(false);});
 $("#view-toggle").addEventListener("click",()=>{state.lite=!state.lite;save();sfx("tap");renderKid();});
 $("#snd").addEventListener("click",()=>{state.mute=!state.mute;save();drawSnd();sfx("tap");});
 drawSnd();
@@ -1069,13 +1188,334 @@ $("#p-check").addEventListener("click",()=>{
   $("#p-check").textContent="Continuar";
 });
 function finish(){
+  const before=wonKeys(),first=!state.done[L.id];
   state.done[L.id]=true;save();sfx("win");confetti();
+  const fresh=allChars().filter(c=>c.won&&!before.includes(c.key));
+  const pts=first?(L.special?PTS_SPECIAL:PTS_PAGE):0;
   $("#p-bar").style.width="100%";$("#p-foot").style.display="none";
   $("#p-body").innerHTML=`<div class="done"><svg class="prize" viewBox="0 0 60 60"><use href="#${L.sticker}"/></svg>
-    <h2>¡Ganaste una estampa!</h2><p>Terminaste <b>${L.t}</b>. Ya está en tu cofre de estampas.</p>
+    <h2>${L.special?"¡Lección especial completa!":"¡Ganaste una estampa!"}</h2>
+    ${pts?`<div class="pts-won">+${pts} puntos${L.special?" extra":""}</div>`:""}
+    <p>Terminaste <b>${L.t}</b>.${L.special?"":" Ya está en tu cofre de estampas."}</p>
+    ${fresh.map(c=>`<div class="won-new">${charSVG(c,72)}<div><b>¡Nuevo personaje: ${c.n}!</b><br>${c.kind==="guide"?`Es el guía de ${c.g}.º grado.`:"Es el amigo de esta isla."} Búscalo en Mis personajes.</div></div>`).join("")}
     <button class="btn" id="back">Volver al mapa</button></div>`;
   $("#back").addEventListener("click",closeLesson);$("#back").focus();
 }
+
+/* ---------------- Mono del alumno, personajes y lecciones especiales ----------------
+   - El mono: el muñequito que el alumno arma la primera vez que entra. Avanza por las islas.
+   - Guías por grado: Bri (1.º), Gomi (2.º), Regi (3.º), Crayo (4.º), Libi (5.º), Mochi (6.º).
+     Bri lo tienen todos desde el inicio; los demás se ganan al terminar ese grado.
+   - Amigos de isla: uno por unidad. Se gana al terminar todas las páginas de la isla.
+   - Lecciones especiales: opcionales, una por isla, dan +30 puntos extra. Cada página normal da 10. */
+const PTS_PAGE=10,PTS_SPECIAL=30;
+const GUIDES={1:{id:"bri",n:"Bri",what:"un lápiz"},2:{id:"gomi",n:"Gomi",what:"una goma"},3:{id:"regi",n:"Regi",what:"una regla"},
+  4:{id:"crayo",n:"Crayo",what:"un crayón"},5:{id:"libi",n:"Libi",what:"un libro"},6:{id:"mochi",n:"Mochi",what:"una mochila"}};
+/* Amigos de isla: forma + color + detalle. Se dibujan con friendSVG (mismo estilo: tinta gruesa y cara de Bri) */
+const FRIENDS={
+  g1u1:{n:"Holi",shape:"bubble",c:"#3E95D8"},          g1u2:{n:"Pinti",shape:"drop",c:"#EF5B7F",deco:"shine"},
+  g1u3:{n:"Abrazi",shape:"heart",c:"#E5484D"},          g1u4:{n:"Miau",shape:"round",c:"#F5A048",deco:"cat"},
+  g2u1:{n:"Cumpli",shape:"square",c:"#F7A8C4",deco:"candle"}, g2u2:{n:"Casi",shape:"house",c:"#FFC93C",deco:"door"},
+  g2u3:{n:"Pera",shape:"drop",c:"#7CC96A",deco:"leaf"},  g2u4:{n:"Nubi",shape:"cloud",c:"#EAF3FB",deco:"beanie"},
+  g3u1:{n:"Tico",shape:"round",c:"#FFC93C",deco:"clock"}, g3u2:{n:"Melo",shape:"round",c:"#3E95D8",deco:"notes"},
+  g3u3:{n:"Pini",shape:"pin",c:"#7E57C2"},              g3u4:{n:"Osi",shape:"square",c:"#B9773F",deco:"bear"},
+  g4u1:{n:"Clic",shape:"square",c:"#5BB8E8",deco:"lens"}, g4u2:{n:"Reloji",shape:"round",c:"#F7DFA6",deco:"hands"},
+  g4u3:{n:"Tierri",shape:"round",c:"#3E95D8",deco:"earth"},g4u4:{n:"Moni",shape:"round",c:"#FFC93C",deco:"coin"},
+  g5u1:{n:"Maleti",shape:"square",c:"#F5A048",deco:"handle"},g5u2:{n:"Cohi",shape:"drop",c:"#E8EEF7",deco:"fins"},
+  g5u3:{n:"Manzi",shape:"apple",c:"#E5484D",deco:"leaf"},g5u4:{n:"Top",shape:"star",c:"#FFC93C",deco:"crown"},
+  g6u1:{n:"Meda",shape:"round",c:"#FFC93C",deco:"ribbon"},g6u2:{n:"Fono",shape:"square",c:"#2F9E62",deco:"antenna"},
+  g6u3:{n:"Cuenti",shape:"cloud",c:"#C9B6F2",deco:"notes"},g6u4:{n:"Campi",shape:"square",c:"#FFC93C",deco:"crown"}};
+const INK="#1E2A5A";
+const face=(y=36,x=32)=>`<circle cx="${x-5}" cy="${y}" r="2.6" fill="${INK}"/><circle cx="${x+5}" cy="${y}" r="2.6" fill="${INK}"/>
+  <circle cx="${x-10}" cy="${y+5}" r="2.6" fill="#F7A1B5" opacity=".8"/><circle cx="${x+10}" cy="${y+5}" r="2.6" fill="#F7A1B5" opacity=".8"/>
+  <path d="M${x-5} ${y+6}q5 4 10 0" fill="none" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/>`;
+function friendSVG(f){
+  const S=`stroke="${INK}" stroke-width="3" stroke-linejoin="round"`;
+  const body={
+    round:`<circle cx="32" cy="36" r="20" fill="${f.c}" ${S}/>`,
+    square:`<rect x="12" y="16" width="40" height="40" rx="11" fill="${f.c}" ${S}/>`,
+    bubble:`<path d="M24 12h16a14 14 0 0 1 14 14v6a14 14 0 0 1-14 14H31l-11 9 2-10a14 14 0 0 1-12-13v-6a14 14 0 0 1 14-14z" fill="${f.c}" ${S}/>`,
+    drop:`<path d="M32 8C25 20 13 29 13 40a19 19 0 0 0 38 0C51 29 39 20 32 8z" fill="${f.c}" ${S}/>`,
+    pin:`<path d="M32 58C25 46 12 37 12 25a20 20 0 0 1 40 0c0 12-13 21-20 33z" fill="${f.c}" ${S}/>`,
+    heart:`<path d="M32 57S9 43 9 26a12 12 0 0 1 23-5 12 12 0 0 1 23 5c0 17-23 31-23 31z" fill="${f.c}" ${S}/>`,
+    house:`<path d="M9 31L32 10l23 21v25H9z" fill="${f.c}" ${S}/>`,
+    cloud:`<path d="M17 54a11 11 0 0 1-3-21 15 15 0 0 1 28-8 12 12 0 0 1 15 13 9 9 0 0 1-3 16z" fill="${f.c}" ${S}/>`,
+    apple:`<path d="M32 21c-7-5-21-3-21 13 0 13 10 24 21 22 11 2 21-9 21-22 0-16-14-18-21-13z" fill="${f.c}" ${S}/>`,
+    star:`<path d="M32 7l7 15 16 2-12 11 3 16-14-8-14 8 3-16L9 24l16-2z" fill="${f.c}" ${S}/>`}[f.shape];
+  const fy={bubble:28,pin:25,heart:30,house:38,cloud:40,star:30,apple:37,square:35}[f.shape]||36;
+  const D={
+    shine:`<path d="M22 30q2-6 6-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`,
+    cat:`<path d="M16 26l2-14 10 8M48 26l-2-14-10 8" fill="${f.c}" ${S}/>`,
+    candle:`<rect x="29" y="5" width="6" height="11" fill="#fff" ${S}/><path d="M32 0q4 4 0 6-4-2 0-6z" fill="#FFC93C"/>`,
+    door:`<rect x="27" y="45" width="10" height="11" rx="2" fill="#fff" ${S}/>`,
+    leaf:`<path d="M33 ${f.shape==="apple"?20:10}q8-8 14-3-6 8-14 3z" fill="#2F9E62" ${S}/>`,
+    beanie:`<path d="M18 30q2-14 16-14t16 14z" fill="#EF5B7F" ${S}/><circle cx="34" cy="14" r="4" fill="#fff" ${S}/>`,
+    clock:`<path d="M32 18v5M32 54v-4M14 36h4M50 36h-4" stroke="${INK}" stroke-width="2.5" stroke-linecap="round"/>`,
+    notes:`<path d="M50 6v12M50 6l7 2" fill="none" stroke="${INK}" stroke-width="2.5" stroke-linecap="round"/><circle cx="48" cy="18" r="3" fill="${INK}"/>`,
+    bear:`<circle cx="15" cy="17" r="6" fill="${f.c}" ${S}/><circle cx="49" cy="17" r="6" fill="${f.c}" ${S}/>`,
+    lens:`<rect x="22" y="9" width="20" height="9" rx="3" fill="#B7C3D6" ${S}/>`,
+    hands:`<path d="M32 20v6M32 56v-4M16 36h4M48 36h-4" stroke="${INK}" stroke-width="2.5" stroke-linecap="round"/><path d="M50 16l6-6" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>`,
+    earth:`<path d="M16 32q6-4 10 2t-4 10M40 20q8 2 10 10-6 2-8-2" fill="#7CC96A" stroke="${INK}" stroke-width="2"/>`,
+    coin:`<circle cx="32" cy="36" r="15" fill="none" stroke="#E8A21E" stroke-width="2.5"/>`,
+    handle:`<path d="M24 16v-6h16v6" fill="none" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/>`,
+    fins:`<path d="M15 44l-6 12 8-3M49 44l6 12-8-3" fill="#EF5B7F" ${S}/>`,
+    crown:`<path d="M20 ${f.shape==="star"?10:16}l3-9 6 6 3-8 3 8 6-6 3 9z" fill="#FFC93C" ${S}/>`,
+    ribbon:`<path d="M24 4l8 12 8-12" fill="none" stroke="#3E95D8" stroke-width="5"/>`,
+    antenna:`<path d="M44 16V5" stroke="${INK}" stroke-width="3" stroke-linecap="round"/><circle cx="44" cy="5" r="3" fill="#EF5B7F" ${S}/>`}[f.deco]||"";
+  const back=["cat","bear","fins","ribbon","handle","antenna"].includes(f.deco);
+  return (back?D:"")+body+(back?"":D)+face(fy);
+}
+/* Tarjeta de personaje: <svg> con el guía (symbol) o el amigo (dibujo) */
+const charSVG=(c,size=64,cls="")=>`<svg class="${cls}" width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true">${c.sym?`<use href="#${c.sym}"/>`:friendSVG(c)}</svg>`;
+
+/* ---- El personaje del alumno ----
+   Cuerpo completo de bloques (diseño propio), armable como en los juegos de avatar.
+   Todas las opciones están en inglés y se escuchan al tocarlas: el niño practica desde que entra. */
+const CLR={red:"#E5484D",orange:"#F5A048",yellow:"#FFC93C",green:"#2F9E62",blue:"#3E95D8",purple:"#7E57C2",pink:"#EF5B7F",
+  black:"#2A2F45",white:"#F4F6FA",gray:"#9AA3B8",brown:"#8B5A2B"};
+const AV={
+  skin:["#FBD9B5","#F1C08F","#D9A06B","#A96F44","#6E4528"],
+  face:["happy","big smile","wink","surprised"],
+  hair:["short","long","curly","pigtails","bun","spiky","bald"],
+  hairC:{black:"#2B1B12",brown:"#6B3F22",blonde:"#F1D27A",red:"#B4452B",blue:"#3E95D8",pink:"#EF5B7F"},
+  top:["T-shirt","hoodie","sweater","jacket","dress"],
+  topC:["red","orange","yellow","green","blue","purple","pink","white","black"],
+  bottom:["pants","shorts","skirt"],
+  bottomC:["blue","black","gray","brown","green","red","pink","purple"],
+  shoes:["sneakers","boots","sandals"],
+  shoesC:["white","black","red","blue","yellow","pink"],
+  acc:["nothing","glasses","cap","bow","headphones","crown"]};
+const AV_DEFAULT={skin:AV.skin[1],face:"happy",hair:"short",hairC:"brown",top:"T-shirt",topC:"blue",bottom:"pants",bottomC:"blue",
+  shoes:"sneakers",shoesC:"white",acc:"nothing",buddy:"bri"};
+function avFix(a){a={...AV_DEFAULT,...(a||{})};for(const k of ["face","hair","top","bottom","shoes","acc"])if(!AV[k].includes(a[k]))a[k]=AV_DEFAULT[k];
+  if(!AV.hairC[a.hairC])a.hairC=AV_DEFAULT.hairC;for(const k of ["topC","bottomC","shoesC"])if(!CLR[a[k]])a[k]=AV_DEFAULT[k];
+  if(!AV.skin.includes(a.skin))a.skin=AV_DEFAULT.skin;return a;}
+function avatarSVG(a){
+  a=avFix(a);
+  const S=`stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"`,H=AV.hairC[a.hairC],T=CLR[a.topC],B=CLR[a.bottomC],F=CLR[a.shoesC],K=a.skin;
+  const dress=a.top==="dress",long=["hoodie","sweater","jacket"].includes(a.top);
+  let o="";
+  /* pelo de atrás */
+  if(a.hair==="long")o+=`<rect x="14" y="7" width="32" height="34" rx="7" fill="${H}" ${S}/>`;
+  if(a.hair==="pigtails")o+=`<rect x="7" y="14" width="9" height="15" rx="4" fill="${H}" ${S}/><rect x="44" y="14" width="9" height="15" rx="4" fill="${H}" ${S}/>`;
+  if(a.hair==="bun")o+=`<circle cx="30" cy="4.5" r="5" fill="${H}" ${S}/>`;
+  /* piernas y ropa de abajo */
+  const legC=dress||a.bottom==="skirt"?K:B;
+  o+=`<rect x="17" y="60" width="12" height="28" rx="2" fill="${legC}" ${S}/><rect x="31" y="60" width="12" height="28" rx="2" fill="${legC}" ${S}/>`;
+  if(!dress&&a.bottom==="shorts")o+=`<rect x="17" y="72" width="12" height="16" rx="2" fill="${K}" ${S}/><rect x="31" y="72" width="12" height="16" rx="2" fill="${K}" ${S}/>`;
+  if(!dress&&a.bottom==="skirt")o+=`<path d="M16 59h28l4 15H12z" fill="${B}" ${S}/>`;
+  if(!dress&&a.bottom==="pants")o+=`<path d="M23 64v20M37 64v20" stroke="rgba(30,42,90,.25)" stroke-width="1.5"/>`;
+  /* zapatos */
+  if(a.shoes==="boots")o+=`<rect x="15" y="78" width="15" height="16" rx="3" fill="${F}" ${S}/><rect x="30" y="78" width="15" height="16" rx="3" fill="${F}" ${S}/>`;
+  else if(a.shoes==="sandals")o+=`<rect x="15" y="89" width="15" height="5" rx="2" fill="${F}" ${S}/><rect x="30" y="89" width="15" height="5" rx="2" fill="${F}" ${S}/><path d="M18 86h9M33 86h9" stroke="${F}" stroke-width="3"/>`;
+  else o+=`<rect x="14" y="85" width="16" height="9" rx="3.5" fill="${F}" ${S}/><rect x="30" y="85" width="16" height="9" rx="3.5" fill="${F}" ${S}/><path d="M15 91h14M31 91h14" stroke="${INK}" stroke-width="1.5" opacity=".5"/>`;
+  /* brazos */
+  [[5,"L"],[46,"R"]].forEach(([x])=>{o+=`<rect x="${x}" y="33" width="9" height="27" rx="3" fill="${long?T:K}" ${S}/>`;
+    if(!long&&!dress)o+=`<rect x="${x}" y="33" width="9" height="10" rx="3" fill="${T}" ${S}/>`;
+    if(long)o+=`<rect x="${x}" y="54" width="9" height="6" rx="2.5" fill="${K}" ${S}/>`;});
+  /* torso */
+  o+=`<rect x="15" y="32" width="30" height="30" rx="3" fill="${T}" ${S}/>`;
+  if(dress)o+=`<path d="M15 52h30l6 20H9z" fill="${T}" ${S}/><path d="M15 52h30" stroke="${INK}" stroke-width="2.5"/><circle cx="30" cy="42" r="3" fill="#fff" ${S}/>`;
+  else if(a.top==="hoodie")o+=`<path d="M21 32q9 8 18 0" fill="none" stroke="${INK}" stroke-width="2.5"/><path d="M27 36v5M33 36v5" stroke="${INK}" stroke-width="1.8"/><rect x="21" y="49" width="18" height="8" rx="3" fill="none" stroke="${INK}" stroke-width="2"/>`;
+  else if(a.top==="sweater")o+=`<path d="M15 42h30M15 50h30" stroke="rgba(255,255,255,.75)" stroke-width="3"/><path d="M24 32q6 4 12 0" fill="none" stroke="${INK}" stroke-width="2"/>`;
+  else if(a.top==="jacket")o+=`<rect x="26" y="33" width="8" height="28" fill="#F4F6FA" stroke="${INK}" stroke-width="2"/><path d="M26 33l-4 8M34 33l4 8" stroke="${INK}" stroke-width="2"/>`;
+  else o+=`<path d="M24 32q6 5 12 0" fill="none" stroke="${INK}" stroke-width="2"/>`;
+  /* cabeza */
+  o+=`<rect x="17" y="6" width="26" height="25" rx="7" fill="${K}" ${S}/>`;
+  /* pelo de enfrente */
+  const top_=`<path d="M16 17c0-9 5-13 14-13s14 4 14 13c-3-3-7-4-10-4-2 2-6 3-10 3-3 0-6 0-8 1z" fill="${H}" ${S}/>`;
+  if(a.hair==="short"||a.hair==="pigtails"||a.hair==="bun")o+=top_;
+  if(a.hair==="long")o+=top_+`<rect x="15" y="14" width="5" height="22" rx="2" fill="${H}" ${S}/><rect x="40" y="14" width="5" height="22" rx="2" fill="${H}" ${S}/>`;
+  if(a.hair==="curly")o+=[[19,10,5],[25,6,5.5],[31,5,5.5],[37,6,5.5],[42,10,5],[16,16,4],[44,16,4]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${H}" ${S}/>`).join("");
+  if(a.hair==="spiky")o+=`<path d="M16 15l1-8 4 4 3-8 4 6 3-7 3 6 4-6 2 8 4-3 1 8z" fill="${H}" ${S}/>`;
+  /* cara */
+  const eye=(x)=>`<circle cx="${x}" cy="18" r="2.1" fill="${INK}"/>`;
+  o+=a.face==="wink"?eye(25)+`<path d="M33 18h4" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/>`:eye(25)+eye(35);
+  o+=`<circle cx="21.5" cy="23" r="2" fill="#F7A1B5" opacity=".7"/><circle cx="38.5" cy="23" r="2" fill="#F7A1B5" opacity=".7"/>`;
+  o+={happy:`<path d="M26 23.5q4 3.5 8 0" fill="none" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/>`,
+    "big smile":`<path d="M25.5 22.5h9q0 5-4.5 5t-4.5-5z" fill="#fff" ${S.replace("2.5","2")}/>`,
+    wink:`<path d="M26 23.5q4 3.5 8 0" fill="none" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/>`,
+    surprised:`<ellipse cx="30" cy="25" rx="2.2" ry="2.8" fill="${INK}"/>`}[a.face];
+  /* extras */
+  o+={glasses:`<g fill="rgba(255,255,255,.35)" stroke="${INK}" stroke-width="2"><rect x="20.5" y="14" width="9" height="8" rx="3"/><rect x="30.5" y="14" width="9" height="8" rx="3"/></g>`,
+    cap:`<path d="M16 15c0-8 6-12 14-12s14 4 14 12z" fill="#EF5B7F" ${S}/><path d="M28 13h22c2 0 2 4 0 4H28z" fill="#EF5B7F" ${S}/>`,
+    bow:`<path d="M41 6l-7-5v10zM41 6l7-5v10z" fill="#EF5B7F" ${S}/><circle cx="41" cy="6" r="2.4" fill="#FFC93C" ${S}/>`,
+    headphones:`<path d="M15 17a15 15 0 0 1 30 0" fill="none" stroke="${INK}" stroke-width="3"/><rect x="12" y="14" width="7" height="11" rx="3" fill="#3E95D8" ${S}/><rect x="41" y="14" width="7" height="11" rx="3" fill="#3E95D8" ${S}/>`,
+    crown:`<path d="M19 8l2-8 5 5 4-6 4 6 5-5 2 8z" fill="#FFC93C" ${S}/>`}[a.acc]||"";
+  return o;
+}
+/* bust=true: solo cabeza y pecho (para el círculo de arriba) */
+const monoSVG=(a,size=64,cls="",bust=false)=>bust
+  ?`<svg class="${cls}" width="${size}" height="${size}" viewBox="6 -2 48 48" aria-hidden="true">${avatarSVG(a)}</svg>`
+  :`<svg class="${cls}" width="${Math.round(size*.62)}" height="${size}" viewBox="0 -2 60 98" aria-hidden="true">${avatarSVG(a)}</svg>`;
+const ART={"T-shirt":"a ","hoodie":"a ","sweater":"a ","jacket":"a ","dress":"a ","skirt":"a "};
+function avSentence(a){
+  a=avFix(a);
+  const hair=a.hair==="bald"?"I have no hair!":`I have ${a.hairC} ${a.hair==="pigtails"||a.hair==="bun"?"hair in "+(a.hair==="bun"?"a bun":"pigtails"):a.hair+" hair"}.`;
+  const parts=[`${ART[a.top]||""}${a.topC} ${a.top}`];
+  if(a.top!=="dress")parts.push(`${ART[a.bottom]||""}${a.bottomC} ${a.bottom}`);
+  parts.push(`${a.shoesC} ${a.shoes}`);
+  const acc={nothing:"",glasses:" I have glasses.",cap:" I have a cap.",bow:" I have a bow.",headphones:" I have headphones.",crown:" I have a crown!"}[a.acc];
+  return `${hair} I'm wearing ${parts.slice(0,-1).join(", ")} and ${parts.at(-1)}.${acc}`;
+}
+/* Cada alumno tiene su propio mono. state.kid guarda quién está practicando. */
+state.avatars=state.avatars||{};
+state.kid=state.kid||"Sofía R.";
+const kidFirst=()=>state.kid.split(" ")[0];
+function myAvatar(){return state.avatars[state.kid]||null;}
+window.myAvatar=myAvatar;
+
+/* ---- Progreso: puntos, amigos y guías ganados ---- */
+const SPECIAL_BY={};      // id de unidad → lección especial
+const unitId=(g,i)=>`g${g}u${i+1}`;
+function unitDone(g,i){const u=G[g].units[i];const ps=u.pages.filter(p=>p.ex);return ps.length>0&&ps.every(p=>state.done[p.id]);}
+function gradeDone(g){const us=G[g].units.map((u,i)=>i).filter(i=>G[g].units[i].pages.some(p=>p.ex));return us.length>0&&us.every(i=>unitDone(g,i));}
+function allChars(){
+  const out=[];
+  for(let g=1;g<=6;g++){const gd=GUIDES[g];out.push({key:gd.id,kind:"guide",g,sym:gd.id==="bri"?"bri":"ch-"+gd.id,n:gd.n,what:gd.what,
+    won:g===1||gradeDone(g),hint:`Termina ${g}.º grado para ganarlo`});}
+  for(let g=1;g<=6;g++)G[g].units.forEach((u,i)=>{const id=unitId(g,i),f=FRIENDS[id];if(!f)return;
+    out.push({key:id,kind:"friend",g,...f,won:unitDone(g,i),hint:`Termina la isla ${i+1} de ${g}.º (${u.t})`});});
+  return out;
+}
+const wonKeys=()=>allChars().filter(c=>c.won).map(c=>c.key);
+function points(){
+  let n=0;for(const id in state.done)if(state.done[id])n+=id.endsWith("sp")?PTS_SPECIAL:PTS_PAGE;
+  return n;
+}
+function buddy(){const a=myAvatar(),k=a&&a.buddy||"bri";return allChars().find(c=>c.key===k&&c.won)||allChars()[0];}
+
+/* ---- Armar el personaje (pantalla de la primera vez; se puede cambiar después) ---- */
+let avDraft=null,avTab=0;
+const AV_TABS=[["Body",[["skin","Skin"],["face","Face"]]],["Hair",[["hair","Hairstyle"],["hairC","Hair color"]]],
+  ["Top",[["top","Clothes"],["topC","Color"]]],["Bottom",[["bottom","Clothes"],["bottomC","Color"]]],
+  ["Shoes",[["shoes","Shoes"],["shoesC","Color"]]],["Extras",[["acc","Extras"]]]];
+/* lo que se escucha al tocar cada opción */
+function avSay(k,v,a){
+  if(k==="skin")return "skin";
+  if(k==="hairC")return `${v} hair`;
+  if(k==="topC")return `${ART[a.top]||""}${v} ${a.top}`;
+  if(k==="bottomC")return `${ART[a.bottom]||""}${v} ${a.bottom}`;
+  if(k==="shoesC")return `${v} ${a.shoes}`;
+  if(k==="face")return `a ${v} face`;
+  if(k==="hair")return {bald:"no hair",pigtails:"pigtails",bun:"a bun"}[v]||`${v} hair`;
+  if(k==="acc")return {nothing:"nothing",cap:"a cap",bow:"a bow",crown:"a crown"}[v]||v;
+  return (ART[v]||"")+v;
+}
+function openMaker(first){
+  avDraft=avFix(myAvatar());avTab=0;
+  const M=$("#avmaker");M.classList.add("on");M.dataset.first=first?"1":"";
+  drawMaker();setTimeout(()=>{const b=$("#av-done");if(b)b.focus({preventScroll:true});},30);
+}
+function drawMaker(){
+  const a=avDraft,first=$("#avmaker").dataset.first==="1";
+  const opts=k=>k==="skin"?AV.skin:k==="hairC"?Object.keys(AV.hairC):AV[k];
+  const btn=(k,v,i)=>{
+    const on=`data-k="${k}" data-v="${v}" aria-pressed="${a[k]===v}"`;
+    if(k==="skin")return `<button class="sw" ${on} aria-label="skin ${i+1}" style="background:${v}"></button>`;
+    if(k.endsWith("C")){const c=k==="hairC"?AV.hairC[v]:CLR[v];return `<button class="swn" ${on}><i style="background:${c}"></i><span>${v}</span></button>`;}
+    const bust=["face","hair","acc"].includes(k);
+    return `<button class="txt" ${on}>${monoSVG({...a,[k]:v},bust?46:64,"",bust)}<span>${v}</span></button>`;};
+  const [tabName,rows]=AV_TABS[avTab];
+  $("#av-body").innerHTML=`<div class="av-head"><div class="av-prev">${monoSVG(a,170)}</div>
+      <div class="av-intro"><h2>${first?`Hi, ${kidFirst()}! Make your character`:"Change your character"}</h2>
+      <p class="es">Arma tu personaje: toca cada opción y escucha cómo se dice en inglés.</p>
+      <div class="av-say"><button class="listen" id="av-listen" aria-label="Listen">🔊</button><span>${avSentence(a)}</span></div></div></div>
+    <div class="av-tabs" role="tablist">${AV_TABS.map(([n],i)=>`<button role="tab" aria-selected="${i===avTab}" data-tab="${i}">${n}</button>`).join("")}</div>
+    <div class="av-panel" role="tabpanel" aria-label="${tabName}">
+      ${a.top==="dress"&&tabName==="Bottom"?`<p class="es">With a dress you don't need a bottom. (Con vestido no hace falta.)</p>`:""}
+      ${rows.map(([k,t])=>`<div class="av-row"><h3>${t}</h3><div class="av-opts" role="group" aria-label="${t}">${opts(k).map((v,i)=>btn(k,v,i)).join("")}</div></div>`).join("")}
+    </div>`;
+  $("#av-body").querySelectorAll("button[data-k]").forEach(b=>b.addEventListener("click",()=>{
+    const k=b.dataset.k,v=b.dataset.v;avDraft[k]=v;sfx("tap");speak(avSay(k,v,avDraft));
+    drawMaker();const nb=$(`#av-body button[data-k="${k}"][data-v="${v}"]`);if(nb)nb.focus({preventScroll:true});}));
+  $("#av-body").querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>{avTab=+b.dataset.tab;sfx("tap");speak(AV_TABS[avTab][0]);drawMaker();
+    const nb=$(`#av-body [data-tab="${avTab}"]`);if(nb)nb.focus({preventScroll:true});}));
+  $("#av-listen").addEventListener("click",()=>speak(avSentence(avDraft)));
+  $("#av-cancel").hidden=first;
+}
+function closeMaker(saveIt){
+  if(saveIt){state.avatars[state.kid]=avFix(avDraft);save();sfx("win");}
+  $("#avmaker").classList.remove("on");avDraft=null;renderKid();
+}
+$("#av-done").addEventListener("click",()=>closeMaker(true));
+$("#av-cancel").addEventListener("click",()=>closeMaker(false));
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&avDraft&&$("#avmaker").dataset.first!=="1")closeMaker(false);});
+
+/* ---- Mis personajes: colección y compañero ---- */
+function renderChars(){
+  const box=$("#chars");if(!box)return;
+  const cs=allChars(),me=buddy();
+  const card=c=>c.won
+    ?`<button class="char" data-key="${c.key}" aria-pressed="${c.key===me.key}" title="${c.n}">${charSVG(c,58)}<b>${c.n}</b></button>`
+    :`<div class="char locked" title="${c.hint}">${charSVG(c,58,"sil")}<b>?</b><span class="sr">${c.hint}</span></div>`;
+  box.innerHTML=`<p class="chars-help">Toca un personaje que ya ganaste para que te acompañe.</p>
+    <h4>Guías por grado</h4><div class="char-row">${cs.filter(c=>c.kind==="guide").map(card).join("")}</div>
+    <h4>Amigos de las islas</h4><div class="char-row">${cs.filter(c=>c.kind==="friend").map(card).join("")}</div>`;
+  box.querySelectorAll("button.char").forEach(b=>b.addEventListener("click",()=>{
+    const a=myAvatar();if(!a)return;a.buddy=b.dataset.key;save();sfx("tap");renderKid();toast(`${b.title} te acompaña`);}));
+  $("#chars-count").textContent=`${cs.filter(c=>c.won).length} / ${cs.length}`;
+}
+
+/* ---- Lecciones especiales (opcionales, +30 puntos) ---- */
+const SPECIAL={
+  g1u1:{t:"Hello challenge",s:"Lección especial",sk:["L","R","W","S"],ex:[
+    {type:"listen",say:"Good morning",q:"¿Qué escuchaste?",opts:[{k:"Good morning",img:"t-morning"},{k:"Good evening",img:"t-evening"},{k:"Good afternoon",img:"t-afternoon"}],a:"Good morning"},
+    {type:"choose",q:"Tu amigo dice “How are you?”. ¿Qué contestas?",prompt:"How are you?",opts:["I'm great, thanks!","It's Monday.","I'm seven."],a:"I'm great, thanks!"},
+    {type:"match",q:"Une el saludo con la hora del día",pairs:[["🌅","Good morning"],["🌤️","Good afternoon"],["🌙","Good night"]],small:true},
+    {type:"listen",say:"Thursday",q:"¿Qué día escuchaste?",opts:[{k:"Tuesday"},{k:"Thursday"},{k:"Sunday"}],a:"Thursday"},
+    {type:"choose",q:"¿Qué día va antes?",prompt:"___, Wednesday, Thursday",opts:["Tuesday","Friday","Monday"],a:"Tuesday"},
+    {type:"listen",say:"fourteen",q:"¿Qué número escuchaste?",opts:[{k:"14",big:1},{k:"40",big:1},{k:"4",big:1}],a:"14"},
+    {type:"choose",q:"Cuenta las estrellas",prompt:"⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐",opts:["eleven","twelve","twenty"],a:"twelve"},
+    {type:"spell",q:"Escucha y deletrea",say:"sun",prompt:"☀️",word:"sun"},
+    {type:"order",q:"Ordena la oración",words:["Nice","to","meet","you!"],a:"Nice to meet you!"},
+    {type:"speak",q:"Dilo en voz alta",phrase:"Hello! Nice to meet you!"}]},
+  g1u2:{t:"Classroom challenge",s:"Lección especial",sk:["L","R","W","S"],ex:[
+    {type:"listen",say:"blue",q:"Toca el color que escuchaste",opts:[{k:"blue",sw:"#3E95D8"},{k:"green",sw:"#2F9E62"},{k:"pink",sw:"#EF5B7F"},{k:"brown",sw:"#8B5A2B"}],a:"blue"},
+    {type:"choose",q:"What color is it?",prompt:"🍓",opts:["red","white","blue"],a:"red"},
+    {type:"listen",say:"ruler",q:"¿Qué escuchaste?",opts:[{k:"ruler",em:"📏"},{k:"bag",em:"🎒"},{k:"book",em:"📕"}],a:"ruler"},
+    {type:"match",q:"Une la instrucción con su dibujo",pairs:[["Stand up","🧍"],["Sit down","🪑"],["Open your book","📖"]],small:true},
+    {type:"choose",q:"La maestra dice “Sit down”. ¿Qué haces?",prompt:"Sit down, please.",opts:["Me siento.","Me levanto.","Abro mi libro."],a:"Me siento."},
+    {type:"choose",q:"Elige la respuesta",prompt:"📏 What's this?",opts:["It's a ruler.","It's a pencil.","It's a crayon."],a:"It's a ruler."},
+    {type:"listen",say:"a yellow pencil",q:"¿Qué escuchaste?",opts:[{k:"a yellow pencil"},{k:"a yellow bag"},{k:"a blue pencil"}],a:"a yellow pencil"},
+    {type:"spell",q:"Escucha y deletrea",say:"pen",prompt:"🖊️",word:"pen"},
+    {type:"order",q:"Ordena la oración",words:["It's","a","green","book."],a:"It's a green book."},
+    {type:"speak",q:"Dilo en voz alta",phrase:"Stand up and open your book!"}]},
+  g3u1:{t:"Routine challenge",s:"Lección especial",sk:["L","R","W","S"],ex:[
+    {type:"listen",say:"I brush my teeth",q:"¿Qué escuchaste?",opts:[{k:"I brush my teeth",em:"🪥"},{k:"I eat breakfast",em:"🥣"},{k:"I go to bed",em:"🛏️"}],a:"I brush my teeth"},
+    {type:"choose",q:"Elige la palabra correcta",prompt:"She ___ up at six o'clock.",opts:["gets","get","getting"],a:"gets"},
+    {type:"choose",q:"Elige la palabra correcta",prompt:"We ___ to school by bus.",opts:["go","goes","going"],a:"go"},
+    {type:"listen",say:"half past seven",q:"¿Qué hora escuchaste?",opts:[{k:"7:30",big:1},{k:"7:15",big:1},{k:"6:30",big:1}],a:"7:30"},
+    {type:"match",q:"Une cada palabra con su significado",pairs:[["always","siempre"],["often","seguido"],["sometimes","a veces"],["never","nunca"]],small:true},
+    {type:"choose",q:"¿Qué oración está bien?",prompt:"🥛 todos los días",opts:["I always drink milk.","I drink always milk.","Always I milk drink."],a:"I always drink milk."},
+    {type:"choose",q:"Lee y contesta",prompt:"Tom gets up at 7. He has breakfast at 7:30. When does Tom have breakfast?",opts:["At half past seven.","At seven o'clock.","At eight o'clock."],a:"At half past seven."},
+    {type:"order",q:"Ordena la oración",words:["She","never","watches","TV","in","the","morning."],a:"She never watches TV in the morning."},
+    {type:"spell",q:"Escucha y deletrea",say:"lunch",prompt:"🥪",word:"lunch"},
+    {type:"speak",q:"Cuéntalo en voz alta",phrase:"I usually go to bed at nine o'clock."}]},
+  g3u2:{t:"Hobbies challenge",s:"Lección especial",sk:["L","R","W","S"],ex:[
+    {type:"listen",say:"I can dance",q:"¿Qué escuchaste?",opts:[{k:"I can dance",em:"💃"},{k:"I can swim",em:"🏊"},{k:"I can sing",em:"🎤"}],a:"I can dance"},
+    {type:"choose",q:"Elige la opción correcta",prompt:"Birds ___ fly.",opts:["can","can't"],a:"can"},
+    {type:"choose",q:"Elige la opción correcta",prompt:"Cats ___ read books.",opts:["can't","can"],a:"can't"},
+    {type:"choose",q:"Elige la palabra correcta",prompt:"She likes ___ pictures.",opts:["painting","paint","paints"],a:"painting"},
+    {type:"match",q:"Une el pasatiempo con su dibujo",pairs:[["reading","📚"],["skating","🛼"],["cooking","🍳"],["drawing","✏️"]],small:true},
+    {type:"listen",say:"He likes playing the guitar",q:"¿Qué escuchaste?",opts:[{k:"He likes playing the guitar"},{k:"He likes playing football"},{k:"She likes playing the guitar"}],a:"He likes playing the guitar"},
+    {type:"choose",q:"Lee y contesta",prompt:"Ana can swim but she can't ride a bike. Can Ana ride a bike?",opts:["No, she can't.","Yes, she can.","Yes, she does."],a:"No, she can't."},
+    {type:"order",q:"Ordena la pregunta",words:["Can","you","play","chess?"],a:"Can you play chess?"},
+    {type:"spell",q:"Escucha y deletrea",say:"sing",prompt:"🎤",word:"sing"},
+    {type:"speak",q:"Dilo en voz alta",phrase:"I like reading and I can swim."}]},
+  g6u4:{t:"A2 Key challenge",s:"Lección especial",sk:["L","R","W","S"],ex:[
+    {type:"choose",q:"Lee el aviso y elige qué significa",prompt:"PLEASE KEEP THE DOOR CLOSED. The cat must stay inside.",opts:["Don't leave the door open.","The cat can go outside.","The door is broken."],a:"Don't leave the door open."},
+    {type:"choose",q:"Lee el mensaje y elige",prompt:"Mum, I'm at Lucy's house. We're doing homework. I'll be home at 6. – Ben",opts:["Ben will get home at six.","Ben is at school.","Lucy is at Ben's house."],a:"Ben will get home at six."},
+    {type:"choose",q:"Elige la palabra correcta",prompt:"I have ___ been to London.",opts:["never","ever","yet"],a:"never"},
+    {type:"choose",q:"Elige la respuesta",prompt:"Would you like some juice?",opts:["Yes, please.","Yes, I would like.","No, I don't."],a:"Yes, please."},
+    {type:"listen",say:"The bus leaves at a quarter to nine",q:"¿A qué hora sale el camión?",opts:[{k:"8:45",big:1},{k:"9:15",big:1},{k:"9:45",big:1}],a:"8:45"},
+    {type:"listen",say:"The museum is next to the bank",q:"¿Dónde está el museo?",opts:[{k:"next to the bank"},{k:"behind the bank"},{k:"opposite the bank"}],a:"next to the bank"},
+    {type:"match",q:"Une cada palabra con su significado",pairs:[["borrow","pedir prestado"],["arrive","llegar"],["forget","olvidar"],["choose","elegir"]],small:true},
+    {type:"order",q:"Ordena la oración",words:["They","have","just","finished","their","homework."],a:"They have just finished their homework."},
+    {type:"spell",q:"Escucha y deletrea",say:"weather",prompt:"🌦️",word:"weather"},
+    {type:"speak",q:"Dilo en voz alta",phrase:"I think reading is more interesting than watching TV."}]}
+};
+for(const uid in SPECIAL){Object.assign(SPECIAL[uid],{id:uid+"sp",special:true,sticker:"st-bonus"});SPECIAL_BY[uid]=SPECIAL[uid];}
 
 /* ---------------- Papá ---------------- */
 [["Listening",78,"#3E95D8"],["Reading",64,"#2F9E62"],["Writing",52,"#FFC93C"],["Speaking",35,"#EF5B7F"]].forEach(([n,v,c])=>
@@ -1247,7 +1687,7 @@ function renderKidLogin(A){
     A.querySelectorAll(".who button").forEach(b=>b.addEventListener("click",()=>{who=kids[+b.dataset.i];tries=[];draw();}));
     A.querySelectorAll(".pics button").forEach(b=>b.addEventListener("click",()=>{tries.push(b.dataset.p);
       if(tries.length<3)return draw();
-      if(tries.join()===who.pin.join()){go("kid");document.querySelector(".hello h1").textContent=`Hi, ${who.name.split(" ")[0]}!`;}
+      if(tries.join()===who.pin.join()){state.kid=who.name;save();go("kid");}
       else{tries=[];draw();$("#k-err").textContent="Esos no son tus dibujos. ¡Inténtalo otra vez!";}}));};
   draw();
 }
