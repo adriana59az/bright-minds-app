@@ -24,6 +24,7 @@ La vista 3D necesita que la página esté publicada (GitHub Pages). Si abres `de
 
 - [x] Demo de interfaz (vistas de alumno, papá o mamá y maestra)
 - [x] Unidad 1 de 1.º completa: 9 páginas basadas en el workbook
+- [x] Unidad 2 de 1.º completa (*My classroom*): 9 páginas con colores, útiles escolares e instrucciones de clase
 - [x] Página de inicio con alta por código (maestra → papá → alumno con clave de dibujos)
 - [x] Mundo de aventura: islas por unidad, camino de niveles, sonidos y confeti
 - [x] Mundo 3D tipo maqueta (Three.js) con vista sencilla para equipos lentos
