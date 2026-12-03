@@ -146,12 +146,51 @@ function init() {
     g.rotation.z = -0.15; g.scale.setScalar(0.9);
     return g;
   }
+  /* El mono del alumno en 3D: playera, cabeza, peinado y su "algo extra" */
+  function mono3d(a) {
+    const g = new THREE.Group();
+    const col = h => new THREE.Color(h);
+    const shirt = mesh(new THREE.CylinderGeometry(0.34, 0.46, 0.85, 12), mat(col(a.shirt))); shirt.position.y = 0.45; g.add(shirt);
+    const skin = mat(col(a.skin));
+    const head = mesh(new THREE.SphereGeometry(0.42, 20, 16), skin); head.position.y = 1.25; g.add(head);
+    [-0.42, 0.42].forEach(x => { const e = mesh(new THREE.SphereGeometry(0.1, 10, 8), skin); e.position.set(x, 1.25, 0); g.add(e); });
+    const hm = mat(col(a.hairC));
+    const capGeo = new THREE.SphereGeometry(0.45, 20, 12, 0, Math.PI * 2, 0, Math.PI * 0.42);
+    const addCap = () => { const c = mesh(capGeo, hm); c.position.y = 1.27; c.rotation.x = -0.25; g.add(c); };
+    if (a.hair === 'chinos') {
+      [[0, 1.65, 0], [-0.28, 1.55, 0.05], [0.28, 1.55, 0.05], [-0.36, 1.35, -0.1], [0.36, 1.35, -0.1], [0, 1.55, -0.28], [-0.2, 1.62, 0.22], [0.2, 1.62, 0.22]]
+        .forEach(([x, y, z]) => { const b = mesh(new THREE.SphereGeometry(0.17, 10, 8), hm); b.position.set(x, y, z); g.add(b); });
+    } else if (a.hair === 'rapado') {
+      const c = mesh(new THREE.SphereGeometry(0.43, 20, 12, 0, Math.PI * 2, 0, Math.PI * 0.3), hm); c.position.y = 1.26; c.rotation.x = -0.25; g.add(c);
+    } else {
+      addCap();
+      if (a.hair === 'largo') { const b = mesh(new THREE.CylinderGeometry(0.42, 0.44, 0.75, 16, 1, false, Math.PI * 0.5, Math.PI), hm); b.position.set(0, 1.05, -0.05); g.add(b); }
+      if (a.hair === 'coletas') [-0.5, 0.5].forEach(x => { const b = mesh(new THREE.SphereGeometry(0.16, 10, 8), hm); b.position.set(x, 1.38, -0.05); g.add(b); });
+      if (a.hair === 'chongo') { const b = mesh(new THREE.SphereGeometry(0.18, 10, 8), hm); b.position.set(0, 1.74, -0.12); g.add(b); }
+    }
+    const eyeM = mat(C.ink);
+    [-0.14, 0.14].forEach(x => { const e = mesh(new THREE.SphereGeometry(0.05, 10, 8), eyeM); e.position.set(x, 1.28, 0.39); g.add(e); });
+    const smile = mesh(new THREE.TorusGeometry(0.09, 0.02, 6, 12, Math.PI), eyeM); smile.rotation.z = Math.PI; smile.position.set(0, 1.14, 0.4); g.add(smile);
+    if (a.acc === 'gorra') {
+      const c = mesh(new THREE.SphereGeometry(0.47, 20, 10, 0, Math.PI * 2, 0, Math.PI * 0.4), mat(C.coral)); c.position.y = 1.3; g.add(c);
+      const v = mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.05, 16, 1, false, -Math.PI / 2, Math.PI), mat(C.coral)); v.position.set(0, 1.5, 0.28); g.add(v);
+    } else if (a.acc === 'lentes') {
+      [-0.14, 0.14].forEach(x => { const r = mesh(new THREE.TorusGeometry(0.1, 0.02, 6, 16), eyeM); r.position.set(x, 1.28, 0.41); g.add(r); });
+    } else if (a.acc === 'audífonos') {
+      const band = mesh(new THREE.TorusGeometry(0.46, 0.04, 6, 20, Math.PI), eyeM); band.position.y = 1.27; g.add(band);
+      [-0.46, 0.46].forEach(x => { const e = mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.1, 12), mat(C.sky)); e.rotation.z = Math.PI / 2; e.position.set(x, 1.25, 0); g.add(e); });
+    } else if (a.acc === 'moño') {
+      [-0.12, 0.12].forEach(x => { const e = mesh(new THREE.ConeGeometry(0.1, 0.2, 8), mat(C.coral)); e.rotation.z = x > 0 ? -Math.PI / 2 : Math.PI / 2; e.position.set(0.28 + x, 1.66, 0); g.add(e); });
+    }
+    g.scale.setScalar(0.95);
+    return g;
+  }
   const padTex = {};
   function padTexture(kind, label) {
     const key = kind + label;
     if (padTex[key]) return padTex[key];
-    const bg = { done: '#FFC93C', now: '#EF5B7F', open: '#FFFFFF', locked: '#D9DEE8' }[kind];
-    const fg = { done: '#1E2A5A', now: '#FFFFFF', open: '#1E2A5A', locked: '#8892AA' }[kind];
+    const bg = { done: '#FFC93C', now: '#EF5B7F', open: '#FFFFFF', locked: '#D9DEE8', special: '#FFE7A0', specialDone: '#FFC93C' }[kind];
+    const fg = { done: '#1E2A5A', now: '#FFFFFF', open: '#1E2A5A', locked: '#8892AA', special: '#1E2A5A', specialDone: '#1E2A5A' }[kind];
     const tx = canvasTex((x, w, h) => {
       x.fillStyle = bg; x.beginPath(); x.arc(w / 2, h / 2, w / 2 - 2, 0, Math.PI * 2); x.fill();
       x.fillStyle = fg; x.textAlign = 'center'; x.textBaseline = 'middle';
@@ -203,19 +242,22 @@ function init() {
     }
     const sch = school(); sch.position.set(5.2, TOP, -2.4); sch.rotation.y = -0.35; g.add(sch); flags.push(sch.userData.flag);
 
-    const pts = stopLayout(u.pages.length);
+    // lección especial (opcional): una base dorada al final del camino
+    const sp = typeof SPECIAL_BY !== 'undefined' ? SPECIAL_BY['g' + state.grade + 'u' + (i + 1)] : null;
+    const stops = sp ? [...u.pages, sp] : u.pages;
+    const pts = stopLayout(stops.length);
     if (pts.length > 1) {
       const curve = new THREE.CatmullRomCurve3(pts, false, 'catmullrom', 0.3);
       const tube = mesh(new THREE.TubeGeometry(curve, 120, 0.36, 8, false), mat(C.sand), { cast: false });
       tube.scale.y = 0.18; tube.position.y = TOP * 0.82 + 0.05; g.add(tube);
     }
     let nowFound = isles.some(x => x.userData.hasNow);
-    u.pages.forEach((p, j) => {
+    stops.forEach((p, j) => {
       const done = !!state.done[p.id], locked = !!(p.locked || !p.ex);
-      let kind = done ? 'done' : locked ? 'locked' : 'open';
+      let kind = p.special ? (done ? 'specialDone' : 'special') : done ? 'done' : locked ? 'locked' : 'open';
       if (kind === 'open' && !nowFound) { kind = 'now'; nowFound = true; g.userData.hasNow = true; }
-      const label = { done: '✓', locked: '🔒', now: '▶', open: String(j + 1) }[kind];
-      const colors = { done: C.sun, now: C.coral, open: C.white, locked: 0xD9DEE8 };
+      const label = { done: '✓', locked: '🔒', now: '▶', open: String(j + 1), special: '★', specialDone: '★' }[kind];
+      const colors = { done: C.sun, now: C.coral, open: C.white, locked: 0xD9DEE8, special: 0xFFE7A0, specialDone: C.sun };
       const pad = new THREE.Group();
       const base = mesh(new THREE.CylinderGeometry(0.82, 0.9, 0.22, 32), mat(C.ink)); base.position.y = 0.11; pad.add(base);
       const top = mesh(new THREE.CylinderGeometry(0.72, 0.76, 0.32, 32), mat(colors[kind]));
@@ -224,7 +266,7 @@ function init() {
       const face = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 1.4), new THREE.MeshStandardMaterial({ map: padTexture(kind, label), transparent: true, roughness: 0.7 }));
       face.rotation.x = -Math.PI / 2; face.position.y = 0.545; face.receiveShadow = true; pad.add(face);
       pad.position.copy(pts[j]);
-      pad.userData = { page: p, locked, kind, title: p.t, j };
+      pad.userData = { page: p, locked, kind, title: p.special ? '★ Especial +30' : p.t, j };
       top.userData.pad = pad; base.userData.pad = pad;
       pads.push(top, base);
       g.add(pad);
@@ -243,7 +285,8 @@ function init() {
     clearWorld();
     const units = G[state.grade].units;
     units.forEach((u, i) => { const g = buildIsland(u, i); isles.push(g); world.add(g); });
-    briObj = bri(); world.add(briObj);
+    const me = typeof window.myAvatar === 'function' ? window.myAvatar() : null;
+    briObj = me ? mono3d(me) : bri(); world.add(briObj);
     const nowIsle = isles.findIndex(g => g.userData.hasNow);
     if (rebuild.grade !== state.grade) { focus = nowIsle >= 0 ? nowIsle : 0; rebuild.grade = state.grade; jump(); }
     placeLabels(); updateNav();
