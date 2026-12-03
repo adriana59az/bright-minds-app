@@ -13,10 +13,18 @@ Plataforma de inglés para practicar en casa (primaria, 1.º a 6.º), basada en 
 
 Abre `demo/index.html` en Chrome. Para publicarla gratis: **Settings → Pages → Branch: main → carpeta `/ (root)`** y entra a `https://adriana59az.github.io/bright-minds-app/`.
 
+## Cómo probar el acceso
+
+1. **Inicio → Tengo un código:** usa `BM3A-K7P2`, llena los datos y elige 3 dibujos.
+2. **Soy alumno:** toca los mismos 3 dibujos en orden.
+3. **Ya tengo cuenta:** el WhatsApp que registraste y el código `123456`.
+4. **Maestra:** genera un código nuevo y actívalo desde Inicio.
+
 ## Estado
 
 - [x] Demo de interfaz (vistas de alumno, papá o mamá y maestra)
 - [x] Unidad 1 de 1.º completa: 9 páginas basadas en el workbook
+- [x] Página de inicio con alta por código (maestra → papá → alumno con clave de dibujos)
 - [ ] Validación con papás y directores
 - [ ] Legal y fiscal (figura, pacto de socias, marca, aviso de privacidad)
 - [ ] MVP con cuentas, pagos y avance real
