@@ -47,15 +47,17 @@ def main():
         pg.evaluate("localStorage.clear()")
         pg.reload()
         pg.click("[data-role=kid]")
-        # La primera vez el alumno arma su mono
+        # La primera vez el alumno arma su personaje (opciones en inglés)
         if not pg.is_visible("#avmaker"):
-            fallas.append("No apareció la pantalla para crear el mono")
+            fallas.append("No apareció la pantalla para armar el personaje")
         else:
-            pg.click('#av-body button[data-k=hair][data-v=chinos]')
-            pg.click('#av-body button[data-k=acc][data-v=lentes]')
+            pg.click('#av-body [data-tab="1"]')
+            pg.click('#av-body button[data-k=hair][data-v=curly]')
+            pg.click('#av-body [data-tab="2"]')
+            pg.click('#av-body button[data-k=top][data-v=hoodie]')
             pg.click("#av-done")
-            if pg.evaluate("!myAvatar() || myAvatar().hair !== 'chinos'"):
-                fallas.append("El mono no se guardó")
+            if pg.evaluate("!myAvatar() || myAvatar().hair !== 'curly' || myAvatar().top !== 'hoodie'"):
+                fallas.append("El personaje no se guardó")
         for g in range(1, 7):
             pg.locator(".grade-pick button").nth(g - 1).click()
             islas = pg.locator(".isle")

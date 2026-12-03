@@ -342,7 +342,7 @@ select{font:inherit;border:2px solid var(--ink);border-radius:10px;padding:8px 1
 
 /* ---------- mono del alumno, personajes y lecciones especiales ---------- */
 .hello .me{flex:none;position:relative;width:70px;height:70px;border:3px solid var(--ink);border-radius:50%;background:#DDEEFB;padding:0;display:grid;place-items:center;box-shadow:0 3px 0 var(--ink)}
-.hello .me svg.mono{width:60px;height:60px;margin-top:4px}
+.hello .me svg.mono{width:60px;height:60px;margin-top:6px}
 .hello .me .bud{position:absolute;right:-14px;bottom:-8px;width:34px;height:34px}
 .hello .me .pen{position:absolute;left:-6px;top:-6px;width:24px;height:24px;border-radius:50%;background:var(--sun);border:2px solid var(--ink);font-size:12px;display:grid;place-items:center}
 .counter.pts{background:#fff}
@@ -351,7 +351,7 @@ select{font:inherit;border:2px solid var(--ink);border-radius:10px;padding:8px 1
 .grade-title .guide span{background:none;padding:0;border-radius:0;font-size:15px;color:var(--ink)}
 .grade-title .guide small{font-weight:700;color:var(--muted);font-size:13px}
 .stop .me-on{position:absolute;bottom:100%;margin-bottom:-8px;display:flex;align-items:flex-end;pointer-events:none;animation:hop 1.1s ease-in-out infinite}
-.stop .me-on .mono{width:62px;height:62px}
+.stop .me-on .mono{width:46px;height:74px}
 .stop .me-on .bud{width:34px;height:34px;margin-left:-10px}
 .stop.special button{background:#FFE7A0;border-style:dashed;font-size:32px}
 .stop.special.done button{background:var(--sun);border-style:solid}
@@ -373,21 +373,29 @@ select{font:inherit;border:2px solid var(--ink);border-radius:10px;padding:8px 1
 .avmaker{position:fixed;inset:0;background:rgba(30,42,90,.55);display:none;align-items:center;justify-content:center;z-index:25;padding:16px}
 .avmaker.on{display:flex}
 .avmaker .sheet{background-image:none}
-.av-head{display:flex;align-items:center;gap:18px;padding:20px 24px 6px;flex-wrap:wrap}
-.av-head h2{font-size:30px;font-weight:800}
-.av-head p{margin:4px 0 0;color:var(--muted);max-width:36ch}
-.av-prev{flex:none;width:160px;height:160px;border-radius:50%;background:#DDEEFB;border:3px solid var(--ink);display:grid;place-items:center;box-shadow:0 5px 0 var(--ink);overflow:hidden}
-.av-prev svg{margin-top:18px}
-.av-row{padding:10px 24px 0}
+.av-head{display:flex;align-items:center;gap:18px;padding:18px 22px 6px}
+.av-intro{min-width:0}
+.av-head h2{font-size:28px;font-weight:800}
+.av-head p.es,.av-panel p.es{margin:4px 0 8px;color:var(--muted);font-size:14px}
+.av-say{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:8px 10px;font-weight:700;font-size:15px}
+.av-say .listen{margin:0;padding:6px 10px;font-size:18px;flex:none}
+.av-prev{flex:none;width:150px;height:190px;border-radius:24px;background:linear-gradient(#DDEEFB 70%,#BFE3B4 70%);border:3px solid var(--ink);display:grid;place-items:center;box-shadow:0 5px 0 var(--ink)}
+.av-tabs{display:flex;gap:6px;padding:10px 22px 0;overflow-x:auto;border-bottom:3px solid var(--ink)}
+.av-tabs button{border:3px solid var(--ink);border-bottom:0;border-radius:12px 12px 0 0;background:#fff;padding:6px 14px;font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:17px;flex:none}
+.av-tabs button[aria-selected=true]{background:var(--sun)}
+.av-panel{padding:4px 0 4px;min-height:230px}
+.av-row{padding:10px 22px 0}
 .av-row h3{font-size:17px;margin-bottom:6px}
 .av-opts{display:flex;gap:8px;flex-wrap:wrap}
 .av-opts .sw{width:44px;height:44px;border-radius:50%;border:3px solid var(--ink)}
-.av-opts .sw[aria-pressed=true]{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--ink)}
-.av-opts .txt{display:flex;flex-direction:column;align-items:center;gap:0;border:2px solid var(--ink);background:#fff;border-radius:12px;padding:4px 8px;font-weight:700;font-size:13px;min-width:64px}
+.av-opts .sw[aria-pressed=true],.av-opts .swn[aria-pressed=true] i{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--ink)}
+.av-opts .swn{display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;padding:2px 2px 0;font-weight:700;font-size:13px;min-width:52px}
+.av-opts .swn i{width:40px;height:40px;border-radius:50%;border:3px solid var(--ink)}
+.av-opts .txt{display:flex;flex-direction:column;align-items:center;gap:2px;border:2px solid var(--ink);background:#fff;border-radius:12px;padding:4px 8px;font-weight:700;font-size:13px;min-width:70px}
 .av-opts .txt[aria-pressed=true]{background:var(--sun);border-width:3px}
 .avmaker .foot{justify-content:flex-end;position:sticky;bottom:0;background:var(--paper);border-top:2px solid var(--ink);margin-top:14px}
 .won-new>div{flex:1;min-width:180px}
-@media (max-width:760px){.av-head{padding:16px 16px 4px}.av-row{padding:8px 16px 0}.av-prev{width:120px;height:120px}.av-prev svg{width:110px;height:110px}.av-head h2{font-size:24px}
+@media (max-width:760px){.av-head{padding:14px 14px 4px;gap:12px;align-items:flex-start}.av-row{padding:8px 14px 0}.av-tabs{padding:8px 10px 0;gap:4px}.av-tabs button{padding:4px 6px;font-size:13.5px;border-width:2px}.av-prev{width:96px;height:130px;border-radius:18px}.av-prev svg{width:72px;height:116px}.av-head h2{font-size:21px}.av-say{font-size:13px}
   .hello .me{width:58px;height:58px}.hello .me svg.mono{width:50px;height:50px}.char{width:70px}}
 </style>
 </head>
@@ -447,7 +455,7 @@ select{font:inherit;border:2px solid var(--ink);border-radius:10px;padding:8px 1
     <div class="world">
       <div class="hud">
         <div class="hello">
-          <button class="me" id="me-btn" aria-label="Cambiar mi mono" title="Cambiar mi mono"></button>
+          <button class="me" id="me-btn" aria-label="Change my character (cambiar mi personaje)" title="Change my character"></button>
           <div><h1>Hi, Sofi!</h1><p>¿A qué isla vamos hoy?</p></div>
         </div>
         <div class="hud-right">
@@ -613,10 +621,10 @@ select{font:inherit;border:2px solid var(--ink);border-radius:10px;padding:8px 1
 <div class="toast" id="toast" role="status"></div>
 
 <!-- ===== ARMAR EL MONO ===== -->
-<div class="avmaker" id="avmaker" role="dialog" aria-modal="true" aria-label="Crea tu mono">
+<div class="avmaker" id="avmaker" role="dialog" aria-modal="true" aria-label="Make your character">
   <div class="sheet">
     <div id="av-body"></div>
-    <div class="foot"><button class="btn alt" id="av-cancel">Cancelar</button><button class="btn" id="av-done">¡Listo!</button></div>
+    <div class="foot"><button class="btn alt" id="av-cancel">Cancel</button><button class="btn" id="av-done">I'm ready!</button></div>
   </div>
 </div>
 
@@ -914,7 +922,7 @@ function renderKid(){
       else b.addEventListener("click",()=>{sfx("tap");openLesson(p);});
       st.append(b);
       st.append(el("span",{class:"lbl"},p.t));
-      if(isNow)st.insertAdjacentHTML("afterbegin",`<span class="me-on">${monoSVG(myAvatar(),62,"mono")}${charSVG(buddy(),34,"bud")}</span>`);
+      if(isNow)st.insertAdjacentHTML("afterbegin",`<span class="me-on">${monoSVG(myAvatar(),74,"mono")}${charSVG(buddy(),34,"bud")}</span>`);
       trail.append(st);
     });
     if(sp){const done=!!state.done[sp.id],j=stops.length-1;
@@ -931,7 +939,7 @@ function renderKid(){
   $("#nb-pts").textContent=`${points()} pts`;
   const me=myAvatar(),gd=allChars().find(c=>c.kind==="guide"&&c.g===state.grade);
   $(".hello h1").textContent=`Hi, ${kidFirst()}!`;
-  $("#me-btn").innerHTML=`${monoSVG(me,60,"mono")}${charSVG(buddy(),34,"bud")}<span class="pen" aria-hidden="true">✏️</span>`;
+  $("#me-btn").innerHTML=`${monoSVG(me,60,"mono",true)}${charSVG(buddy(),34,"bud")}<span class="pen" aria-hidden="true">✏️</span>`;
   $("#nb-guide").innerHTML=`${charSVG(gd,38)}<span>Guía de ${state.grade}.º: ${gd.n} <small>${gd.won?"· ¡ya es tuyo!":"· lo ganas al terminar el grado"}</small></span>`;
   renderChars();
   if(!me&&!$("#avmaker").classList.contains("on")&&$("#v-kid").classList.contains("on"))openMaker(true);
@@ -1157,40 +1165,96 @@ function friendSVG(f){
 /* Tarjeta de personaje: <svg> con el guía (symbol) o el amigo (dibujo) */
 const charSVG=(c,size=64,cls="")=>`<svg class="${cls}" width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true">${c.sym?`<use href="#${c.sym}"/>`:friendSVG(c)}</svg>`;
 
-/* ---- El mono ---- */
+/* ---- El personaje del alumno ----
+   Cuerpo completo de bloques (diseño propio), armable como en los juegos de avatar.
+   Todas las opciones están en inglés y se escuchan al tocarlas: el niño practica desde que entra. */
+const CLR={red:"#E5484D",orange:"#F5A048",yellow:"#FFC93C",green:"#2F9E62",blue:"#3E95D8",purple:"#7E57C2",pink:"#EF5B7F",
+  black:"#2A2F45",white:"#F4F6FA",gray:"#9AA3B8",brown:"#8B5A2B"};
 const AV={
   skin:["#FBD9B5","#F1C08F","#D9A06B","#A96F44","#6E4528"],
-  hair:["corto","largo","chinos","coletas","chongo","rapado"],
-  hairC:["#2B1B12","#6B3F22","#C8873A","#F1D27A","#B4452B","#3E95D8","#EF5B7F"],
-  shirt:["#FFC93C","#EF5B7F","#3E95D8","#2F9E62","#7E57C2","#F5A048"],
-  acc:["nada","lentes","gorra","moño","audífonos"]};
-const AV_LBL={hair:{corto:"Corto",largo:"Largo",chinos:"Chinos",coletas:"Coletas",chongo:"Chongo",rapado:"Rapado"},
-  acc:{nada:"Nada",lentes:"Lentes",gorra:"Gorra","moño":"Moño","audífonos":"Audífonos"}};
-const AV_DEFAULT={skin:AV.skin[1],hair:"corto",hairC:AV.hairC[1],shirt:AV.shirt[2],acc:"nada",buddy:"bri"};
+  face:["happy","big smile","wink","surprised"],
+  hair:["short","long","curly","pigtails","bun","spiky","bald"],
+  hairC:{black:"#2B1B12",brown:"#6B3F22",blonde:"#F1D27A",red:"#B4452B",blue:"#3E95D8",pink:"#EF5B7F"},
+  top:["T-shirt","hoodie","sweater","jacket","dress"],
+  topC:["red","orange","yellow","green","blue","purple","pink","white","black"],
+  bottom:["pants","shorts","skirt"],
+  bottomC:["blue","black","gray","brown","green","red","pink","purple"],
+  shoes:["sneakers","boots","sandals"],
+  shoesC:["white","black","red","blue","yellow","pink"],
+  acc:["nothing","glasses","cap","bow","headphones","crown"]};
+const AV_DEFAULT={skin:AV.skin[1],face:"happy",hair:"short",hairC:"brown",top:"T-shirt",topC:"blue",bottom:"pants",bottomC:"blue",
+  shoes:"sneakers",shoesC:"white",acc:"nothing",buddy:"bri"};
+function avFix(a){a={...AV_DEFAULT,...(a||{})};for(const k of ["face","hair","top","bottom","shoes","acc"])if(!AV[k].includes(a[k]))a[k]=AV_DEFAULT[k];
+  if(!AV.hairC[a.hairC])a.hairC=AV_DEFAULT.hairC;for(const k of ["topC","bottomC","shoesC"])if(!CLR[a[k]])a[k]=AV_DEFAULT[k];
+  if(!AV.skin.includes(a.skin))a.skin=AV_DEFAULT.skin;return a;}
 function avatarSVG(a){
-  a={...AV_DEFAULT,...a};
-  const S=`stroke="${INK}" stroke-width="3" stroke-linejoin="round"`,H=a.hairC;
-  const cap=`<path d="M17 27c0-9 6-15 15-15s15 6 15 15c-4-4-9-6-15-6s-11 2-15 6z" fill="${H}" ${S}/>`;
-  let back="",front="";
-  if(a.hair==="largo"){back=`<path d="M14 30c0-14 8-20 18-20s18 6 18 20v20H14z" fill="${H}" ${S}/>`;front=`<path d="M17 29c0-10 6-16 15-16s15 6 15 16c-4-5-8-7-12-7-2 3-6 4-10 4-3 0-6 1-8 3z" fill="${H}" ${S}/>`;}
-  else if(a.hair==="chinos")front=[[18,23,6],[23,16,6],[32,13,7],[41,16,6],[46,23,6],[16,30,4],[48,30,4]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${H}" ${S}/>`).join("");
-  else if(a.hair==="coletas"){back=`<circle cx="12" cy="30" r="6.5" fill="${H}" ${S}/><circle cx="52" cy="30" r="6.5" fill="${H}" ${S}/>`;front=cap;}
-  else if(a.hair==="chongo"){back=`<circle cx="32" cy="10" r="7" fill="${H}" ${S}/>`;front=cap;}
-  else if(a.hair==="rapado")front=`<path d="M18 24c2-7 7-10 14-10s12 3 14 10c-4-2-9-3-14-3s-10 1-14 3z" fill="${H}" ${S}/>`;
-  else front=cap;
-  const acc={
-    lentes:`<g fill="rgba(255,255,255,.35)" stroke="${INK}" stroke-width="2.4"><circle cx="26.5" cy="29" r="5"/><circle cx="37.5" cy="29" r="5"/></g><path d="M31.5 29h1" stroke="${INK}" stroke-width="2.4"/>`,
-    gorra:`<path d="M16 24c0-9 7-14 16-14s16 5 16 14z" fill="#EF5B7F" ${S}/><path d="M30 23h22c2 0 2 4 0 4H30z" fill="#EF5B7F" ${S}/>`,
-    "moño":`<path d="M44 12l-8-5v10zM44 12l8-5v10z" fill="#EF5B7F" ${S}/><circle cx="44" cy="12" r="2.6" fill="#FFC93C" ${S}/>`,
-    "audífonos":`<path d="M15 28a17 17 0 0 1 34 0" fill="none" stroke="${INK}" stroke-width="3.5"/><rect x="11" y="25" width="7" height="11" rx="3" fill="#3E95D8" ${S}/><rect x="46" y="25" width="7" height="11" rx="3" fill="#3E95D8" ${S}/>`}[a.acc]||"";
-  return `${back}<path d="M11 64c0-12 9-19 21-19s21 7 21 19z" fill="${a.shirt}" ${S}/>
-    <circle cx="17" cy="30" r="4" fill="${a.skin}" ${S}/><circle cx="47" cy="30" r="4" fill="${a.skin}" ${S}/>
-    <circle cx="32" cy="29" r="15" fill="${a.skin}" ${S}/>${front}
-    <circle cx="26.5" cy="29" r="2.2" fill="${INK}"/><circle cx="37.5" cy="29" r="2.2" fill="${INK}"/>
-    <circle cx="22" cy="34" r="2.4" fill="#F7A1B5" opacity=".7"/><circle cx="42" cy="34" r="2.4" fill="#F7A1B5" opacity=".7"/>
-    <path d="M27.5 35q4.5 4 9 0" fill="none" stroke="${INK}" stroke-width="2.4" stroke-linecap="round"/>${acc}`;
+  a=avFix(a);
+  const S=`stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"`,H=AV.hairC[a.hairC],T=CLR[a.topC],B=CLR[a.bottomC],F=CLR[a.shoesC],K=a.skin;
+  const dress=a.top==="dress",long=["hoodie","sweater","jacket"].includes(a.top);
+  let o="";
+  /* pelo de atrás */
+  if(a.hair==="long")o+=`<rect x="14" y="7" width="32" height="34" rx="7" fill="${H}" ${S}/>`;
+  if(a.hair==="pigtails")o+=`<rect x="7" y="14" width="9" height="15" rx="4" fill="${H}" ${S}/><rect x="44" y="14" width="9" height="15" rx="4" fill="${H}" ${S}/>`;
+  if(a.hair==="bun")o+=`<circle cx="30" cy="4.5" r="5" fill="${H}" ${S}/>`;
+  /* piernas y ropa de abajo */
+  const legC=dress||a.bottom==="skirt"?K:B;
+  o+=`<rect x="17" y="60" width="12" height="28" rx="2" fill="${legC}" ${S}/><rect x="31" y="60" width="12" height="28" rx="2" fill="${legC}" ${S}/>`;
+  if(!dress&&a.bottom==="shorts")o+=`<rect x="17" y="72" width="12" height="16" rx="2" fill="${K}" ${S}/><rect x="31" y="72" width="12" height="16" rx="2" fill="${K}" ${S}/>`;
+  if(!dress&&a.bottom==="skirt")o+=`<path d="M16 59h28l4 15H12z" fill="${B}" ${S}/>`;
+  if(!dress&&a.bottom==="pants")o+=`<path d="M23 64v20M37 64v20" stroke="rgba(30,42,90,.25)" stroke-width="1.5"/>`;
+  /* zapatos */
+  if(a.shoes==="boots")o+=`<rect x="15" y="78" width="15" height="16" rx="3" fill="${F}" ${S}/><rect x="30" y="78" width="15" height="16" rx="3" fill="${F}" ${S}/>`;
+  else if(a.shoes==="sandals")o+=`<rect x="15" y="89" width="15" height="5" rx="2" fill="${F}" ${S}/><rect x="30" y="89" width="15" height="5" rx="2" fill="${F}" ${S}/><path d="M18 86h9M33 86h9" stroke="${F}" stroke-width="3"/>`;
+  else o+=`<rect x="14" y="85" width="16" height="9" rx="3.5" fill="${F}" ${S}/><rect x="30" y="85" width="16" height="9" rx="3.5" fill="${F}" ${S}/><path d="M15 91h14M31 91h14" stroke="${INK}" stroke-width="1.5" opacity=".5"/>`;
+  /* brazos */
+  [[5,"L"],[46,"R"]].forEach(([x])=>{o+=`<rect x="${x}" y="33" width="9" height="27" rx="3" fill="${long?T:K}" ${S}/>`;
+    if(!long&&!dress)o+=`<rect x="${x}" y="33" width="9" height="10" rx="3" fill="${T}" ${S}/>`;
+    if(long)o+=`<rect x="${x}" y="54" width="9" height="6" rx="2.5" fill="${K}" ${S}/>`;});
+  /* torso */
+  o+=`<rect x="15" y="32" width="30" height="30" rx="3" fill="${T}" ${S}/>`;
+  if(dress)o+=`<path d="M15 52h30l6 20H9z" fill="${T}" ${S}/><path d="M15 52h30" stroke="${INK}" stroke-width="2.5"/><circle cx="30" cy="42" r="3" fill="#fff" ${S}/>`;
+  else if(a.top==="hoodie")o+=`<path d="M21 32q9 8 18 0" fill="none" stroke="${INK}" stroke-width="2.5"/><path d="M27 36v5M33 36v5" stroke="${INK}" stroke-width="1.8"/><rect x="21" y="49" width="18" height="8" rx="3" fill="none" stroke="${INK}" stroke-width="2"/>`;
+  else if(a.top==="sweater")o+=`<path d="M15 42h30M15 50h30" stroke="rgba(255,255,255,.75)" stroke-width="3"/><path d="M24 32q6 4 12 0" fill="none" stroke="${INK}" stroke-width="2"/>`;
+  else if(a.top==="jacket")o+=`<rect x="26" y="33" width="8" height="28" fill="#F4F6FA" stroke="${INK}" stroke-width="2"/><path d="M26 33l-4 8M34 33l4 8" stroke="${INK}" stroke-width="2"/>`;
+  else o+=`<path d="M24 32q6 5 12 0" fill="none" stroke="${INK}" stroke-width="2"/>`;
+  /* cabeza */
+  o+=`<rect x="17" y="6" width="26" height="25" rx="7" fill="${K}" ${S}/>`;
+  /* pelo de enfrente */
+  const top_=`<path d="M16 17c0-9 5-13 14-13s14 4 14 13c-3-3-7-4-10-4-2 2-6 3-10 3-3 0-6 0-8 1z" fill="${H}" ${S}/>`;
+  if(a.hair==="short"||a.hair==="pigtails"||a.hair==="bun")o+=top_;
+  if(a.hair==="long")o+=top_+`<rect x="15" y="14" width="5" height="22" rx="2" fill="${H}" ${S}/><rect x="40" y="14" width="5" height="22" rx="2" fill="${H}" ${S}/>`;
+  if(a.hair==="curly")o+=[[19,10,5],[25,6,5.5],[31,5,5.5],[37,6,5.5],[42,10,5],[16,16,4],[44,16,4]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${H}" ${S}/>`).join("");
+  if(a.hair==="spiky")o+=`<path d="M16 15l1-8 4 4 3-8 4 6 3-7 3 6 4-6 2 8 4-3 1 8z" fill="${H}" ${S}/>`;
+  /* cara */
+  const eye=(x)=>`<circle cx="${x}" cy="18" r="2.1" fill="${INK}"/>`;
+  o+=a.face==="wink"?eye(25)+`<path d="M33 18h4" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/>`:eye(25)+eye(35);
+  o+=`<circle cx="21.5" cy="23" r="2" fill="#F7A1B5" opacity=".7"/><circle cx="38.5" cy="23" r="2" fill="#F7A1B5" opacity=".7"/>`;
+  o+={happy:`<path d="M26 23.5q4 3.5 8 0" fill="none" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/>`,
+    "big smile":`<path d="M25.5 22.5h9q0 5-4.5 5t-4.5-5z" fill="#fff" ${S.replace("2.5","2")}/>`,
+    wink:`<path d="M26 23.5q4 3.5 8 0" fill="none" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/>`,
+    surprised:`<ellipse cx="30" cy="25" rx="2.2" ry="2.8" fill="${INK}"/>`}[a.face];
+  /* extras */
+  o+={glasses:`<g fill="rgba(255,255,255,.35)" stroke="${INK}" stroke-width="2"><rect x="20.5" y="14" width="9" height="8" rx="3"/><rect x="30.5" y="14" width="9" height="8" rx="3"/></g>`,
+    cap:`<path d="M16 15c0-8 6-12 14-12s14 4 14 12z" fill="#EF5B7F" ${S}/><path d="M28 13h22c2 0 2 4 0 4H28z" fill="#EF5B7F" ${S}/>`,
+    bow:`<path d="M41 6l-7-5v10zM41 6l7-5v10z" fill="#EF5B7F" ${S}/><circle cx="41" cy="6" r="2.4" fill="#FFC93C" ${S}/>`,
+    headphones:`<path d="M15 17a15 15 0 0 1 30 0" fill="none" stroke="${INK}" stroke-width="3"/><rect x="12" y="14" width="7" height="11" rx="3" fill="#3E95D8" ${S}/><rect x="41" y="14" width="7" height="11" rx="3" fill="#3E95D8" ${S}/>`,
+    crown:`<path d="M19 8l2-8 5 5 4-6 4 6 5-5 2 8z" fill="#FFC93C" ${S}/>`}[a.acc]||"";
+  return o;
 }
-const monoSVG=(a,size=64,cls="")=>`<svg class="${cls}" width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true">${avatarSVG(a)}</svg>`;
+/* bust=true: solo cabeza y pecho (para el círculo de arriba) */
+const monoSVG=(a,size=64,cls="",bust=false)=>bust
+  ?`<svg class="${cls}" width="${size}" height="${size}" viewBox="6 -2 48 48" aria-hidden="true">${avatarSVG(a)}</svg>`
+  :`<svg class="${cls}" width="${Math.round(size*.62)}" height="${size}" viewBox="0 -2 60 98" aria-hidden="true">${avatarSVG(a)}</svg>`;
+const ART={"T-shirt":"a ","hoodie":"a ","sweater":"a ","jacket":"a ","dress":"a ","skirt":"a "};
+function avSentence(a){
+  a=avFix(a);
+  const hair=a.hair==="bald"?"I have no hair!":`I have ${a.hairC} ${a.hair==="pigtails"||a.hair==="bun"?"hair in "+(a.hair==="bun"?"a bun":"pigtails"):a.hair+" hair"}.`;
+  const parts=[`${ART[a.top]||""}${a.topC} ${a.top}`];
+  if(a.top!=="dress")parts.push(`${ART[a.bottom]||""}${a.bottomC} ${a.bottom}`);
+  parts.push(`${a.shoesC} ${a.shoes}`);
+  const acc={nothing:"",glasses:" I have glasses.",cap:" I have a cap.",bow:" I have a bow.",headphones:" I have headphones.",crown:" I have a crown!"}[a.acc];
+  return `${hair} I'm wearing ${parts.slice(0,-1).join(", ")} and ${parts.at(-1)}.${acc}`;
+}
 /* Cada alumno tiene su propio mono. state.kid guarda quién está practicando. */
 state.avatars=state.avatars||{};
 state.kid=state.kid||"Sofía R.";
@@ -1218,32 +1282,57 @@ function points(){
 }
 function buddy(){const a=myAvatar(),k=a&&a.buddy||"bri";return allChars().find(c=>c.key===k&&c.won)||allChars()[0];}
 
-/* ---- Armar el mono (pantalla de la primera vez; se puede cambiar después) ---- */
-let avDraft=null;
+/* ---- Armar el personaje (pantalla de la primera vez; se puede cambiar después) ---- */
+let avDraft=null,avTab=0;
+const AV_TABS=[["Body",[["skin","Skin"],["face","Face"]]],["Hair",[["hair","Hairstyle"],["hairC","Hair color"]]],
+  ["Top",[["top","Clothes"],["topC","Color"]]],["Bottom",[["bottom","Clothes"],["bottomC","Color"]]],
+  ["Shoes",[["shoes","Shoes"],["shoesC","Color"]]],["Extras",[["acc","Extras"]]]];
+/* lo que se escucha al tocar cada opción */
+function avSay(k,v,a){
+  if(k==="skin")return "skin";
+  if(k==="hairC")return `${v} hair`;
+  if(k==="topC")return `${ART[a.top]||""}${v} ${a.top}`;
+  if(k==="bottomC")return `${ART[a.bottom]||""}${v} ${a.bottom}`;
+  if(k==="shoesC")return `${v} ${a.shoes}`;
+  if(k==="face")return `a ${v} face`;
+  if(k==="hair")return {bald:"no hair",pigtails:"pigtails",bun:"a bun"}[v]||`${v} hair`;
+  if(k==="acc")return {nothing:"nothing",cap:"a cap",bow:"a bow",crown:"a crown"}[v]||v;
+  return (ART[v]||"")+v;
+}
 function openMaker(first){
-  avDraft={...AV_DEFAULT,...(myAvatar()||{})};
+  avDraft=avFix(myAvatar());avTab=0;
   const M=$("#avmaker");M.classList.add("on");M.dataset.first=first?"1":"";
   drawMaker();setTimeout(()=>{const b=$("#av-done");if(b)b.focus({preventScroll:true});},30);
 }
 function drawMaker(){
   const a=avDraft,first=$("#avmaker").dataset.first==="1";
-  const row=(key,title,render)=>`<div class="av-row"><h3>${title}</h3><div class="av-opts" role="group" aria-label="${title}">${AV[key].map(v=>
-    `<button data-k="${key}" data-v="${v}" aria-pressed="${a[key]===v}" ${render(v)}</button>`).join("")}</div></div>`;
-  const sw=lbl=>v=>`class="sw" aria-label="${lbl}" style="background:${v}">`;
-  $("#av-body").innerHTML=`<div class="av-head"><div class="av-prev">${monoSVG(a,150)}</div>
-      <div><h2>${first?`¡Hola, ${kidFirst()}! Crea tu mono`:"Cambia tu mono"}</h2>
-      <p>Es el muñequito que te representa en la app. Avanza contigo de base en base por todas las islas.</p></div></div>
-    ${row("skin","Piel",sw("Tono de piel"))}
-    ${row("hair","Peinado",v=>`class="txt">${monoSVG({...a,hair:v,acc:"nada"},40)}<span>${AV_LBL.hair[v]}</span>`)}
-    ${row("hairC","Color de pelo",sw("Color de pelo"))}
-    ${row("shirt","Playera",sw("Color de playera"))}
-    ${row("acc","Algo extra",v=>`class="txt">${monoSVG({...a,acc:v},40)}<span>${AV_LBL.acc[v]}</span>`)}`;
-  $("#av-body").querySelectorAll("button[data-k]").forEach(b=>b.addEventListener("click",()=>{avDraft[b.dataset.k]=b.dataset.v;sfx("tap");
-    const k=b.dataset.k,v=b.dataset.v;drawMaker();const nb=$(`#av-body button[data-k="${k}"][data-v="${v}"]`);if(nb)nb.focus({preventScroll:true});}));
+  const opts=k=>k==="skin"?AV.skin:k==="hairC"?Object.keys(AV.hairC):AV[k];
+  const btn=(k,v,i)=>{
+    const on=`data-k="${k}" data-v="${v}" aria-pressed="${a[k]===v}"`;
+    if(k==="skin")return `<button class="sw" ${on} aria-label="skin ${i+1}" style="background:${v}"></button>`;
+    if(k.endsWith("C")){const c=k==="hairC"?AV.hairC[v]:CLR[v];return `<button class="swn" ${on}><i style="background:${c}"></i><span>${v}</span></button>`;}
+    const bust=["face","hair","acc"].includes(k);
+    return `<button class="txt" ${on}>${monoSVG({...a,[k]:v},bust?46:64,"",bust)}<span>${v}</span></button>`;};
+  const [tabName,rows]=AV_TABS[avTab];
+  $("#av-body").innerHTML=`<div class="av-head"><div class="av-prev">${monoSVG(a,170)}</div>
+      <div class="av-intro"><h2>${first?`Hi, ${kidFirst()}! Make your character`:"Change your character"}</h2>
+      <p class="es">Arma tu personaje: toca cada opción y escucha cómo se dice en inglés.</p>
+      <div class="av-say"><button class="listen" id="av-listen" aria-label="Listen">🔊</button><span>${avSentence(a)}</span></div></div></div>
+    <div class="av-tabs" role="tablist">${AV_TABS.map(([n],i)=>`<button role="tab" aria-selected="${i===avTab}" data-tab="${i}">${n}</button>`).join("")}</div>
+    <div class="av-panel" role="tabpanel" aria-label="${tabName}">
+      ${a.top==="dress"&&tabName==="Bottom"?`<p class="es">With a dress you don't need a bottom. (Con vestido no hace falta.)</p>`:""}
+      ${rows.map(([k,t])=>`<div class="av-row"><h3>${t}</h3><div class="av-opts" role="group" aria-label="${t}">${opts(k).map((v,i)=>btn(k,v,i)).join("")}</div></div>`).join("")}
+    </div>`;
+  $("#av-body").querySelectorAll("button[data-k]").forEach(b=>b.addEventListener("click",()=>{
+    const k=b.dataset.k,v=b.dataset.v;avDraft[k]=v;sfx("tap");speak(avSay(k,v,avDraft));
+    drawMaker();const nb=$(`#av-body button[data-k="${k}"][data-v="${v}"]`);if(nb)nb.focus({preventScroll:true});}));
+  $("#av-body").querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>{avTab=+b.dataset.tab;sfx("tap");speak(AV_TABS[avTab][0]);drawMaker();
+    const nb=$(`#av-body [data-tab="${avTab}"]`);if(nb)nb.focus({preventScroll:true});}));
+  $("#av-listen").addEventListener("click",()=>speak(avSentence(avDraft)));
   $("#av-cancel").hidden=first;
 }
 function closeMaker(saveIt){
-  if(saveIt){state.avatars[state.kid]={...avDraft};save();sfx("win");}
+  if(saveIt){state.avatars[state.kid]=avFix(avDraft);save();sfx("win");}
   $("#avmaker").classList.remove("on");avDraft=null;renderKid();
 }
 $("#av-done").addEventListener("click",()=>closeMaker(true));
