@@ -165,6 +165,53 @@ select{font:inherit;border:2px solid var(--ink);border-radius:10px;padding:8px 1
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;visibility:hidden;background:var(--grass);color:#fff;font-weight:700;padding:12px 22px;border-radius:12px;border:2px solid var(--ink);transition:transform .25s,opacity .25s,visibility .25s;z-index:30}
 .toast.on{transform:translateX(-50%) translateY(0);opacity:1;visibility:visible}
 
+
+/* ---------- inicio y acceso ---------- */
+.home{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:start;padding-top:12px}
+.home h1{font-size:46px;font-weight:800;max-width:14ch}
+.home .lead{font-size:18px;color:var(--muted);max-width:44ch;margin:14px 0 26px}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:14px;counter-reset:st}
+.steps li{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;counter-increment:st}
+.steps li::before{content:counter(st);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--sun);border:2px solid var(--ink);font-family:"Baloo 2",system-ui,sans-serif;font-weight:800}
+.steps b{display:block}.steps span{color:var(--muted);font-size:15px}
+.access{background:var(--paper);border:2px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink);overflow:clip}
+.access-tabs{display:flex;border-bottom:2px solid var(--ink)}
+.access-tabs button{flex:1;border:0;background:#fff;padding:14px 8px;font-weight:700;font-size:15px;border-right:2px solid var(--ink)}
+.access-tabs button:last-child{border-right:0}
+.access-tabs button[aria-selected=true]{background:var(--paper);box-shadow:inset 0 -4px 0 var(--sun)}
+.access-body{padding:24px 26px 26px}
+.access-body h2{font-size:26px;font-weight:800;margin-bottom:6px}
+.access-body p.help{color:var(--muted);margin:0 0 18px;font-size:15px}
+.field{display:grid;gap:6px;margin-bottom:14px}
+.field label{font-weight:700;font-size:14px}
+.field input{font:inherit;border:2px solid var(--ink);border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink)}
+.field input.code{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:28px;letter-spacing:3px;text-transform:uppercase;text-align:center}
+.err{color:var(--coral);font-weight:700;font-size:14px;min-height:20px;margin:-4px 0 8px}
+.wiz-dots{display:flex;gap:6px;margin-bottom:14px}
+.wiz-dots i{width:28px;height:6px;border-radius:3px;background:var(--rule)}
+.wiz-dots i.on{background:var(--grass)}
+.kid-card{display:flex;align-items:center;gap:14px;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:12px 14px;margin-bottom:16px}
+.kid-card .av{width:48px;height:48px;border-radius:50%;background:var(--sun);display:grid;place-items:center;font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:22px;border:2px solid var(--ink)}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin-bottom:10px}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--grass)}
+.pics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:300px}
+.pics button{font-size:34px;aspect-ratio:1;border:2px solid var(--ink);background:#fff;border-radius:14px}
+.pics button[aria-pressed=true]{background:var(--sun)}
+.pin-slots{display:flex;gap:8px;margin:12px 0}
+.pin-slots i{width:52px;height:52px;border:2px dashed var(--ink);border-radius:12px;display:grid;place-items:center;font-size:28px;font-style:normal}
+.row-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.who{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.who button{border:2px solid var(--ink);background:#fff;border-radius:14px;padding:10px 16px;display:flex;align-items:center;gap:10px;font-weight:700}
+.who button[aria-pressed=true]{background:var(--sun)}
+.teacher-link{margin-top:18px;padding-top:14px;border-top:2px dashed var(--rule);font-size:15px}
+.teacher-link button{border:0;background:none;color:var(--sky);font-weight:700;text-decoration:underline;padding:0}
+.codebox{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:16px;text-align:center;margin-top:10px}
+.codebox .big{font-size:40px;letter-spacing:4px}
+.codes-list{list-style:none;padding:0;margin:10px 0 0;font-size:14px}
+.codes-list li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--rule)}
+.tag{font-size:12px;font-weight:700;padding:1px 8px;border-radius:6px;background:var(--soft)}
+.tag.ok{background:#DDF3E6;color:#1C6B41}
+@media (max-width:760px){.home{grid-template-columns:1fr;gap:24px}.home h1{font-size:34px}.access-body{padding:20px 16px}}
 @media (max-width:760px){
   .top{flex-wrap:wrap;padding:10px 14px}
   .roles{margin-left:0;width:100%;justify-content:space-between}
@@ -189,15 +236,38 @@ select{font:inherit;border:2px solid var(--ink);border-radius:10px;padding:8px 1
   </div>
   <span class="demo-tag">Demo</span>
   <nav class="roles" aria-label="Ver como">
-    <button data-role="kid" aria-pressed="true">Alumno</button>
+    <button data-role="home" aria-pressed="true">Inicio</button>
+    <button data-role="kid" aria-pressed="false">Alumno</button>
     <button data-role="parent" aria-pressed="false">Papá o mamá</button>
     <button data-role="teacher" aria-pressed="false">Maestra</button>
   </nav>
 </header>
 
 <main>
+  <!-- ===== INICIO ===== -->
+  <section class="view on" id="v-home">
+    <div class="home">
+      <div>
+        <h1>Lo que ven en clase, para practicar en casa</h1>
+        <p class="lead">Ejercicios cortos de inglés con lo mismo que trabaja la maestra en el salón. Tu hijo gana estampas y tú ves su avance.</p>
+        <ol class="steps">
+          <li><div><b>La maestra da de alta a tu hijo</b><span>Te manda un código por WhatsApp o en un papelito.</span></div></li>
+          <li><div><b>Activas la cuenta con ese código</b><span>Tus datos, el aviso de privacidad y una clave de dibujos para tu hijo.</span></div></li>
+          <li><div><b>Tu hijo practica 10 minutos al día</b><span>Entra con su clave de dibujos, sin correo ni contraseña.</span></div></li>
+        </ol>
+      </div>
+      <div class="access">
+        <div class="access-tabs" role="tablist">
+          <button role="tab" aria-selected="true" data-tab="activate">Tengo un código</button>
+          <button role="tab" aria-selected="false" data-tab="parent">Ya tengo cuenta</button>
+          <button role="tab" aria-selected="false" data-tab="kidlogin">Soy alumno</button>
+        </div>
+        <div class="access-body" id="access-body"></div>
+      </div>
+    </div>
+  </section>
   <!-- ===== ALUMNO ===== -->
-  <section class="view on" id="v-kid">
+  <section class="view" id="v-kid">
     <div class="hello">
       <svg width="76" height="76" viewBox="0 0 64 64" aria-hidden="true"><use href="#bri"/></svg>
       <div>
@@ -268,6 +338,17 @@ select{font:inherit;border:2px solid var(--ink);border-radius:10px;padding:8px 1
       <div><h1>3.º A · Miss Esmeralda</h1><p>28 alumnos · 19 con práctica en casa activa</p></div>
     </div>
     <div class="grid">
+      <div class="panel span2">
+        <h2>Dar de alta a un alumno</h2>
+        <p style="margin:-4px 0 14px;color:var(--muted)">Se genera un código de un solo uso. Mándaselo a la familia para que active la cuenta.</p>
+        <div class="assign">
+          <input id="new-kid" placeholder="Nombre del alumno" aria-label="Nombre del alumno" style="font:inherit;border:2px solid var(--ink);border-radius:10px;padding:8px 12px;min-width:220px">
+          <select id="new-group" aria-label="Grupo"><option>1.º A</option><option>2.º A</option><option selected>3.º A</option><option>4.º A</option><option>5.º A</option><option>6.º A</option></select>
+          <button class="btn" id="gen-code">Generar código</button>
+        </div>
+        <div id="code-out"></div>
+        <ul class="codes-list" id="codes-list"></ul>
+      </div>
       <div class="panel span2">
         <h2>Tarea de la semana</h2>
         <div class="assign">
@@ -612,6 +693,165 @@ const lv=v=>`<span class="dot" style="background:${v>=70?C.hi:v>=45?C.mid:C.lo}"
 function toast(t){const x=$("#toast");x.textContent=t;x.classList.add("on");setTimeout(()=>x.classList.remove("on"),2200);}
 $("#assign-btn").addEventListener("click",()=>toast("Asignada: "+$("#assign-unit").value));
 $("#remind-btn").addEventListener("click",()=>toast("Recordatorio enviado a 9 familias"));
+
+
+/* ---------------- Acceso: códigos, activación y clave de dibujos ---------------- */
+const PICS=["🐶","🐱","🐟","🌙","⭐","🍎","🚗","🎈","🌈"];
+const CODE_CHARS="ABCDEFGHJKMNPQRSTUVWXYZ23456789"; // sin 0/O ni 1/I/L para no confundir
+state.codes=state.codes||{"BM3A-K7P2":{name:"Sofía R.",group:"3.º A",teacher:"Miss Esmeralda",used:false},"BM1A-Q4ZN":{name:"Mateo G.",group:"1.º A",teacher:"Miss Esmeralda",used:false}};
+state.family=state.family||null;
+const cleanCode=c=>c.toUpperCase().replace(/[^A-Z0-9]/g,"").replace(/^(.{4})(.+)$/,"$1-$2");
+function newCode(group){const g=group.replace(/[^0-9A-Z]/gi,"").toUpperCase();let c;do{c="BM"+g+"-"+Array.from({length:4},()=>CODE_CHARS[Math.floor(Math.random()*CODE_CHARS.length)]).join("");}while(state.codes[c]);return c;}
+const initials=n=>n.split(" ")[0][0].toUpperCase();
+
+let tab="activate",wiz=null;
+document.querySelectorAll(".access-tabs button").forEach(b=>b.addEventListener("click",()=>{tab=b.dataset.tab;wiz=null;renderAccess();}));
+function go(role){document.querySelector(`.roles button[data-role="${role}"]`).click();}
+
+function renderAccess(){
+  document.querySelectorAll(".access-tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===tab));
+  const A=$("#access-body");
+  if(tab==="activate")return wiz?renderWizard(A):renderCodeStep(A);
+  if(tab==="parent")return renderParentLogin(A);
+  if(tab==="kidlogin")return renderKidLogin(A);
+  if(tab==="teacher")return renderTeacherLogin(A);
+}
+const teacherLink=()=>`<div class="teacher-link">¿Eres maestra? <button id="to-teacher">Entra a tu grupo</button></div>`;
+function bindTeacherLink(){const b=$("#to-teacher");if(b)b.addEventListener("click",()=>{tab="teacher";renderAccess();});}
+
+function renderCodeStep(A){
+  A.innerHTML=`<h2>Activa la cuenta de tu hijo</h2>
+   <p class="help">Escribe el código que te dio la maestra. Para probar la demo usa <b>BM3A-K7P2</b>.</p>
+   <div class="field"><label for="code-in">Código</label><input id="code-in" class="code" maxlength="10" autocomplete="off" placeholder="BM3A-XXXX"></div>
+   <div class="err" id="code-err" aria-live="polite"></div>
+   <button class="btn" id="code-go">Continuar</button>${teacherLink()}`;
+  const inp=$("#code-in");
+  inp.addEventListener("input",()=>{inp.value=cleanCode(inp.value);});
+  const check=()=>{const c=cleanCode(inp.value),k=state.codes[c];
+    if(!c){$("#code-err").textContent="Escribe el código que te dio la maestra.";return;}
+    if(!k){$("#code-err").textContent="Ese código no existe. Revisa que esté bien escrito o pídele uno nuevo a la maestra.";return;}
+    if(k.used){$("#code-err").textContent="Ese código ya se usó. Si no fuiste tú, avísale a la maestra.";return;}
+    wiz={step:1,code:c,kid:k,parent:{},pin:[]};renderAccess();};
+  $("#code-go").addEventListener("click",check);inp.addEventListener("keydown",e=>{if(e.key==="Enter")check();});
+  bindTeacherLink();inp.focus({preventScroll:true});
+}
+const dots=n=>`<div class="wiz-dots" aria-label="Paso ${n} de 3">${[1,2,3].map(i=>`<i class="${i<=n?"on":""}"></i>`).join("")}</div>`;
+const kidCard=k=>`<div class="kid-card"><span class="av">${initials(k.name)}</span><div><b>${k.name}</b><br><span style="color:var(--muted);font-size:14px">${k.group} · ${k.teacher}</span></div></div>`;
+
+function renderWizard(A){
+  const w=wiz;
+  if(w.step===1){
+    A.innerHTML=`${dots(1)}<h2>Tus datos</h2><p class="help">Encontramos a tu hijo. Ahora crea tu cuenta de papá o mamá.</p>${kidCard(w.kid)}
+      <div class="field"><label for="p-name">Tu nombre</label><input id="p-name" autocomplete="name" value="${w.parent.name||""}"></div>
+      <div class="field"><label for="p-phone">WhatsApp (10 dígitos)</label><input id="p-phone" inputmode="numeric" maxlength="10" autocomplete="tel" value="${w.parent.phone||""}"></div>
+      <div class="field"><label for="p-mail">Correo (opcional)</label><input id="p-mail" type="email" autocomplete="email" value="${w.parent.mail||""}"></div>
+      <div class="err" id="w-err" aria-live="polite"></div>
+      <div class="row-btns"><button class="btn alt" id="w-back">Cambiar código</button><button class="btn" id="w-next">Continuar</button></div>`;
+    $("#w-back").addEventListener("click",()=>{wiz=null;renderAccess();});
+    $("#w-next").addEventListener("click",()=>{const n=$("#p-name").value.trim(),ph=$("#p-phone").value.replace(/\D/g,"");
+      if(!n){$("#w-err").textContent="Escribe tu nombre.";return;}
+      if(ph.length!==10){$("#w-err").textContent="El WhatsApp debe tener 10 dígitos. Ahí te llega el código para entrar y el reporte semanal.";return;}
+      w.parent={name:n,phone:ph,mail:$("#p-mail").value.trim()};w.step=2;renderAccess();});
+    $("#p-name").focus({preventScroll:true});
+  }
+  else if(w.step===2){
+    A.innerHTML=`${dots(2)}<h2>Privacidad de tu hijo</h2><p class="help">Tú eres quien autoriza. La cuenta es tuya y tu hijo es un perfil dentro de ella.</p>
+      <label class="check"><input type="checkbox" id="c1"><span>Leí el <a href="#" onclick="return false">aviso de privacidad</a> y autorizo el uso de los datos de ${w.kid.name.split(" ")[0]} para su aprendizaje.</span></label>
+      <label class="check"><input type="checkbox" id="c2"><span>Autorizo que se graben los ejercicios de voz. Solo los escucha su maestra y se borran al terminar el ciclo escolar.</span></label>
+      <label class="check"><input type="checkbox" id="c3"><span>Quiero recibir el reporte semanal por WhatsApp. <span style="color:var(--muted)">(Opcional)</span></span></label>
+      <div class="err" id="w-err" aria-live="polite"></div>
+      <div class="row-btns"><button class="btn alt" id="w-back">Atrás</button><button class="btn" id="w-next">Continuar</button></div>`;
+    $("#w-back").addEventListener("click",()=>{w.step=1;renderAccess();});
+    $("#w-next").addEventListener("click",()=>{if(!$("#c1").checked){$("#w-err").textContent="Para continuar necesitamos tu autorización del aviso de privacidad.";return;}
+      w.voice=$("#c2").checked;w.report=$("#c3").checked;w.step=3;renderAccess();});
+  }
+  else if(w.step===3){
+    const first=w.kid.name.split(" ")[0];
+    A.innerHTML=`${dots(3)}<h2>La clave de ${first}</h2><p class="help">Elige 3 dibujos en orden, junto con ${first}. Con esa clave entra sin escribir nada.</p>
+      <div class="pin-slots">${[0,1,2].map(i=>`<i>${w.pin[i]||""}</i>`).join("")}</div>
+      <div class="pics">${PICS.map(p=>`<button data-p="${p}" aria-label="${p}">${p}</button>`).join("")}</div>
+      <div class="err" id="w-err" aria-live="polite"></div>
+      <div class="row-btns"><button class="btn alt" id="w-clear">Borrar</button><button class="btn" id="w-done" ${w.pin.length<3?"disabled":""}>Activar cuenta</button></div>`;
+    A.querySelectorAll(".pics button").forEach(b=>b.addEventListener("click",()=>{if(w.pin.length<3&&!w.pin.includes(b.dataset.p)){w.pin.push(b.dataset.p);renderAccess();}}));
+    $("#w-clear").addEventListener("click",()=>{w.pin=[];renderAccess();});
+    $("#w-done").addEventListener("click",()=>{
+      state.codes[w.code].used=true;
+      state.family={parent:w.parent,kids:[{name:w.kid.name,group:w.kid.group,teacher:w.kid.teacher,pin:w.pin}]};
+      save();w.step=4;renderAccess();});
+  }
+  else{
+    const first=w.kid.name.split(" ")[0];
+    A.innerHTML=`<div style="text-align:center"><svg width="90" height="90" viewBox="0 0 64 64"><use href="#bri"/></svg>
+      <h2>¡Listo, ${w.parent.name.split(" ")[0]}!</h2><p class="help">La cuenta de ${first} está activa. Su clave es <span style="font-size:24px">${w.pin.join(" ")}</span>. Tómale foto o anótala.</p>
+      <div class="row-btns" style="justify-content:center"><button class="btn" id="w-kid">Que ${first} empiece</button><button class="btn alt" id="w-par">Ver su avance</button></div></div>`;
+    $("#w-kid").addEventListener("click",()=>{tab="kidlogin";wiz=null;renderAccess();});
+    $("#w-par").addEventListener("click",()=>go("parent"));
+  }
+}
+
+function renderParentLogin(A){
+  A.innerHTML=`<h2>Entra a tu cuenta</h2><p class="help">Te mandamos un código de 6 números por WhatsApp. No necesitas contraseña.</p>
+    <div class="field"><label for="pl-phone">WhatsApp (10 dígitos)</label><input id="pl-phone" inputmode="numeric" maxlength="10" value="${state.family?state.family.parent.phone:""}"></div>
+    <div id="otp"></div><div class="err" id="pl-err" aria-live="polite"></div>
+    <button class="btn" id="pl-send">Enviarme el código</button>${teacherLink()}`;
+  $("#pl-send").addEventListener("click",()=>{
+    const ph=$("#pl-phone").value.replace(/\D/g,"");
+    if(ph.length!==10){$("#pl-err").textContent="El WhatsApp debe tener 10 dígitos.";return;}
+    if(!state.family||state.family.parent.phone!==ph){$("#pl-err").textContent="No encontramos una cuenta con ese número. Si es tu primera vez, entra con el código de la maestra en “Tengo un código”.";return;}
+    $("#pl-err").textContent="";
+    $("#otp").innerHTML=`<div class="field"><label for="pl-otp">Código de WhatsApp <span style="color:var(--muted);font-weight:400">(en la demo: 123456)</span></label><input id="pl-otp" class="code" maxlength="6" inputmode="numeric"></div>`;
+    const b=$("#pl-send");b.textContent="Entrar";b.replaceWith(b.cloneNode(true));
+    $("#pl-send").addEventListener("click",()=>{if($("#pl-otp").value==="123456")go("parent");else $("#pl-err").textContent="El código no coincide. Revisa el último mensaje de WhatsApp.";});
+    $("#pl-otp").focus();
+  });
+  bindTeacherLink();
+}
+
+function renderKidLogin(A){
+  const kids=state.family?state.family.kids:[];
+  if(!kids.length){A.innerHTML=`<h2>¿Quién va a practicar?</h2><p class="help">Todavía no hay alumnos en este dispositivo. Primero tu mamá o papá activa la cuenta con el código de la maestra.</p><button class="btn" id="k-act">Tengo un código</button>${teacherLink()}`;
+    $("#k-act").addEventListener("click",()=>{tab="activate";renderAccess();});bindTeacherLink();return;}
+  let who=kids[0],tries=[];
+  const draw=()=>{A.innerHTML=`<h2>¿Quién va a practicar?</h2>
+    <div class="who">${kids.map((k,i)=>`<button data-i="${i}" aria-pressed="${k===who}"><span class="av" style="width:36px;height:36px;border-radius:50%;background:var(--sun);display:grid;place-items:center;border:2px solid var(--ink);font-family:'Baloo 2',sans-serif;font-weight:800">${initials(k.name)}</span>${k.name.split(" ")[0]}</button>`).join("")}</div>
+    <p class="help" style="margin-bottom:4px">Toca tus 3 dibujos secretos.</p>
+    <div class="pin-slots">${[0,1,2].map(i=>`<i>${tries[i]?"●":""}</i>`).join("")}</div>
+    <div class="pics">${PICS.map(p=>`<button data-p="${p}" aria-label="${p}">${p}</button>`).join("")}</div>
+    <div class="err" id="k-err" aria-live="polite"></div>`;
+    A.querySelectorAll(".who button").forEach(b=>b.addEventListener("click",()=>{who=kids[+b.dataset.i];tries=[];draw();}));
+    A.querySelectorAll(".pics button").forEach(b=>b.addEventListener("click",()=>{tries.push(b.dataset.p);
+      if(tries.length<3)return draw();
+      if(tries.join()===who.pin.join()){go("kid");document.querySelector(".hello h1").textContent=`Hi, ${who.name.split(" ")[0]}!`;}
+      else{tries=[];draw();$("#k-err").textContent="Esos no son tus dibujos. ¡Inténtalo otra vez!";}}));};
+  draw();
+}
+
+function renderTeacherLogin(A){
+  A.innerHTML=`<h2>Entrada de maestras</h2><p class="help">Con el correo que registró Bright Minds.</p>
+    <div class="field"><label for="t-mail">Correo</label><input id="t-mail" type="email" value="esmeralda@brightminds.mx"></div>
+    <div class="field"><label for="t-pass">Contraseña</label><input id="t-pass" type="password" value="demo1234"></div>
+    <div class="row-btns"><button class="btn alt" id="t-back">Soy papá o mamá</button><button class="btn" id="t-go">Entrar a mi grupo</button></div>`;
+  $("#t-back").addEventListener("click",()=>{tab="activate";renderAccess();});
+  $("#t-go").addEventListener("click",()=>go("teacher"));
+}
+
+/* Maestra: generar códigos */
+function renderCodes(){
+  const ul=$("#codes-list");ul.innerHTML="";
+  Object.entries(state.codes).reverse().forEach(([c,k])=>ul.insertAdjacentHTML("beforeend",`<li><span><b style="font-family:'Baloo 2',sans-serif;letter-spacing:1px">${c}</b> · ${k.name} · ${k.group}</span><span class="tag ${k.used?"ok":""}">${k.used?"Activada":"Sin activar"}</span></li>`));
+}
+$("#gen-code").addEventListener("click",()=>{
+  const n=$("#new-kid").value.trim();
+  if(!n){$("#code-out").innerHTML=`<p class="err" style="margin-top:10px">Escribe el nombre del alumno.</p>`;$("#new-kid").focus();return;}
+  const g=$("#new-group").value,c=newCode(g);
+  state.codes[c]={name:n,group:g,teacher:"Miss Esmeralda",used:false};save();
+  const msg=encodeURIComponent(`Hola, soy Miss Esmeralda. Para que ${n.split(" ")[0]} practique inglés en casa, entra a Bright Minds Home y activa su cuenta con este código: ${c}`);
+  $("#code-out").innerHTML=`<div class="codebox"><div style="color:var(--muted)">Código para ${n} · ${g}</div><div class="big">${c}</div>
+    <div class="row-btns" style="justify-content:center"><button class="btn alt" id="copy-code">Copiar</button><a class="btn" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text=${msg}">Enviar por WhatsApp</a></div></div>`;
+  $("#copy-code").addEventListener("click",()=>{try{navigator.clipboard.writeText(c);toast("Código copiado");}catch(e){}});
+  $("#new-kid").value="";renderCodes();
+});
+renderCodes();renderAccess();
 
 renderKid();
 </script>
