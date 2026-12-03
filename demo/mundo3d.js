@@ -367,6 +367,74 @@ function init() {
   }
   resize(); loop();
 
+
+  /* ---------- escena 3D del inicio ---------- */
+  const heroHost = document.getElementById('hero3d');
+  if (heroHost) initHero(heroHost);
+  function initHero(el) {
+    const r2 = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    r2.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    r2.shadowMap.enabled = true; r2.shadowMap.type = THREE.PCFSoftShadowMap;
+    r2.outputColorSpace = THREE.SRGBColorSpace;
+    el.appendChild(r2.domElement);
+    const sc = new THREE.Scene();
+    const cam = new THREE.PerspectiveCamera(30, 2, 0.1, 100);
+    sc.add(new THREE.HemisphereLight(0xEAF6FF, 0xC9E3B5, 1.9));
+    const L2 = new THREE.DirectionalLight(0xffffff, 2.3); L2.position.set(7, 13, 8); L2.castShadow = true;
+    L2.shadow.mapSize.set(1024, 1024); Object.assign(L2.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9 }); L2.shadow.bias = -0.0015;
+    sc.add(L2);
+    const fl = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), new THREE.ShadowMaterial({ opacity: 0.12 }));
+    fl.rotation.x = -Math.PI / 2; fl.position.y = -2.2; fl.receiveShadow = true; sc.add(fl);
+
+    // isla redonda con todo lo de la app: escuela, árboles, camino y tres bases
+    const isle = new THREE.Group(); sc.add(isle);
+    const disc = (r, h, color, y) => { const m = mesh(new THREE.CylinderGeometry(r, r * 0.96, h, 48), mat(color)); m.position.y = y; return m; };
+    isle.add(disc(6.2, 1.5, C.dirt, 0.75), disc(5.9, 0.4, C.dirtDark, -0.15), disc(6.35, 0.3, C.grass, 1.6));
+    seed = 5;
+    [[-4.6, -2.2], [-2.4, -4.6, true], [4.4, 2.6], [1.2, -5.2], [-4.9, 2.2, true], [4.9, -2.4]].forEach(([x, z, p]) => isle.add(tree(x, z, p)));
+    const sch = school(); sch.position.set(2.6, TOP - 0.15, -2.4); sch.rotation.y = -0.5; sch.scale.setScalar(0.85); isle.add(sch);
+    const hp = [new THREE.Vector3(-3, TOP - 0.13, 1.4), new THREE.Vector3(0, TOP - 0.13, 2.6), new THREE.Vector3(3, TOP - 0.13, 1.2)];
+    const curve = new THREE.CatmullRomCurve3(hp);
+    const tube = mesh(new THREE.TubeGeometry(curve, 60, 0.36, 8, false), mat(C.sand), { cast: false });
+    tube.scale.y = 0.18; tube.position.y = (TOP - 0.13) * 0.82 + 0.05; isle.add(tube);
+    const heroPads = [['done', 'A'], ['now', '▶'], ['open', '3']].map(([kind, label], i) => {
+      const g = new THREE.Group();
+      const colors = { done: C.sun, now: C.coral, open: C.white };
+      const base = mesh(new THREE.CylinderGeometry(0.82, 0.9, 0.22, 32), mat(C.ink)); base.position.y = 0.11; g.add(base);
+      const top = mesh(new THREE.CylinderGeometry(0.72, 0.76, 0.32, 32), mat(colors[kind])); top.position.y = 0.38; g.add(top);
+      const face = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 1.4), new THREE.MeshStandardMaterial({ map: padTexture(kind, label), transparent: true }));
+      face.rotation.x = -Math.PI / 2; face.position.y = 0.545; g.add(face);
+      g.position.copy(hp[i]); isle.add(g); return g;
+    });
+    const b2 = bri(); b2.scale.setScalar(1.1); isle.add(b2);
+    isle.add(cloud(-3.5, 6, -3, 0.9), cloud(4, 6.8, -1, 0.7));
+
+    cam.position.set(0, 9.5, 15.5); cam.lookAt(0, 1.2, 0);
+    function size() { const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return; r2.setSize(w, h, false); cam.aspect = w / h;
+      const half = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)) * cam.aspect, d = Math.max(24, 8.4 / half);
+      cam.position.copy(new THREE.Vector3(0, 9, 15.5).setLength(d)); cam.lookAt(0, 2.2, 0); cam.updateProjectionMatrix(); }
+    new ResizeObserver(size).observe(el); size();
+
+    // Bri va de base en base: brinca, espera y sigue
+    const ck = new THREE.Clock(), tmp = new THREE.Vector3();
+    (function heroLoop() {
+      requestAnimationFrame(heroLoop);
+      if (!el.offsetParent) return;
+      const t = ck.getElapsedTime();
+      if (!still) isle.rotation.y = Math.sin(t * 0.25) * 0.45;
+      const seg = still ? 1 : (t / 1.4) % 3, i = Math.floor(seg), k = seg - i;
+      const a = hp[i], b = hp[(i + 1) % 3];
+      const move = Math.min(1, Math.max(0, (k - 0.55) / 0.45));
+      tmp.lerpVectors(a, b, move);
+      b2.position.set(tmp.x, tmp.y + 0.55 + Math.sin(move * Math.PI) * 1.4 + (move === 0 && !still ? Math.abs(Math.sin(t * 6)) * 0.12 : 0), tmp.z);
+      heroPads.forEach((p, j) => p.scale.setScalar(j === i && move === 0 && !still ? 1 + Math.sin(t * 5) * 0.05 : 1));
+      if (!still) sch.userData.flag.rotation.y = Math.sin(t * 3) * 0.35;
+      r2.render(sc, cam);
+    })();
+    el.dataset.ready = '1';
+    document.querySelector('.hero-scene')?.setAttribute('hidden', '');
+  }
+
   window.World3D = { rebuild, goTo };
   host.dataset.ready = '1';
   if (typeof renderKid === 'function') renderKid();

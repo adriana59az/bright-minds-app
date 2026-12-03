@@ -212,7 +212,7 @@ select{font:inherit;border:2px solid var(--ink);border-radius:10px;padding:8px 1
 .codes-list li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--rule)}
 .tag{font-size:12px;font-weight:700;padding:1px 8px;border-radius:6px;background:var(--soft)}
 .tag.ok{background:#DDF3E6;color:#1C6B41}
-@media (max-width:760px){.home{grid-template-columns:1fr;gap:24px}.home h1{font-size:34px}.access-body{padding:20px 16px}}
+@media (max-width:760px){.hero3d{height:220px}.home{grid-template-columns:1fr;gap:24px}.home h1{font-size:34px}.access-body{padding:20px 16px}}
 
 /* ---------- mundo de aventura ---------- */
 :root{--sea:#4DB3E6;--sea2:#3A9BD1;--sand:#F7DFA6;--grass:#7CC96A;--grass2:#5DB04F;--wood:#B9773F}
@@ -271,6 +271,11 @@ select{font:inherit;border:2px solid var(--ink);border-radius:10px;padding:8px 1
 .chest .slots{display:flex;gap:8px;flex-wrap:wrap}
 .chest .slot{width:56px;height:56px;border-radius:50%;border:3px dashed rgba(30,42,90,.35);display:grid;place-items:center;background:rgba(255,255,255,.4)}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:40}
+.hero3d{width:100%;max-width:560px;height:280px;margin-bottom:18px;border:3px solid var(--ink);border-radius:26px;box-shadow:0 6px 0 var(--ink);overflow:hidden;background:linear-gradient(180deg,#E6F4FF 0%,#F6FBFF 60%,#FFF6E6 100%)}
+.hero3d:not([data-ready]){display:none}
+.home>div{min-width:0}
+.hero3d canvas{width:100%;height:100%;display:block}
+.hero-scene[hidden]{display:none}
 .hero-scene{width:100%;max-width:520px;height:auto;margin-bottom:18px;border:3px solid var(--ink);border-radius:22px;box-shadow:0 6px 0 var(--ink);background:var(--sea);display:block}
 .hero-scene .hb{animation:island-hop 4.5s cubic-bezier(.5,0,.5,1) infinite}
 @keyframes island-hop{0%,18%{transform:translate(0,0)}30%{transform:translate(85px,-55px)}42%,58%{transform:translate(170px,0)}70%{transform:translate(255px,-55px)}82%,100%{transform:translate(340px,0)}}
@@ -334,6 +339,7 @@ select{font:inherit;border:2px solid var(--ink);border-radius:10px;padding:8px 1
   <section class="view on" id="v-home">
     <div class="home">
       <div>
+        <div class="hero3d" id="hero3d" role="img" aria-label="Isla 3D: Bri brinca de base en base junto a la escuela"></div>
         <svg class="hero-scene" viewBox="0 0 520 170" role="img" aria-label="Bri salta de isla en isla">
           <rect width="520" height="170" fill="#4DB3E6"/>
           <path d="M0 140q30-8 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0v30H0z" fill="#3A9BD1"/>
