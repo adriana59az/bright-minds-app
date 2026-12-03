@@ -228,6 +228,54 @@ select{font:inherit;border:2px solid var(--ink);border-radius:10px;padding:8px 1
 .site-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:1080px;margin:0 auto;padding:16px 16px 28px;border-top:2px dashed var(--rule);font-size:13px;color:var(--muted)}
 .site-foot a{color:var(--muted)}
 .foot-links{display:flex;gap:16px;flex-wrap:wrap}
+/* ---------- portada v2 ---------- */
+body{overflow-x:clip}
+.hero{position:relative;isolation:isolate;margin-top:-28px;padding:36px 0 30px}
+.hero::before{content:"";position:absolute;inset:0 calc(50% - 50vw);background:linear-gradient(180deg,#BFE3FA 0%,#DDF0FC 65%,var(--soft) 100%);z-index:-1}
+.hero .home{grid-template-columns:1fr 1fr;align-items:center;padding-top:0}
+.hero h1{font-size:50px;max-width:13ch}
+.hero .lead{margin:12px 0 20px}
+.hero .badges{margin-top:16px}
+.hero-art{position:relative}
+.hero-art .hero3d{max-width:none;height:380px;margin:0}
+.hero-art .hero-scene{max-width:none;margin:0}
+.bubble{position:absolute;background:#fff;border:2.5px solid var(--ink);border-radius:14px;padding:4px 12px;font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;box-shadow:3px 3px 0 var(--ink);font-size:16px}
+.bubble.b1{left:-14px;top:24px;transform:rotate(-6deg)}.bubble.b2{right:-10px;bottom:30px;transform:rotate(5deg);background:var(--sun)}
+.trust-band{display:flex;gap:10px 30px;justify-content:center;flex-wrap:wrap;background:var(--ink);color:#fff;font-weight:700;font-size:14px;padding:14px 16px;border-radius:16px;margin-top:8px}
+.phones{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.phones figure{margin:0;text-align:center}
+.phone{width:210px;max-width:100%;aspect-ratio:9/16;margin:0 auto;border:4px solid var(--ink);border-radius:28px;overflow:hidden;background:#fff;box-shadow:6px 6px 0 var(--ink)}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.phones figcaption{margin-top:14px;color:var(--muted);font-size:14px}.phones figcaption b{display:block;color:var(--ink);font-family:"Baloo 2",system-ui,sans-serif;font-size:20px}
+.steps3{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s3}
+.steps3 li{counter-increment:s3;background:#fff;border:2px solid var(--ink);border-radius:16px;padding:18px;box-shadow:4px 4px 0 var(--ink)}
+.steps3 li::before{content:counter(s3);display:block;font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:44px;line-height:1;color:var(--sky)}
+.steps3 b{display:block;font-size:17px}.steps3 span{color:var(--muted);font-size:15px}
+.center{text-align:center;margin-top:22px}
+.btn.big-y,.price-card .btn{background:var(--sun);color:var(--ink);border-color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+.shot{border:3px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:6px 6px 0 var(--ink);background:#fff}.shot img{width:100%;height:auto;display:block}
+.checks{list-style:none;padding:0;margin:0 0 18px}.checks li{padding-left:30px;position:relative;margin-bottom:8px}
+.checks li::before{content:"✓";position:absolute;left:0;top:-1px;width:22px;height:22px;border-radius:50%;background:var(--grass);color:#fff;font-weight:900;display:grid;place-items:center;font-size:13px}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.quote{margin:0;background:#fff;border:2px solid var(--ink);border-radius:16px;padding:18px;box-shadow:4px 4px 0 var(--ink);display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.quote blockquote{margin:0;font-size:16px}
+.quote.empty{border-style:dashed;box-shadow:none;background:transparent}.quote.empty blockquote{color:var(--muted);font-style:italic}
+.quote figcaption{display:flex;align-items:center;gap:10px;font-weight:800}
+.quote .av{width:36px;height:36px;border-radius:50%;background:var(--sun);border:2px solid var(--ink);display:grid;place-items:center;font-family:"Baloo 2",system-ui,sans-serif}
+.gtabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.gtabs button{width:56px;height:48px;border:2px solid var(--ink);border-radius:12px;background:#fff;font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:19px}
+.gtabs button[aria-selected=true]{background:var(--ink);color:#fff}
+.gpanel{display:flex;gap:18px;align-items:flex-start;background:#fff;border:2px solid var(--ink);border-radius:16px;padding:18px;box-shadow:4px 4px 0 var(--ink)}
+.gpanel .num{flex:none;font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:28px;width:60px;height:60px;border-radius:14px;border:2px solid var(--ink);display:grid;place-items:center}
+.gpanel b{font-family:"Baloo 2",system-ui,sans-serif;font-size:22px}.gpanel .lvl{font-size:13px;font-weight:700;background:var(--soft);border-radius:6px;padding:1px 8px}
+.gpanel ul{margin:8px 0 0;padding-left:18px;color:var(--muted);columns:2;column-gap:30px}
+.duo{display:grid;grid-template-columns:1fr 1.1fr;gap:36px;align-items:start}
+.final-cta{margin-top:72px;text-align:center;background:var(--sun);border:3px solid var(--ink);border-radius:22px;padding:30px 20px;box-shadow:6px 6px 0 var(--ink)}
+.final-cta h2{font-size:34px;font-weight:800;margin:6px 0 16px}
+.wa-btn{position:fixed;right:18px;bottom:18px;z-index:20;display:flex;align-items:center;gap:6px;background:var(--grass);color:#fff;text-decoration:none;border:2.5px solid var(--ink);border-radius:999px;padding:10px 16px;font-weight:800;box-shadow:3px 3px 0 var(--ink)}
+.sticky-cta{display:none}
+body:not([data-view=home]) .wa-btn{display:none}
 /* ---------- portada: secciones ---------- */
 .site-nav{margin-left:auto;display:flex;gap:2px}
 .site-nav button{border:0;background:none;color:#fff;padding:6px 12px;border-radius:999px;font-weight:700;font-size:14px;opacity:.85}
@@ -282,6 +330,23 @@ body:not([data-view=home]) .roles{margin-left:auto;width:auto}
   .home h1{order:1}.home .lead{order:2;margin-bottom:0}.home .access{order:3}.hero3d,.hero-scene{order:4;margin:0 auto}.home .badges{order:5}
   .hero3d{height:220px}
   .steps-row{grid-template-columns:1fr}
+  .hero{padding:20px 0 24px;margin-top:-28px}
+  .hero .home{align-items:stretch}
+  body[data-view=home] .sticky-cta.hide{transform:translateY(110%)}
+  .sticky-cta{transition:transform .2s}
+  .hero h1{font-size:34px}
+  .hero-art{order:4}.hero-art .hero3d{height:240px}
+  .bubble{font-size:13px}.bubble.b1{left:-4px}.bubble.b2{right:-4px}
+  .trust-band{justify-content:flex-start;gap:8px 18px;font-size:13px}
+  .phones{grid-template-columns:repeat(3,72%);overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 12px;margin:0 -16px;padding-left:16px}
+  .phones figure{scroll-snap-align:center}
+  .steps3,.quotes,.split,.duo{grid-template-columns:1fr}
+  .gpanel{flex-direction:column}.gpanel ul{columns:1}
+  .final-cta h2{font-size:26px}
+  body[data-view=home] .sticky-cta{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;gap:8px;padding:10px 12px;background:#fff;border-top:2.5px solid var(--ink)}
+  .sticky-cta .btn{flex:1;padding:10px 8px;font-size:15px}
+  body[data-view=home]{padding-bottom:72px}
+  .wa-btn{bottom:84px;right:12px;padding:10px 12px}.wa-btn span{display:none}
   .sec{margin-top:52px}.sec h2{font-size:28px}
   .about{flex-direction:column;align-items:flex-start;padding:20px}
   .price-card .amount{font-size:40px}
@@ -467,7 +532,7 @@ body:not([data-view=home]) .roles{margin-left:auto;width:auto}
   </div>
   <span class="demo-tag">Demo</span>
   <nav class="site-nav" aria-label="Secciones">
-    <button data-sec="como">Cómo funciona</button><button data-sec="grados">Grados</button><button data-sec="precio">Precio</button><button data-sec="preguntas">Preguntas</button>
+    <button data-sec="como">Cómo funciona</button><button data-sec="papas">Para papás</button><button data-sec="precio">Precio</button><button data-sec="preguntas">Preguntas</button>
   </nav>
   <nav class="roles" aria-label="Volver">
     <button data-role="home" aria-pressed="true">Inicio</button>
@@ -478,8 +543,17 @@ body:not([data-view=home]) .roles{margin-left:auto;width:auto}
 <main>
   <!-- ===== INICIO ===== -->
   <section class="view on" id="v-home">
-    <div class="home">
-      <div>
+    <div class="hero">
+      <div class="home">
+        <div class="hero-copy">
+          <h1>Inglés en casa con lo mismo que ve en clase</h1>
+          <p class="lead">10 minutos al día, de 1.º a 6.º de primaria. Tu hijo juega y aprende; tú ves su avance.</p>
+          <div class="access" id="access">
+            <div class="access-body" id="access-body" aria-live="polite"></div>
+          </div>
+          <div class="badges"><span>✔ Sin anuncios</span><span>✔ Con tu maestra de Bright Minds</span><span>✔ Prueba gratis</span></div>
+        </div>
+        <div class="hero-art">
         <div class="hero3d" id="hero3d" role="img" aria-label="Isla 3D: Bri brinca de base en base junto a la escuela"></div>
         <svg class="hero-scene" viewBox="0 0 520 170" role="img" aria-label="Bri salta de isla en isla">
           <rect width="520" height="170" fill="#4DB3E6"/>
@@ -496,92 +570,95 @@ body:not([data-view=home]) .roles{margin-left:auto;width:auto}
           <path d="M40 40a10 10 0 0 1 6-18 15 15 0 0 1 28-2 11 11 0 0 1 18 20z" fill="#fff"/>
           <g class="hb"><svg x="44" y="62" width="52" height="52" viewBox="0 0 64 64"><use href="#bri"/></svg></g>
         </svg>
-        <h1>Lo que ven en clase, para practicar en casa</h1>
-        <p class="lead">Ejercicios cortos de inglés con lo mismo que trabaja la maestra en el salón. Tu hijo gana estampas y tú ves su avance.</p>
-        <div class="badges"><span>De 1.º a 6.º de primaria</span><span>Alineado al MCER</span><span>Prepara para A2 Key for Schools</span></div>
-      </div>
-      <div class="access" id="access">
-        <div class="access-body" id="access-body" aria-live="polite"></div>
+          <span class="bubble b1">Hello!</span><span class="bubble b2">I like pizza!</span>
+        </div>
       </div>
     </div>
 
-    <section class="sec" id="como" aria-labelledby="como-t">
-      <p class="kicker">Cómo funciona</p>
-      <h2 id="como-t">Empezar toma 5 minutos</h2>
-      <ol class="steps steps-row">
-        <li><div><b>La maestra da de alta a tu hijo</b><span>Te manda un código por WhatsApp o en un papelito.</span></div></li>
-        <li><div><b>Tocan “Soy alumno” y escriben el código</b><span>Tus datos, el aviso de privacidad y una clave de dibujos para tu hijo.</span></div></li>
-        <li><div><b>Tu hijo practica 10 minutos al día</b><span>Entra con su clave de dibujos, sin correo ni contraseña.</span></div></li>
-      </ol>
+    <div class="trust-band" aria-label="Por qué confiar">
+      <span>👩‍🏫 Hecho por las maestras del taller</span><span>🔒 Sin anuncios ni enlaces externos</span><span>📱 Funciona en cualquier celular</span><span>💬 Reporte semanal por WhatsApp</span>
+    </div>
+
+    <section class="sec" id="asi" aria-labelledby="asi-t">
+      <p class="kicker">Así se ve</p>
+      <h2 id="asi-t">Tu hijo aprende jugando</h2>
+      <div class="phones">
+        <figure><div class="phone"><img src="img/app-personaje.jpg" alt="Pantalla para armar el personaje con opciones en inglés" loading="lazy" width="360" height="753"></div><figcaption><b>Arma su personaje</b>Elige pelo, ropa y tenis… en inglés</figcaption></figure>
+        <figure><div class="phone"><img src="img/app-isla.jpg" alt="Mapa 3D de una isla con 9 bases de práctica" loading="lazy" width="360" height="520"></div><figcaption><b>Viaja de isla en isla</b>Cada isla es una unidad del taller</figcaption></figure>
+        <figure><div class="phone"><img src="img/app-estampa.jpg" alt="Pantalla de estampa ganada con confeti" loading="lazy" width="360" height="620"></div><figcaption><b>Gana estampas y puntos</b>Escucha, habla, lee y escribe</figcaption></figure>
+      </div>
     </section>
 
-    <section class="sec" id="practica" aria-labelledby="practica-t">
-      <p class="kicker">Lo que practica tu hijo</p>
-      <h2 id="practica-t">Las 4 habilidades, jugando</h2>
-      <div class="cards">
-        <div class="card"><span class="ic" style="background:#CFE6F7" aria-hidden="true">🎧</span><b>Escuchar</b><span>Oye palabras y frases en inglés y elige la correcta.</span></div>
-        <div class="card"><span class="ic" style="background:#FBD3DD" aria-hidden="true">🎤</span><b>Hablar</b><span>Repite frases en voz alta con el micrófono.</span></div>
-        <div class="card"><span class="ic" style="background:#D5EFDF" aria-hidden="true">📖</span><b>Leer</b><span>Une palabras con dibujos y ordena oraciones.</span></div>
-        <div class="card"><span class="ic" style="background:#FFEAB0" aria-hidden="true">✏️</span><b>Escribir</b><span>Deletrea palabras letra por letra.</span></div>
+    <section class="sec" id="como" aria-labelledby="como-t">
+      <p class="kicker">Cómo empezar</p>
+      <h2 id="como-t">Listo en 5 minutos</h2>
+      <ol class="steps3">
+        <li><b>La maestra te da un código</b><span>Por WhatsApp o en un papelito.</span></li>
+        <li><b>Activas la cuenta</b><span>Tus datos, el aviso de privacidad y una clave de dibujos.</span></li>
+        <li><b>Practica 10 minutos al día</b><span>Entra tocando sus 3 dibujos, sin correo ni contraseña.</span></li>
+      </ol>
+      <div class="center"><button class="btn big-y" data-go="activate">Tengo mi código</button></div>
+    </section>
+
+    <section class="sec split" id="papas" aria-labelledby="papas-t">
+      <div class="shot"><img src="img/app-papas.jpg" alt="Panel de papás con el avance por habilidad" loading="lazy" width="720" height="480"></div>
+      <div>
+        <p class="kicker">Para papás y mamás</p>
+        <h2 id="papas-t">Sabes qué practicó y cómo va</h2>
+        <ul class="checks">
+          <li>Avance en escuchar, hablar, leer y escribir</li>
+          <li>Reporte semanal por WhatsApp</li>
+          <li>Sin anuncios. La cuenta es tuya</li>
+          <li>De tu hijo solo pedimos su nombre y su grupo</li>
+        </ul>
+        <button class="btn alt" data-go="parent">Ya tengo cuenta</button>
       </div>
-      <p class="sec-note">Cada página terminada le da una estampa para su cofre, y avanza de isla en isla por su mapa.</p>
+    </section>
+
+    <section class="sec" id="opiniones" aria-labelledby="opiniones-t">
+      <p class="kicker">Lo que dicen</p>
+      <h2 id="opiniones-t">Familias y maestras</h2>
+      <div class="quotes" id="quotes"></div>
     </section>
 
     <section class="sec" id="grados" aria-labelledby="grados-t">
       <p class="kicker">Grados</p>
       <h2 id="grados-t">Un camino de 1.º a 6.º rumbo a A2</h2>
-      <p class="sec-lead">Sigue el programa de Bright Minds. Cada grado tiene sus unidades, con lo mismo que ven en el taller.</p>
-      <div class="cards grades" id="grados-list"></div>
+      <div class="gtabs" role="tablist" aria-label="Grado" id="gtabs"></div>
+      <div class="gpanel" id="gpanel" role="tabpanel" aria-live="polite"></div>
     </section>
 
-    <section class="sec" id="papas" aria-labelledby="papas-t">
-      <p class="kicker">Para papás y mamás</p>
-      <h2 id="papas-t">Tú ves su avance</h2>
-      <div class="cards">
-        <div class="card"><span class="ic" style="background:#D5EFDF" aria-hidden="true">📊</span><b>Avance por habilidad</b><span>Cuánto lleva en escuchar, hablar, leer y escribir.</span></div>
-        <div class="card"><span class="ic" style="background:#CFE6F7" aria-hidden="true">💬</span><b>Reporte por WhatsApp</b><span>Un resumen cada semana, si tú lo pides.</span></div>
-        <div class="card"><span class="ic" style="background:#FFEAB0" aria-hidden="true">🔒</span><b>Su privacidad</b><span>La cuenta es tuya. De tu hijo solo pedimos su nombre y su grupo.</span></div>
-      </div>
-    </section>
-
-    <section class="sec about" id="nosotros" aria-labelledby="nosotros-t">
-      <svg width="84" height="84" viewBox="0 0 64 64" aria-hidden="true"><use href="#bri"/></svg>
-      <div>
-        <p class="kicker">Quiénes somos</p>
-        <h2 id="nosotros-t">Hecho por las maestras de Bright Minds</h2>
-        <p>Bright Minds da el taller de inglés en la escuela. Miss Esmeralda y su equipo arman cada unidad de la app con lo que trabajan en el salón, para que en casa se practique lo mismo.</p>
-      </div>
-    </section>
-
-    <section class="sec" id="precio" aria-labelledby="precio-t">
-      <p class="kicker">Precio</p>
-      <h2 id="precio-t">Un plan para toda la familia</h2>
+    <section class="sec duo" id="precio" aria-labelledby="precio-t">
       <div class="price-card">
-        <div><b class="disp">Plan Familia</b><div class="amount">$129 <small>MXN al mes, IVA incluido</small></div></div>
+        <p class="kicker" style="color:var(--sun)">Precio</p>
+        <h2 id="precio-t" style="color:#fff">Plan Familia</h2>
+        <div class="amount">$129 <small>MXN al mes, IVA incluido</small></div>
         <ul>
+          <li>Prueba gratis antes de pagar</li>
           <li>Hasta 3 hijos en una cuenta</li>
           <li>Todos los grados y unidades</li>
-          <li>Reporte semanal por WhatsApp</li>
-          <li>Paga con tarjeta, en OXXO o por transferencia</li>
+          <li>Tarjeta, OXXO o transferencia</li>
         </ul>
+        <button class="btn" data-go="activate">Empezar mi prueba gratis</button>
         <p class="note">Es opcional: la clase de inglés en la escuela no depende de este plan.</p>
-        <button class="btn" id="price-go">Empezar con mi código</button>
+      </div>
+      <div id="preguntas">
+        <p class="kicker">Preguntas</p>
+        <h2>Lo que más nos preguntan</h2>
+        <div class="faq">
+          <details><summary>¿De dónde saco el código?</summary><p>Te lo da la maestra de Bright Minds de tu escuela, por WhatsApp o en un papelito. Cada código es de un solo uso.</p></details>
+          <details><summary>¿Funciona en mi celular?</summary><p>Sí. Si el celular es sencillo, la app usa una vista más ligera.</p></details>
+          <details><summary>¿Qué datos piden de mi hijo?</summary><p>Solo su nombre y su grupo, que ya trae el código. No pedimos foto, CURP ni dirección.</p></details>
+          <details><summary>¿Es obligatorio pagar?</summary><p>No. Hay prueba gratis, y la clase de inglés en la escuela no depende de este plan.</p></details>
+          <details><summary>¿Qué nivel alcanzan?</summary><p>El programa va rumbo al nivel A2 del MCER y prepara para el examen A2 Key for Schools.</p></details>
+        </div>
       </div>
     </section>
 
-    <section class="sec" id="preguntas" aria-labelledby="preguntas-t">
-      <p class="kicker">Preguntas frecuentes</p>
-      <h2 id="preguntas-t">Lo que más nos preguntan</h2>
-      <div class="faq">
-        <details><summary>¿De dónde saco el código?</summary><p>Te lo da la maestra de Bright Minds de tu escuela, por WhatsApp o en un papelito. Cada código es de un solo uso.</p></details>
-        <details><summary>¿Para qué edades es?</summary><p>Para niños de 1.º a 6.º de primaria. Cada grado tiene su propio camino de unidades.</p></details>
-        <details><summary>¿Cuánto tiempo al día?</summary><p>Con 10 minutos al día es suficiente. Cada página dura pocos minutos.</p></details>
-        <details><summary>¿Funciona en mi celular?</summary><p>Sí. Si el celular es sencillo, la app usa una vista más ligera.</p></details>
-        <details><summary>¿Qué datos piden de mi hijo?</summary><p>Solo su nombre y su grupo, que ya trae el código. No pedimos foto, CURP ni dirección.</p></details>
-        <details><summary>¿Quién escucha las grabaciones de voz?</summary><p>Solo su maestra, y solo si tú lo autorizas. Se borran al terminar el ciclo escolar.</p></details>
-        <details><summary>¿Es obligatorio pagar?</summary><p>No. La clase de inglés en la escuela no depende de este plan.</p></details>
-        <details><summary>¿Qué nivel alcanzan?</summary><p>El programa va rumbo al nivel A2 del MCER y prepara para el examen A2 Key for Schools.</p></details>
-      </div>
+    <section class="final-cta" aria-labelledby="final-t">
+      <svg width="70" height="70" viewBox="0 0 64 64" aria-hidden="true"><use href="#bri"/></svg>
+      <h2 id="final-t">¿Listo para la primera isla?</h2>
+      <div class="row-btns" style="justify-content:center"><button class="btn" data-go="kid">✏️ Soy alumno</button><button class="btn alt" data-go="parent">🏠 Ya tengo cuenta</button></div>
     </section>
   </section>
   <!-- ===== ALUMNO ===== -->
@@ -738,7 +815,7 @@ body:not([data-view=home]) .roles{margin-left:auto;width:auto}
     </div>
   </section>
 </main>
-<footer class="site-foot"><span>Bright Minds en Casa · Alineado al MCER</span><span class="foot-links"><a href="#" onclick="return false">Aviso de privacidad</a><a href="#admin" id="team-link">Acceso del equipo</a></span></footer>
+<footer class="site-foot"><span>Bright Minds en Casa · Alineado al MCER</span><span class="foot-links"><a href="#" onclick="return false">Aviso de privacidad</a><a href="#" id="foot-wa">Contacto</a><a href="#admin" id="team-link">Acceso del equipo</a></span></footer>
 
 <!-- ===== REPRODUCTOR ===== -->
 <div class="player" id="player" role="dialog" aria-modal="true" aria-label="Lección">
@@ -755,6 +832,8 @@ body:not([data-view=home]) .roles{margin-left:auto;width:auto}
   </div>
 </div>
 <div class="toast" id="toast" role="status"></div>
+<a class="wa-btn" id="wa-btn" target="_blank" rel="noopener" aria-label="¿Dudas? Escríbenos por WhatsApp">💬 <span>¿Dudas? WhatsApp</span></a>
+<div class="sticky-cta" aria-label="Entrar"><button class="btn" data-go="kid">✏️ Soy alumno</button><button class="btn alt" data-go="parent">🏠 Ya tengo cuenta</button></div>
 
 <!-- ===== ARMAR EL MONO ===== -->
 <div class="avmaker" id="avmaker" role="dialog" aria-modal="true" aria-label="Make your character">
@@ -1865,16 +1944,30 @@ $("#gen-code").addEventListener("click",()=>{
 renderCodes();renderAccess();
 if(location.hash==="#admin")openAdmin();
 
-/* Portada: grados, menú de secciones y botón Entrar */
+/* Portada: grados, opiniones, menú de secciones y botones de entrar */
+// PENDIENTE: número de WhatsApp para dudas (10 dígitos con 52 adelante, ej. "525512345678")
+const WHATS="";
+const waUrl="https://wa.me/"+WHATS+"?text="+encodeURIComponent("Hola, tengo una duda sobre Bright Minds en Casa");
+$("#wa-btn").href=waUrl;$("#foot-wa").href=waUrl;$("#foot-wa").target="_blank";
+// PENDIENTE: las 3 opiniones reales. Mientras estén vacías se ve un espacio reservado.
+const REVIEWS=[{who:"Mamá de 2.º",text:""},{who:"Papá de 4.º",text:""},{who:"Miss Esmeralda",text:""}];
+$("#quotes").innerHTML=REVIEWS.map(r=>`<figure class="quote${r.text?"":" empty"}"><blockquote>${r.text?`“${r.text}”`:"Aquí va una opinión real"}</blockquote><figcaption><span class="av">${r.who[0]}</span>${r.who}</figcaption></figure>`).join("");
 const GCOL=["#FFC93C","#3E95D8","#2F9E62","#EF5B7F","#FFC93C","#3E95D8"];
-for(let g=1;g<=6;g++){const d=G[g];
-  $("#grados-list").insertAdjacentHTML("beforeend",`<div class="card"><span class="num" style="background:${GCOL[g-1]}">${g}.º</span><b>${d.title}</b><span class="lvl">${d.level}</span><ul>${d.units.map(u=>`<li>${u.t}</li>`).join("")}</ul></div>`);}
+function showGrade(g){
+  document.querySelectorAll("#gtabs button").forEach(b=>b.setAttribute("aria-selected",+b.dataset.g===g));
+  const d=G[g];$("#gpanel").innerHTML=`<span class="num" style="background:${GCOL[g-1]}">${g}.º</span><div><b>${d.title}</b> <span class="lvl">${d.level}</span><ul>${d.units.map(u=>`<li>${u.t}</li>`).join("")}</ul></div>`;}
+for(let g=1;g<=6;g++){const b=el("button",{role:"tab","data-g":g,on:{click:()=>showGrade(g)}},g+".º");$("#gtabs").append(b);}
+showGrade(1);
 const toSec=id=>{if(document.body.dataset.view!=="home")show("home");document.getElementById(id).scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});};
 document.querySelectorAll(".site-nav button").forEach(b=>b.addEventListener("click",()=>toSec(b.dataset.sec)));
-const toAccess=t=>{if(document.body.dataset.view!=="home")show("home");tab=t;wiz=null;renderAccess();toSec("access");
+const toAccess=t=>{if(document.body.dataset.view!=="home")show("home");
+  if(t==="kid")t=(state.family&&state.family.kids.length)?"kidlogin":"activate";
+  tab=t;wiz=null;renderAccess();toSec("access");
   const f=$("#access-body button:not(.back-link), #access-body input");if(f)f.focus({preventScroll:true});};
 $("#enter-btn").addEventListener("click",()=>toAccess("choose"));
-$("#price-go").addEventListener("click",()=>toAccess("activate"));
+// En celular la barra fija de abajo se esconde mientras el cuadro de entrar está a la vista
+if("IntersectionObserver" in window)new IntersectionObserver(es=>$(".sticky-cta").classList.toggle("hide",es[0].isIntersecting)).observe($("#access"));
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>toAccess(b.dataset.go)));
 
 renderKid();
 </script>
