@@ -7,3 +7,4 @@ docs/
 *.docx
 *.xlsx
 *.pdf
+__pycache__/

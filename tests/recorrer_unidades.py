@@ -1,0 +1,74 @@
+"""Juega todas las páginas de la demo con las respuestas correctas.
+
+Uso:
+    pip install playwright && playwright install chromium
+    python tests/recorrer_unidades.py
+
+Abre demo/index.html directo del disco (vista sencilla, sin 3D), entra a cada
+grado e isla, contesta cada ejercicio y revisa que la app diga que está bien.
+Termina con código 1 si algo falla.
+"""
+import pathlib
+import sys
+
+from playwright.sync_api import sync_playwright
+
+DEMO = pathlib.Path(__file__).resolve().parent.parent / "demo" / "index.html"
+
+
+def contestar(pg, ex):
+    t = ex["type"]
+    if t in ("listen", "choose"):
+        pg.locator("#p-body .opt").evaluate_all(
+            "(els, a) => els.find(e => e.dataset.k === a).click()", ex["a"])
+    elif t == "match":
+        for izq, der in ex["pairs"]:
+            pg.locator("#p-body .col").nth(0).locator(".opt", has_text=izq).first.click()
+            pg.locator("#p-body .col").nth(1).locator(".opt", has_text=der).first.click()
+        return
+    elif t in ("order", "spell"):
+        piezas = ex["words"] if t == "order" else list(ex["word"])
+        for w in piezas:
+            pg.locator("#p-body .chips:not(.answer) .chip:not(.used)", has_text=w).first.click()
+    pg.click("#p-check")
+
+
+def main():
+    fallas, paginas = [], 0
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        pg = b.new_page(viewport={"width": 1100, "height": 900})
+        errores = []
+        pg.on("pageerror", lambda e: errores.append(str(e)))
+        pg.goto(DEMO.as_uri())
+        pg.evaluate("localStorage.clear()")
+        pg.reload()
+        pg.click("[data-role=kid]")
+        for g in range(1, 7):
+            pg.locator(".grade-pick button").nth(g - 1).click()
+            islas = pg.locator(".isle")
+            for u in range(islas.count()):
+                bases = islas.nth(u).locator(".stop button:not([disabled])")
+                for s in range(bases.count()):
+                    bases.nth(s).click()
+                    titulo = pg.evaluate("L.t")
+                    for _ in range(30):
+                        if pg.locator("#back").count():
+                            break
+                        ex = pg.evaluate("L.ex[idx]")
+                        contestar(pg, ex)
+                        msg = pg.inner_text("#p-msg")
+                        if not msg.startswith(("¡", "Great")):
+                            fallas.append(f"{g}.º · isla {u + 1} · {titulo}: {ex['type']} → {msg}")
+                        pg.click("#p-check")
+                    pg.click("#back")
+                    paginas += 1
+        b.close()
+    print(f"Páginas jugadas: {paginas}")
+    for f in fallas + errores:
+        print("FALLA:", f)
+    sys.exit(1 if fallas or errores else 0)
+
+
+if __name__ == "__main__":
+    main()
