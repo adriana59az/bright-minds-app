@@ -43,7 +43,7 @@ def main():
         pg.goto(DEMO.as_uri())
         pg.evaluate("localStorage.clear()")
         pg.reload()
-        pg.click("[data-role=kid]")
+        pg.evaluate("show('kid')")  # el menú ya no tiene acceso directo al alumno
         for g in range(1, 7):
             pg.locator(".grade-pick button").nth(g - 1).click()
             islas = pg.locator(".isle")
