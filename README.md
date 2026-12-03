@@ -25,6 +25,7 @@ Abre `demo/index.html` en Chrome. Para publicarla gratis: **Settings → Pages �
 - [x] Demo de interfaz (vistas de alumno, papá o mamá y maestra)
 - [x] Unidad 1 de 1.º completa: 9 páginas basadas en el workbook
 - [x] Página de inicio con alta por código (maestra → papá → alumno con clave de dibujos)
+- [x] Mundo de aventura: islas por unidad, camino de niveles, sonidos y confeti
 - [ ] Validación con papás y directores
 - [ ] Legal y fiscal (figura, pacto de socias, marca, aviso de privacidad)
 - [ ] MVP con cuentas, pagos y avance real
