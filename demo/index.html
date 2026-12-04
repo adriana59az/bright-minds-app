@@ -94,6 +94,7 @@ main{max-width:1080px;margin:0 auto;padding:28px 20px 80px}
 .ex{padding:28px 28px 20px}
 .ex .kind{font-weight:700;color:var(--sky);font-size:14px}
 .ex h2{font-size:30px;font-weight:800;margin:4px 0 20px}
+.ex .nota{background:#FFF4D1;border:2px solid var(--ink);border-radius:12px;padding:10px 14px;font-weight:700;font-size:16px;margin:-8px 0 16px}
 .ex .prompt{font-size:22px;font-family:"Baloo 2",system-ui,sans-serif;font-weight:600;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:12px 16px;display:inline-block;margin-bottom:18px}
 .listen{display:inline-flex;align-items:center;gap:10px;border:2px solid var(--ink);background:var(--sun);border-radius:14px;padding:12px 20px;font-weight:800;font-size:18px;margin-bottom:20px;box-shadow:3px 3px 0 var(--ink)}
 .listen:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
@@ -165,6 +166,7 @@ td{padding:9px 8px;border-bottom:1px solid var(--rule)}
 .assign{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 select{font:inherit;border:2px solid var(--ink);border-radius:10px;padding:8px 10px;background:#fff;color:var(--ink)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;visibility:hidden;background:var(--grass);color:#fff;font-weight:700;padding:12px 22px;border-radius:12px;border:2px solid var(--ink);transition:transform .25s,opacity .25s,visibility .25s;z-index:30}
+.toast.warn{bottom:auto;top:16px;background:var(--ink);max-width:min(92vw,460px);width:max-content;text-align:center}
 .toast.on{transform:translateX(-50%) translateY(0);opacity:1;visibility:visible}
 
 
@@ -1088,15 +1090,16 @@ const G={
        {type:"choose",q:"Tu maestra quiere silencio. ¿Qué dice?",prompt:"🤫",opts:["Be quiet, please.","Stand up, please.","Open your book."],a:"Be quiet, please."},
        {type:"order",q:"Ordena la instrucción",words:["Open","your","book,","please."],a:"Open your book, please."}]},
      {id:"g1u2p7",t:"Simon says",s:"Juega: ¿te mueves o no?",sk:["L","R","S"],sticker:"st-chair",ex:[
-       {type:"choose",q:"Simón dice… ¿qué haces?",prompt:"Simon says: sit down!",opts:["🪑","🧍","✋"],a:"🪑"},
-       {type:"choose",q:"¡Cuidado! No dijo «Simon says». ¿Qué haces?",prompt:"Stand up!",opts:["🧍 Me paro","🙅 No me muevo"],a:"🙅 No me muevo"},
+       {type:"choose",q:"Escucha a Bri. ¿Qué haces?",nota:"Regla: solo te mueves si Bri dice «Simon says». Si no lo dice, ¡no te muevas!",say:"Simon says: sit down!",prompt:"Simon says: sit down!",opts:["🪑 Me siento","🧍 Me paro","🙅 No me muevo"],a:"🪑 Me siento",why:"Sí dijo «Simon says»."},
+       {type:"choose",q:"Escucha a Bri. ¿Qué haces?",nota:"Regla: solo te mueves si Bri dice «Simon says». Si no lo dice, ¡no te muevas!",say:"Stand up!",prompt:"Stand up!",opts:["🧍 Me paro","🪑 Me siento","🙅 No me muevo"],a:"🙅 No me muevo",why:"No dijo «Simon says»."},
        {type:"listen",say:"Simon says: close your book",q:"¿Qué tienes que hacer?",opts:[{k:"Open your book",em:"📖"},{k:"Close your book",em:"📕"},{k:"Stand up",em:"🧍"}],a:"Close your book"},
-       {type:"choose",q:"Simón dice… ¿qué haces?",prompt:"Simon says: raise your hand!",opts:["📖","🪑","✋"],a:"✋"},
+       {type:"choose",q:"Escucha a Bri. ¿Qué haces?",nota:"Regla: solo te mueves si Bri dice «Simon says». Si no lo dice, ¡no te muevas!",say:"Simon says: raise your hand!",prompt:"Simon says: raise your hand!",opts:["✋ Levanto la mano","📖 Abro mi libro","🙅 No me muevo"],a:"✋ Levanto la mano",why:"Sí dijo «Simon says»."},
        {type:"order",q:"Ordena la instrucción",words:["Simon","says:","stand","up!"],a:"Simon says: stand up!"},
-       {type:"speak",q:"Ahora tú eres Simón. Dilo en voz alta",phrase:"Simon says: sit down!"},
-       {type:"choose",q:"¡Cuidado! No dijo «Simon says». ¿Qué haces?",prompt:"Sit down!",opts:["🪑 Me siento","🙅 No me muevo"],a:"🙅 No me muevo"},
-       {type:"choose",q:"Simón dice… ¿qué haces?",prompt:"Simon says: be quiet!",opts:["🤫","👂","🧍"],a:"🤫"},
+       {type:"choose",q:"Escucha a Bri. ¿Qué haces?",nota:"Regla: solo te mueves si Bri dice «Simon says». Si no lo dice, ¡no te muevas!",say:"Sit down!",prompt:"Sit down!",opts:["🪑 Me siento","✋ Levanto la mano","🙅 No me muevo"],a:"🙅 No me muevo",why:"No dijo «Simon says»."},
+       {type:"speak",q:"Ahora tú eres Simon. Dilo en voz alta",phrase:"Simon says: sit down!"},
+       {type:"choose",q:"Escucha a Bri. ¿Qué haces?",nota:"Regla: solo te mueves si Bri dice «Simon says». Si no lo dice, ¡no te muevas!",say:"Simon says: be quiet!",prompt:"Simon says: be quiet!",opts:["🤫 Hago silencio","👂 Escucho","🙅 No me muevo"],a:"🤫 Hago silencio",why:"Sí dijo «Simon says»."},
        {type:"listen",say:"Simon says: listen",q:"¿Qué tienes que hacer?",opts:[{k:"Listen",em:"👂"},{k:"Be quiet",em:"🤫"},{k:"Raise your hand",em:"✋"}],a:"Listen"},
+       {type:"choose",q:"Escucha a Bri. ¿Qué haces?",nota:"Regla: solo te mueves si Bri dice «Simon says». Si no lo dice, ¡no te muevas!",say:"Open your book!",prompt:"Open your book!",opts:["📖 Abro mi libro","📕 Cierro mi libro","🙅 No me muevo"],a:"🙅 No me muevo",why:"No dijo «Simon says»."},
        {type:"order",q:"Ordena la instrucción",words:["Simon","says:","open","your","book!"],a:"Simon says: open your book!"}]},
      {id:"g1u2p8",t:"Spelling bee",s:"Deletrea cosas del salón",sk:["W","L"],sticker:"st-crayon",ex:[
        {type:"spell",q:"Escucha y deletrea",say:"pen",prompt:"🖊️",word:"pen"},
@@ -1280,7 +1283,7 @@ function revealIsles(){
 let AC=null;
 function sfx(kind){
   if(state.mute)return;
-  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();}catch(e){return;}
+  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();}catch(e){return;}
   const notes={tap:[[660,.06]],ok:[[660,.09],[990,.14]],bad:[[220,.12],[180,.18]],win:[[523,.12],[659,.12],[784,.12],[1047,.3]]}[kind]||[];
   let t=AC.currentTime;
   notes.forEach(([f,d])=>{const o=AC.createOscillator(),g=AC.createGain();o.type=kind==="bad"?"triangle":"sine";o.frequency.value=f;
@@ -1307,9 +1310,57 @@ function confetti(){
 
 /* ---------------- Reproductor ---------------- */
 let L=null,idx=0,ans=null,checked=false,lastFocus=null;
-function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.85;speechSynthesis.speak(u);}catch(e){}}
+/* Voz en inglés (la del navegador). En celular fallaba por cuatro cosas:
+   1) Chrome en Android se "traga" lo que se pide justo después de cancel().
+   2) iPhone y varios Android solo dejan hablar si la primera vez sale de un toque.
+   3) Si no se elige una voz en inglés, algunos celulares se quedan callados o leen en español.
+   4) Dentro de WhatsApp o Facebook (navegador interno) no hay voz: hay que abrir Chrome o Safari. */
+const TTS=!!(window.speechSynthesis&&window.SpeechSynthesisUtterance);
+let enVoice=null,ttsReady=false,sayTimer=null,sayUtt=null,voiceWarned=false;
+function pickVoice(){
+  let vs=[];try{vs=speechSynthesis.getVoices()||[];}catch(e){}
+  const en=vs.filter(v=>/^en([-_]|$)/i.test(v.lang));
+  const us=en.filter(v=>/^en[-_]US/i.test(v.lang));
+  enVoice=us.find(v=>v.localService)||us[0]||en.find(v=>/^en[-_]GB/i.test(v.lang))||en[0]||null;
+}
+if(TTS){pickVoice();try{speechSynthesis.addEventListener("voiceschanged",pickVoice);}catch(e){speechSynthesis.onvoiceschanged=pickVoice;}}
+function voiceHelp(){
+  if(voiceWarned)return;voiceWarned=true;
+  toast(TTS?"¿No se oye la voz? Sube el volumen y quita el modo silencio. Si sigue sin sonar, abre la página en Chrome o Safari."
+           :"Aquí no hay voz. Si abriste la liga desde WhatsApp o Facebook, ábrela en Chrome o Safari.",6000,"warn");
+}
+/* El primer toque en la página "despierta" la voz y los sonidos (lo piden iPhone y Android). */
+function unlockAudio(){
+  if(AC&&AC.state==="suspended")AC.resume();
+  if(!TTS||ttsReady)return;ttsReady=true;
+  try{const u=new SpeechSynthesisUtterance(" ");u.volume=0;speechSynthesis.speak(u);}catch(e){}
+}
+["pointerdown","touchend","keydown"].forEach(t=>document.addEventListener(t,unlockAudio,{capture:true,passive:true}));
+function speak(t){
+  if(!t)return;
+  if(!TTS){voiceHelp();return;}
+  try{
+    clearTimeout(sayTimer);
+    if(speechSynthesis.paused)speechSynthesis.resume();
+    const busy=speechSynthesis.speaking||speechSynthesis.pending;
+    if(busy)speechSynthesis.cancel();
+    const go=()=>{
+      const u=new SpeechSynthesisUtterance(t);
+      if(!enVoice)pickVoice();
+      u.lang="en-US";if(enVoice){try{u.voice=enVoice;u.lang=enVoice.lang.replace("_","-");}catch(e){}}
+      u.rate=.85;
+      let started=false;
+      u.onstart=()=>{started=true;};
+      u.onerror=e=>{if(e.error!=="interrupted"&&e.error!=="canceled")voiceHelp();};
+      sayUtt=u; // si no se guarda, Chrome a veces la borra antes de terminar
+      speechSynthesis.speak(u);
+      setTimeout(()=>{if(!started&&sayUtt===u&&!speechSynthesis.speaking)voiceHelp();},4000);
+    };
+    if(busy)sayTimer=setTimeout(go,150);else go();
+  }catch(e){voiceHelp();}
+}
 function openLesson(p){L=p;idx=0;lastFocus=document.activeElement;$("#player").classList.add("on");renderEx();$("#p-close").focus();}
-function closeLesson(){$("#player").classList.remove("on");try{speechSynthesis.cancel()}catch(e){};L=null;renderKid();if(lastFocus)lastFocus.focus();}
+function closeLesson(){$("#player").classList.remove("on");clearTimeout(sayTimer);try{speechSynthesis.cancel()}catch(e){};L=null;renderKid();if(lastFocus)lastFocus.focus();}
 $("#p-close").addEventListener("click",closeLesson);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&L)closeLesson();});
 const KIND={listen:"Listening",choose:"Reading",match:"Reading",order:"Writing",spell:"Writing",speak:"Speaking"};
@@ -1322,14 +1373,18 @@ function renderEx(){
   $("#p-check").textContent="Revisar";setReady(false);$("#p-foot").style.display="flex";
   const B=$("#p-body");B.innerHTML="";
   const wrap=el("div",{class:"ex"});
-  wrap.append(el("div",{class:"kind"},KIND[ex.type]));
+  wrap.append(el("div",{class:"kind"},ex.type==="choose"&&ex.say?"Listening":KIND[ex.type]));
   wrap.append(el("h2",{},ex.q));
+  if(ex.nota)wrap.append(el("p",{class:"nota"},ex.nota));
   if(ex.type==="listen"){
     const btn=el("button",{class:"listen",on:{click:()=>speak(ex.say)}},`<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#1E2A5A"/><path d="M16 8a5 5 0 0 1 0 8M18.5 5.5a8.5 8.5 0 0 1 0 13" fill="none" stroke="#1E2A5A" stroke-width="2" stroke-linecap="round"/></svg> Escuchar`);
     wrap.append(btn);wrap.append(options(ex.opts.map(o=>({k:o.k,html:o.img?`<svg width="96" height="72"><use href="#${o.img}"/></svg>${o.k}`:o.sw?`<span class="swatch" style="background:${o.sw}"></span>`:o.em?`<span class="emo" aria-hidden="true">${o.em}</span>`:o.big?`<span class="big">${o.k}</span>`:o.k,label:(o.sw||o.em)?o.k:null}))));
     setTimeout(()=>speak(ex.say),300);
   }
-  if(ex.type==="choose"){wrap.append(el("div",{class:"prompt"},ex.prompt));wrap.append(options(ex.opts.map(o=>({k:o,html:o}))));}
+  if(ex.type==="choose"){
+    wrap.append(el("div",{class:"prompt"},ex.prompt));
+    if(ex.say){wrap.append(el("button",{class:"listen",on:{click:()=>speak(ex.say)}},"Escuchar"));setTimeout(()=>speak(ex.say),300);}
+    wrap.append(options(ex.opts.map(o=>({k:o,html:o}))));}
   if(ex.type==="spell"){
     wrap.append(el("div",{class:"prompt"},ex.prompt));
     if(ex.say){wrap.append(el("button",{class:"listen",on:{click:()=>speak(ex.say)}},"Escuchar"));setTimeout(()=>speak(ex.say),300);}
@@ -1399,7 +1454,7 @@ $("#p-check").addEventListener("click",()=>{
   if(ex.type==="speak"&&!ok)ok=true; // en la demo se acepta el intento de habla
   checked=true;sfx(ok?"ok":"bad");
   document.querySelectorAll("#p-body .opt").forEach(b=>{if(b.dataset.k===ex.a)b.classList.add("ok");else if(b.getAttribute("aria-pressed")==="true")b.classList.add("bad");});
-  $("#p-msg").textContent=ok?["¡Muy bien!","Great job!","¡Eso es!"][idx%3]:"Casi. La respuesta es: "+ex.a;
+  $("#p-msg").textContent=(ok?["¡Muy bien!","Great job!","¡Eso es!"][idx%3]:"Casi. La respuesta es: "+ex.a+".")+(ex.why?" "+ex.why:"");
   $("#p-msg").className="msg "+(ok?"ok":"bad");
   $("#p-check").textContent="Continuar";
 });
@@ -1756,7 +1811,8 @@ function renderAdmin(){
   $("#adm-families").innerHTML=fams.length?fams.map(f=>`<tr><td>${f.parent.name}</td><td>${f.parent.phone}</td><td>${f.kids.map(k=>k.name).join(", ")}</td><td>${f.kids.map(k=>k.group).join(", ")}</td></tr>`).join(""):`<tr><td colspan="4" style="color:var(--muted)">Todavía no hay familias en este dispositivo. Activa una cuenta desde “Soy alumno” para verla aquí.</td></tr>`;
   renderCodes();
 }
-function toast(t){const x=$("#toast");x.textContent=t;x.classList.add("on");setTimeout(()=>x.classList.remove("on"),2200);}
+let toastT=null;
+function toast(t,ms=2200,kind=""){const x=$("#toast");x.textContent=t;x.className="toast on"+(kind?" "+kind:"");clearTimeout(toastT);toastT=setTimeout(()=>x.classList.remove("on"),ms);}
 $("#assign-btn").addEventListener("click",()=>toast("Asignada: "+$("#assign-unit").value));
 $("#remind-btn").addEventListener("click",()=>toast("Recordatorio enviado a 9 familias"));
 
