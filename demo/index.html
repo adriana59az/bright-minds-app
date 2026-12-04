@@ -523,6 +523,14 @@ body:not([data-view=home]) .roles{margin-left:auto;width:auto}
 .diploma.mini .dp-seal{width:32px;height:32px;font-size:16px;top:-10px;right:-6px}
 .diploma.mini .dp-bri{width:22px;height:22px;bottom:4px;left:6px}.diploma.mini .dp-foot{font-size:11px;padding:0 18px}
 .isle-win{margin:14px 0;padding:12px;border-radius:16px;background:#FFF1C7;border:2px solid var(--ink)}
+.isle-miss{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:#FFF1C7;border:3px solid var(--ink);border-radius:18px;box-shadow:0 4px 0 var(--ink);padding:10px 14px;margin:0 auto 14px;max-width:960px;font-weight:700}
+.isle-miss[hidden]{display:none}
+.isle-miss .ar{font-size:26px;animation:nudge 1s ease-in-out infinite}
+.miss-btn{border:2px solid var(--ink);background:var(--coral);color:#fff;border-radius:999px;padding:4px 14px;font-weight:800;box-shadow:0 3px 0 var(--ink)}
+.stop.missing::before{content:"⬇";position:absolute;left:50%;bottom:100%;transform:translateX(-50%);font-size:30px;color:var(--coral);text-shadow:0 2px 0 var(--ink);animation:bob 0.9s ease-in-out infinite;z-index:2}
+@keyframes nudge{50%{transform:translateX(6px)}}
+@keyframes bob{50%{transform:translate(-50%,-8px)}}
+@media (prefers-reduced-motion: reduce){.isle-miss .ar,.stop.missing::before{animation:none}}
 .isle-win h3{font-size:22px;font-weight:800;margin-bottom:6px}
 .lock-note{display:inline-block;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:2px 12px;font-weight:800;font-size:14px;margin-top:6px}
 @media (prefers-reduced-motion: reduce){.diploma{transition:none}.dip-btn:hover .diploma{transform:none}}
@@ -835,6 +843,7 @@ body:not([data-view=home]) .roles{margin-left:auto;width:auto}
       </div>
       <div class="grade-title"><h2 id="nb-title"></h2><span id="nb-level"></span><br><span class="guide" id="nb-guide"></span></div>
       <div class="trial-bar" id="trial-bar" hidden><span class="tag">Prueba gratis</span><span>Juega gratis las 3 primeras lecciones de la Isla 1</span><button class="link-btn" id="trial-more">¿Cómo abro todo?</button></div>
+      <div class="isle-miss" id="isle-miss" role="status" hidden></div>
       <div class="w3d" id="world3d" tabindex="0" hidden aria-label="Mapa 3D de islas. Usa las flechas para cambiar de isla.">
         <div class="w3d-stage"></div>
         <div class="w3d-labels" aria-hidden="true"></div>
@@ -4038,7 +4047,24 @@ function pageIsleLock(p){
   for(const g in G)for(let i=0;i<G[g].units.length;i++){const u=G[g].units[i],sp=SPECIAL_BY[unitId(g,i)];
     if(u.pages.includes(p)||sp===p)return isleLocked(+g,i);}
   return 0;}
-function isleLockToast(k){sfx("bad");toast(`🔒 Primero termina la Isla ${k}. ¡Tú puedes!`,2600,"warn");}
+/* Qué le falta para abrir la siguiente isla. Solo se avisa cuando ya casi termina (3 o menos)
+   o cuando se saltó alguna base: así no se llena la pantalla de flechas al empezar una isla. */
+function missingPages(g){
+  if(trialOn())return null;
+  for(let i=0;i<G[g].units.length;i++){
+    const ps=islePages(g,i);if(!ps.length||isleDone(g,i))continue;
+    const left=ps.filter(p=>!state.done[p.id]),lastDone=ps.map(p=>!!state.done[p.id]).lastIndexOf(true);
+    const next=G[g].units.findIndex((u,k)=>k>i&&u.pages.length);
+    if(next<0||lastDone<0)return null;
+    const all=left.length<=3,pages=all?left:left.filter(p=>ps.indexOf(p)<lastDone);
+    if(!pages.length)return null;
+    return {isle:i,next,all,pages,ids:pages.map(p=>p.id)};}
+  return null;}
+window.missingPages=missingPages;
+function isleLockToast(k){
+  sfx("bad");const m=missingPages(state.grade),names=m&&m.isle===k-1&&m.all?m.pages.map(p=>p.t).join(", "):"";
+  toast(`🔒 Primero termina la Isla ${k}.${names?` Te falta: ${names}`:" ¡Tú puedes!"}`,3200,"warn");
+  if(window.World3D&&!state.lite)World3D.goTo(k-1);}
 window.isleLockToast=isleLockToast;
 const $=s=>document.querySelector(s);
 const el=(tag,attrs={},html="")=>{const e=document.createElement(tag);for(const k in attrs){if(k==="on")for(const ev in attrs.on)e.addEventListener(ev,attrs.on[ev]);else e.setAttribute(k,attrs[k]);}if(html)e.innerHTML=html;return e;};
@@ -4086,6 +4112,10 @@ function renderKid(){
   $("#nb-title").textContent=state.grade+".º · "+d.title;
   $("#nb-level").textContent=d.level;
   const U=$("#units");U.innerHTML="";
+  const miss=missingPages(state.grade),MB=$("#isle-miss");
+  MB.hidden=!miss;
+  if(miss){MB.innerHTML=`<span class="ar" aria-hidden="true">👉</span><span>${miss.all?`Para abrir la <b>Isla ${miss.next+1}</b> te ${miss.pages.length>1?"faltan":"falta"}:`:`En la <b>Isla ${miss.isle+1}</b> te saltaste:`}</span>${miss.pages.map(p=>`<button class="miss-btn" data-id="${p.id}">${p.t}</button>`).join("")}`;
+    MB.querySelectorAll(".miss-btn").forEach(b=>b.addEventListener("click",()=>{sfx("tap");openLesson(PAGE[b.dataset.id].p);}));}
   const standId=standPageId(state.grade),meOn=`<span class="me-on">${monoSVG(myAvatar(),74,"mono")}${charSVG(buddy(),34,"bud")}</span>`;
   let nowSet=false;
   d.units.forEach((u,i)=>{
@@ -4107,7 +4137,7 @@ function renderKid(){
     if(il)isle.classList.add("isle-lock"),isle.querySelector(".what").insertAdjacentHTML("afterend",`<p class="lock-note">🔒 Se abre cuando termines la Isla ${il}</p>`);
     u.pages.forEach((p,j)=>{
       const done=!!state.done[p.id],tl=pageTrialLocked(p),locked=p.locked||!p.ex||tl||!!il;
-      let cls="stop"+(done?" done":"")+(locked?" locked":"");
+      let cls="stop"+(done?" done":"")+(locked?" locked":"")+(miss&&miss.ids.includes(p.id)?" missing":"");
       const isNow=!done&&!locked&&!nowSet;if(isNow){cls+=" now";nowSet=true;}
       const st=el("div",{class:cls,style:`left:${pts[j][0]}%;top:${pts[j][1]}px`});
       const b=el("button",{"aria-label":`${p.t}${done?", terminada":locked?", bloqueada":""}`},done?`<svg viewBox="0 0 60 60"><use href="#${p.sticker}"/></svg>`:locked?"🔒":isNow?"▶":String(j+1));

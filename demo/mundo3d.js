@@ -125,6 +125,69 @@ function init() {
     board.position.y = 1.55; g.add(board);
     return g;
   }
+  /* ---------- tema de cada isla según su unidad (animales, banderas, tiendas…) ---------- */
+  const THEMES = [
+    [/people and animals/i, { grass: 0xA6CF6A, deco: ['🦁', '🐘', '🦒', '🦓', '🐒'] }],
+    [/animal|toy|pet/i, { grass: 0x9BDB7C, deco: ['🐶', '🐱', '🐰', '🧸', '🐴'] }],
+    [/hello|english/i, { grass: C.grass, deco: ['👋', '🔤', '💬', '🔢', '📅'] }],
+    [/classroom|school/i, { grass: 0x8ED39A, deco: ['✏️', '📚', '🎒', '🖍️', '📏'] }],
+    [/family|body/i, { grass: 0x9FD98A, deco: ['👪', '❤️', '🏠', '😊', '👶'] }],
+    [/routine|daily/i, { grass: 0x92D3A8, deco: ['⏰', '🪥', '🍳', '🛏️', '🧹'] }],
+    [/hobb|sport/i, { grass: 0x86CF7A, deco: ['⚽', '🎸', '🎨', '🏀', '🚲'] }],
+    [/neighbourhood|town|city/i, { grass: 0x9CCB8E, deco: ['🏪', '🚌', '🚦', '🏥', '🏦'] }],
+    [/happening/i, { grass: 0x8FD88C, deco: ['🪁', '🎠', '🎈', '📸', '🌳'] }],
+    [/yesterday|weekend/i, { grass: 0xA2D486, deco: ['📅', '📸', '🎡', '🍦', '🎟️'] }],
+    [/planet|nature/i, { grass: 0x74C66A, deco: ['🌍', '🌋', '🐧', '🐋', '♻️'] }],
+    [/shopping|money/i, { grass: 0xA9D98C, deco: ['🛒', '💰', '🏷️', '🛍️', '🍎'] }],
+    [/life and experiences|experiences|travel|holiday/i, { grass: 0x95D57F, deco: ['✈️', '🧳', '🗺️', '📷'], flags: true }],
+    [/future|plans/i, { grass: 0x8CCFA0, deco: ['🚀', '🔭', '⛅', '🌟', '💼'] }],
+    [/health|wellbeing/i, { grass: 0x93DA8E, deco: ['🍎', '💪', '🩺', '🥦', '💧'] }],
+    [/choices/i, { grass: 0x9AD39A, deco: ['🤔', '⚖️', '🎢', '🍕', '👕'] }],
+    [/communication/i, { grass: 0x8DD1A0, deco: ['📱', '✉️', '☎️', '💬', '📍'] }],
+    [/stor|opinion/i, { grass: 0xA0D492, deco: ['📖', '🏰', '🐉', '✨', '🎭'] }],
+    [/a2 key|exam/i, { grass: 0x8ED48E, deco: ['🏆', '🎓', '📝', '⭐', '🥇'] }],
+  ];
+  const themeOf = t => (THEMES.find(([re]) => re.test(t)) || [0, { grass: C.grass, deco: ['⭐', '🎈', '📚', '🌈', '🎵'] }])[1];
+  const emojiTex = {};
+  function decoSign(emoji, x, z) { // estampa redonda (blanca con borde tinta) con el dibujo del tema, sobre un poste
+    const g = new THREE.Group();
+    const post = mesh(new THREE.CylinderGeometry(0.07, 0.07, 1.1, 6), mat(C.trunk)); post.position.y = 0.55; g.add(post);
+    const tex = emojiTex[emoji] || (emojiTex[emoji] = canvasTex((x, w, h) => {
+      x.fillStyle = '#fff'; x.beginPath(); x.arc(w / 2, h / 2, w / 2 - 10, 0, Math.PI * 2); x.fill();
+      x.lineWidth = 14; x.strokeStyle = '#1E2A5A'; x.stroke();
+      x.textAlign = 'center'; x.textBaseline = 'middle';
+      x.font = '140px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+      x.fillText(emoji, w / 2, h / 2 + 10);
+    }));
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex })); sp.scale.setScalar(1.45); sp.position.y = 1.75; g.add(sp);
+    g.position.set(x, TOP, z); return g;
+  }
+  // Banderas de países (dibujadas, sin escudos ni marcas) para las islas de viajes y experiencias
+  const FLAGS = {
+    mx: (x, w, h) => { ['#2F8F4E', '#fff', '#D8343F'].forEach((c, i) => { x.fillStyle = c; x.fillRect(i * w / 3, 0, w / 3, h); }); x.fillStyle = '#8B5A2B'; x.beginPath(); x.arc(w / 2, h / 2, h / 8, 0, 7); x.fill(); },
+    fr: (x, w, h) => { ['#2A4EA0', '#fff', '#D8343F'].forEach((c, i) => { x.fillStyle = c; x.fillRect(i * w / 3, 0, w / 3, h); }); },
+    jp: (x, w, h) => { x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); x.fillStyle = '#D8343F'; x.beginPath(); x.arc(w / 2, h / 2, h / 4, 0, 7); x.fill(); },
+    br: (x, w, h) => { x.fillStyle = '#2F9E4E'; x.fillRect(0, 0, w, h); x.fillStyle = '#FFD13C'; x.beginPath(); x.moveTo(w / 2, 14); x.lineTo(w - 22, h / 2); x.lineTo(w / 2, h - 14); x.lineTo(22, h / 2); x.fill(); x.fillStyle = '#2A4EA0'; x.beginPath(); x.arc(w / 2, h / 2, h / 5, 0, 7); x.fill(); },
+    ca: (x, w, h) => { x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); x.fillStyle = '#D8343F'; x.fillRect(0, 0, w / 4, h); x.fillRect(w * 3 / 4, 0, w / 4, h); x.font = `${h * 0.5}px sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('🍁', w / 2, h / 2 + 4); },
+    us: (x, w, h) => { for (let i = 0; i < 7; i++) { x.fillStyle = i % 2 ? '#fff' : '#D8343F'; x.fillRect(0, i * h / 7, w, h / 7 + 1); } x.fillStyle = '#2A4EA0'; x.fillRect(0, 0, w * 0.45, h * 4 / 7); },
+  };
+  const flagTex = {};
+  function flagPole(code, x, z) {
+    const g = new THREE.Group();
+    const pole = mesh(new THREE.CylinderGeometry(0.05, 0.05, 2.4, 6), mat(0xdddddd)); pole.position.y = 1.2; g.add(pole);
+    const tex = flagTex[code] || (flagTex[code] = canvasTex((c, w, h) => { FLAGS[code](c, w, h); c.strokeStyle = '#1E2A5A'; c.lineWidth = 8; c.strokeRect(4, 4, w - 8, h - 8); }, 192, 128));
+    const flag = mesh(new THREE.PlaneGeometry(1.1, 0.72), new THREE.MeshStandardMaterial({ map: tex, side: THREE.DoubleSide, roughness: 0.8 }));
+    flag.geometry.translate(0.55, 0, 0); flag.position.set(0.05, 2.0, 0); g.add(flag);
+    g.userData.flag = flag; g.position.set(x, TOP, z); return g;
+  }
+  // Flecha que rebota encima de la base que le falta al niño
+  function arrow() {
+    const g = new THREE.Group();
+    const head = mesh(new THREE.ConeGeometry(0.42, 0.6, 4), mat(C.coral, { flat: true })); head.rotation.x = Math.PI; head.rotation.y = Math.PI / 4; g.add(head);
+    const tail = mesh(new THREE.BoxGeometry(0.26, 0.55, 0.26), mat(C.coral)); tail.position.y = 0.52; g.add(tail);
+    const rim = mesh(new THREE.ConeGeometry(0.5, 0.7, 4), new THREE.MeshBasicMaterial({ color: C.ink, side: THREE.BackSide })); rim.rotation.x = Math.PI; rim.rotation.y = Math.PI / 4; g.add(rim);
+    return g;
+  }
   function cloud(x, y, z, s = 1) {
     const g = new THREE.Group();
     [[0, 0, 0, 0.9], [0.9, -0.1, 0.1, 0.7], [-0.9, -0.15, 0, 0.65], [0.3, 0.45, 0, 0.6]].forEach(([a, b, c, r]) => {
@@ -223,7 +286,7 @@ function init() {
 
   /* ---------- islas ---------- */
   const world = new THREE.Group(); scene.add(world);
-  let isles = [], pads = [], briObj = null, nowPad = null, focus = 0, flags = [];
+  let isles = [], pads = [], briObj = null, nowPad = null, focus = 0, flags = [], arrows = [];
   // El muñequito se para en la última base que resolvió (standPad); al resolver otra, salta hasta ella.
   let standPad = null, standId = null, hop = null, lastStand = null;
   const labelsEl = host.querySelector('.w3d-labels');
@@ -246,7 +309,8 @@ function init() {
     const soon = !u.pages.length;
     const dirt = slab(ISLE_W, ISLE_D, 1.8, 1.45, C.dirt); dirt.position.y = 0; g.add(dirt);
     const dirtBand = slab(ISLE_W - 0.3, ISLE_D - 0.3, 1.7, 0.4, C.dirtDark, 0.12); dirtBand.position.y = -0.35; g.add(dirtBand);
-    const grass = slab(ISLE_W + 0.15, ISLE_D + 0.15, 1.85, 0.25, soon ? C.grassSoon : C.grass, 0.14); grass.position.y = 1.5; g.add(grass);
+    const th = themeOf(u.t);
+    const grass = slab(ISLE_W + 0.15, ISLE_D + 0.15, 1.85, 0.25, soon ? C.grassSoon : th.grass, 0.14); grass.position.y = 1.5; g.add(grass);
 
     // camino de autos al frente
     const road = mesh(new THREE.BoxGeometry(ISLE_W - 1.2, 0.05, 1.3), mat(C.road)); road.position.set(0, TOP + 0.01, 5.1); g.add(road);
@@ -254,7 +318,15 @@ function init() {
 
     // árboles en las orillas
     seed = 11 + i * 17;
-    [[-6.6, -5.2], [-6.7, -1.2], [6.5, 1.2], [-6.6, 3.2, true], [6.2, -5.3], [3.4, -5.4, i % 2 === 0], [-3.2, -5.5]].forEach(([x, z, p]) => g.add(tree(x, z, p)));
+    [[-6.6, -5.2], [-6.6, 3.2, true], [6.2, -5.3]].forEach(([x, z, p]) => g.add(tree(x, z, p)));
+    // adornos del tema: estampas con dibujos (y banderas en las islas de viajes)
+    if (!soon) {
+      const spots = [[-6.7, -1.1], [-3.3, -5.6], [0.2, -5.7], [3.3, -5.6], [6.7, 0.4]];
+      if (th.flags) {
+        ['mx', 'us', 'jp', 'br', 'fr', 'ca'].slice(0, 3).forEach((c, k) => { const f = flagPole(c, [-3.6, 0.1, 3.6][k], -5.8); g.add(f); flags.push(f.userData.flag); });
+        g.add(decoSign(th.deco[0], -6.7, -1.1), decoSign(th.deco[1], 6.7, 0.4));
+      } else spots.forEach(([x, z], k) => g.add(decoSign(th.deco[k % th.deco.length], x, z)));
+    } else [[-6.7, -1.2], [6.5, 1.2], [3.4, -5.4], [-3.2, -5.5]].forEach(([x, z]) => g.add(tree(x, z)));
 
     const sign = signBoard(`Isla ${i + 1}`, u.t); sign.position.set(4.9, TOP, 3.4); sign.rotation.y = -0.3; g.add(sign);
 
@@ -275,6 +347,7 @@ function init() {
       tube.scale.y = 0.18; tube.position.y = TOP * 0.82 + 0.05; g.add(tube);
     }
     let nowFound = isles.some(x => x.userData.hasNow);
+    const miss = typeof window.missingPages === 'function' ? window.missingPages(state.grade) : null, missing = miss ? miss.ids : [];
     const il = typeof window.isleLocked === 'function' ? window.isleLocked(state.grade, i) : 0; // isla cerrada hasta terminar la anterior
     stops.forEach((p, j) => {
       const done = !!state.done[p.id], trial = typeof pageTrialLocked === 'function' && pageTrialLocked(p), locked = !!(p.locked || !p.ex || trial || il);
@@ -295,6 +368,9 @@ function init() {
       pads.push(top, base);
       g.add(pad);
       if (kind === 'now') nowPad = pad;
+      if (!locked && !done && !p.special && (missing.includes(p.id) || (!missing.length && kind === 'now'))) {
+        const a = arrow(); a.scale.setScalar(1.3); a.position.set(pad.position.x, pad.position.y + 1.45, pad.position.z); a.userData.base = a.position.y; g.add(a); arrows.push(a);
+      }
       if (p.id === standId) standPad = pad;
     });
     g.userData.pts = pts;
@@ -303,7 +379,7 @@ function init() {
 
   function clearWorld() {
     world.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) [].concat(o.material).forEach(m => m.dispose()); });
-    world.clear(); isles = []; pads = []; flags = []; nowPad = null; standPad = null; labelsEl.innerHTML = '';
+    world.clear(); isles = []; pads = []; flags = []; arrows = []; nowPad = null; standPad = null; labelsEl.innerHTML = '';
   }
 
   function rebuild() {
@@ -468,6 +544,7 @@ function init() {
     if (nowPad && !still) nowPad.scale.setScalar(1 + Math.sin(t * 4) * 0.05);
     pads.forEach(m => { const p = m.userData.pad; if (p !== nowPad) p.scale.setScalar(p === hover && !p.userData.locked ? 1.08 : 1); });
     if (!still) flags.forEach((f, i) => { f.rotation.y = Math.sin(t * 3 + i) * 0.35; });
+    arrows.forEach((a, i) => { a.position.y = a.userData.base + (still ? 0 : Math.abs(Math.sin(t * 3.5 + i * 0.6)) * 0.45); if (!still) a.rotation.y = t * 1.2; });
     controls.update();
     renderer.render(scene, camera);
     updateLabels();
