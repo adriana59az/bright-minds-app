@@ -128,6 +128,12 @@ def revisar_prueba(b, fallas):
     pg.click("#w-next")
     pg.check("#c1")
     pg.click("#w-next")
+    # La clave de un hermano no se puede repetir (ni con los mismos dibujos en otro orden)
+    for d in reversed(clave):
+        pg.click(f'.pics button[data-p="{d}"]')
+    pg.click("#w-done")
+    if "ya son la clave de Ana" not in pg.inner_text("#w-err") or pg.evaluate("state.family.kids.length") != 1:
+        fallas.append("Claves: se aceptó para Mateo la misma clave de dibujos que tiene Ana")
     clave2 = ["🐶", "🌙", "⭐"]
     for d in clave2:
         pg.click(f'.pics button[data-p="{d}"]')
@@ -142,6 +148,20 @@ def revisar_prueba(b, fallas):
     pg.locator(".isle").nth(0).locator(".stop button").nth(3).click()  # Mateo sí puede la 4
     jugar_pagina(pg)
     pg.click("#back")
+    # La isla 2 no se abre hasta terminar la isla 1
+    pg.locator(".isle").nth(1).locator(".stop button").nth(0).click()
+    if pg.is_visible("#player") or "Isla 1" not in pg.text_content("#toast"):
+        fallas.append("Islas: la isla 2 se abrió sin terminar la isla 1")
+    # Las actividades dicen el nombre del niño que entró, no "Sofi"
+    pid = pg.evaluate("""Object.keys(PAGE).find(id => JSON.stringify(PAGE[id].p).includes('{name}'))""")
+    pg.evaluate(f"openLesson(PAGE['{pid}'].p)")
+    texto = pg.evaluate("JSON.stringify(L.ex)")
+    if "{name}" in texto or "My name is Mateo" not in texto:
+        fallas.append(f"Nombre: en {pid} no se cambió {{name}} por Mateo")
+    pg.evaluate("closeLesson()")
+    # El muñequito se para en la última base que resolvió, no en la primera pendiente
+    if pg.evaluate("standPageId(1)") != "g1u1p4" or not pg.locator(".isle").nth(0).locator(".stop").nth(3).locator(".me-on").count():
+        fallas.append("Muñequito: no quedó parado en la última base que resolvió Mateo (g1u1p4)")
     # Recargar la página (como cerrar y abrir el navegador) y volver a entrar como Ana
     pg.reload()
     pg.click("#ch-kid")
@@ -154,6 +174,36 @@ def revisar_prueba(b, fallas):
         fallas.append(f"Avance: Mateo tiene {hechas or 'nada'} en vez de g1u1p4")
     if pg.evaluate("'done' in JSON.parse(localStorage.getItem('bmh-demo'))"):
         fallas.append("Avance: todavía se guarda un avance compartido entre hermanos")
+    # ¿Olvidaste tus dibujos? Papá o mamá ve las claves con el código de WhatsApp y puede cambiarlas
+    pg.evaluate("show('home'); tab = 'choose'; renderAccess()")
+    pg.click("#ch-kid")
+    pg.click("#k-forgot")
+    pg.fill("#rc-phone", "5512345678")
+    pg.click("#rc-send")
+    pg.fill("#rc-code", "123456")
+    pg.click("#rc-send")
+    lista = pg.inner_text(".rc-list")
+    if " ".join(clave) not in lista or " ".join(clave2) not in lista:
+        fallas.append("Recuperar clave: no se ven las claves de los hijos")
+    pg.locator(".rc-list [data-i]").nth(0).click()
+    for d in clave2:
+        pg.click(f'.pics button[data-p="{d}"]')
+    pg.click("#rc-save")
+    if "ya son la clave de Mateo" not in pg.inner_text("#rc-err"):
+        fallas.append("Recuperar clave: se aceptó para Ana la clave de Mateo")
+    nueva = ["🌈", "🐟", "🎈"]
+    for d in nueva:
+        pg.click(f'.pics button[data-p="{d}"]')
+    pg.click("#rc-save")
+    pg.click("#rc-done")
+    entrar(pg, "Ana", nueva)
+    if not pg.evaluate("document.querySelector('#v-kid').classList.contains('on')"):
+        fallas.append("Recuperar clave: Ana no pudo entrar con su clave nueva")
+    # El administrador ve la clave de cada niño
+    pg.evaluate("adminOn = true; show('teacher'); renderAdmin(); adTab('familias')")
+    fam = pg.inner_text("#adm-families")
+    if " ".join(nueva) not in fam or " ".join(clave2) not in fam:
+        fallas.append("Admin: no se ve la clave de dibujos de cada niño")
     print("Prueba gratis revisada: 3 lecciones completas, lo demás con aviso y el avance de cada niño aparte")
     pg.close()
 
@@ -173,6 +223,9 @@ def revisar_pistas(b, fallas):
           if (i >= 0) return [p.id, i]; } })()""")
     pg.evaluate(f"(() => {{ const p = PAGE['{pid}'].p; openLesson(p); idx = {n}; renderEx(); }})()")
     ex = pg.evaluate("L.ex[idx]")
+    cuenta = f"{n + 1}/{pg.evaluate('L.ex.length')}"
+    if pg.inner_text("#p-count") != cuenta:
+        fallas.append(f"Contador: dice {pg.inner_text('#p-count')!r} en vez de {cuenta}")
     malas = [o["k"] for o in ex["opts"] if o["k"] != ex["a"]]
     for vez in range(3):
         pg.locator("#p-body .opt:not(.gone)").evaluate_all(
@@ -195,7 +248,7 @@ def revisar_pistas(b, fallas):
 
 
 def main():
-    fallas, paginas = [], 0
+    fallas, paginas, diplomas = [], 0, 0
     with sync_playwright() as p:
         b = p.chromium.launch()
         pg = b.new_page(viewport={"width": 1100, "height": 900})
@@ -252,13 +305,20 @@ def main():
                         if not msg.startswith(("¡", "Great")):
                             fallas.append(f"{g}.º · isla {u + 1} · {titulo}: {ex['type']} → {msg}")
                         pg.click("#p-check")
+                    if pg.locator(".isle-win .diploma").count():
+                        diplomas += 1
                     pg.click("#back")
                     paginas += 1
         puntos = pg.evaluate("points()")
         ganados = pg.evaluate("allChars().filter(c => c.won).map(c => c.n)")
         especiales = pg.evaluate("Object.keys(SPECIAL).length")
+        islas_total = pg.evaluate("[1,2,3,4,5,6].reduce((a, g) => a + G[g].units.filter((u, i) => islePages(g, i).length).length, 0)")
+        if diplomas != islas_total:
+            fallas.append(f"Diplomas: salieron {diplomas} al terminar islas, deberían ser {islas_total}")
+        if pg.locator("#diplomas .diploma").count() != islas_total:
+            fallas.append("Diplomas: el apartado Mis diplomas no tiene uno por isla")
         b.close()
-    print(f"Páginas jugadas: {paginas} (incluye {especiales} lecciones especiales)")
+    print(f"Páginas jugadas: {paginas} (incluye {especiales} lecciones especiales) · Diplomas: {diplomas}")
     print(f"Puntos: {puntos} · Personajes ganados: {', '.join(ganados)}")
     for f in fallas + errores:
         print("FALLA:", f)

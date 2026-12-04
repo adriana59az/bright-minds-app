@@ -224,6 +224,8 @@ function init() {
   /* ---------- islas ---------- */
   const world = new THREE.Group(); scene.add(world);
   let isles = [], pads = [], briObj = null, nowPad = null, focus = 0, flags = [];
+  // El muñequito se para en la última base que resolvió (standPad); al resolver otra, salta hasta ella.
+  let standPad = null, standId = null, hop = null, lastStand = null;
   const labelsEl = host.querySelector('.w3d-labels');
 
   function stopLayout(n) {
@@ -273,9 +275,10 @@ function init() {
       tube.scale.y = 0.18; tube.position.y = TOP * 0.82 + 0.05; g.add(tube);
     }
     let nowFound = isles.some(x => x.userData.hasNow);
+    const il = typeof window.isleLocked === 'function' ? window.isleLocked(state.grade, i) : 0; // isla cerrada hasta terminar la anterior
     stops.forEach((p, j) => {
-      const done = !!state.done[p.id], trial = typeof pageTrialLocked === 'function' && pageTrialLocked(p), locked = !!(p.locked || !p.ex || trial);
-      let kind = p.special && !trial ? (done ? 'specialDone' : 'special') : done ? 'done' : locked ? 'locked' : 'open';
+      const done = !!state.done[p.id], trial = typeof pageTrialLocked === 'function' && pageTrialLocked(p), locked = !!(p.locked || !p.ex || trial || il);
+      let kind = p.special && !trial && !il ? (done ? 'specialDone' : 'special') : done ? 'done' : locked ? 'locked' : 'open';
       if (kind === 'open' && !nowFound) { kind = 'now'; nowFound = true; g.userData.hasNow = true; }
       const label = { done: '✓', locked: '🔒', now: '▶', open: String(j + 1), special: '★', specialDone: '★' }[kind];
       const colors = { done: C.sun, now: C.coral, open: C.white, locked: 0xD9DEE8, special: 0xFFE7A0, specialDone: C.sun };
@@ -287,11 +290,12 @@ function init() {
       const face = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 1.4), new THREE.MeshStandardMaterial({ map: padTexture(kind, label), transparent: true, roughness: 0.7 }));
       face.rotation.x = -Math.PI / 2; face.position.y = 0.545; face.receiveShadow = true; pad.add(face);
       pad.position.copy(pts[j]);
-      pad.userData = { page: p, locked, trial, kind, title: p.special ? '★ Especial +30' : p.t, j };
+      pad.userData = { page: p, locked, trial, il, kind, title: p.special ? '★ Especial +30' : p.t, j };
       top.userData.pad = pad; base.userData.pad = pad;
       pads.push(top, base);
       g.add(pad);
       if (kind === 'now') nowPad = pad;
+      if (p.id === standId) standPad = pad;
     });
     g.userData.pts = pts;
     return g;
@@ -299,11 +303,12 @@ function init() {
 
   function clearWorld() {
     world.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) [].concat(o.material).forEach(m => m.dispose()); });
-    world.clear(); isles = []; pads = []; flags = []; nowPad = null; labelsEl.innerHTML = '';
+    world.clear(); isles = []; pads = []; flags = []; nowPad = null; standPad = null; labelsEl.innerHTML = '';
   }
 
   function rebuild() {
     clearWorld();
+    standId = typeof window.standPageId === 'function' ? window.standPageId(state.grade) : null;
     const units = G[state.grade].units;
     units.forEach((u, i) => { const g = buildIsland(u, i); isles.push(g); world.add(g); });
     const me = typeof window.myAvatar === 'function' ? window.myAvatar() : null;
@@ -311,6 +316,27 @@ function init() {
     const nowIsle = isles.findIndex(g => g.userData.hasNow);
     if (rebuild.grade !== state.grade) { focus = nowIsle >= 0 ? nowIsle : 0; rebuild.grade = state.grade; jump(); }
     placeLabels(); updateNav();
+    planHop();
+  }
+
+  /* Salto del muñequito: si resolvió una base nueva, brinca desde donde estaba, pasando por las bases de en medio */
+  function planHop() {
+    const at = standPad || nowPad; hop = null;
+    if (!at) { lastStand = null; return; }
+    world.updateMatrixWorld(true);
+    const key = state.kid + '|' + state.grade, id = standPad ? standId : null;
+    const here = { key, id, isle: isles.indexOf(at.parent), j: at.userData.j, pos: at.getWorldPosition(new THREE.Vector3()) };
+    const before = lastStand; lastStand = here;
+    if (!before || before.key !== key || before.id === id || still) return;
+    let path = [before.pos.clone()];
+    if (before.isle === here.isle && here.j > before.j + 1) { // pasa por cada base de en medio
+      const g = isles[here.isle], pts = g.userData.pts;
+      for (let j = before.j + 1; j < here.j; j++) path.push(pts[j].clone().add(g.position));
+    }
+    path.push(here.pos.clone());
+    if (path.length > 6) path = [path[0], ...path.slice(-5)];
+    hop = { path, t0: performance.now() + 450, seg: 520 };
+    if (here.isle !== focus) goTo(here.isle);
   }
 
   /* ---------- etiquetas HTML ---------- */
@@ -330,12 +356,22 @@ function init() {
   function updateLabels() {
     const w = renderer.domElement.clientWidth, h = renderer.domElement.clientHeight;
     const compact = w < 600; // en celular solo se ve el nombre del nivel que sigue, para que no se encimen
+    // Si una etiqueta (HTML, siempre encima del 3D) tapa al muñequito, se hace transparente para que se vea dónde está parado
+    let mono = null;
+    if (briObj && briObj.visible) {
+      const f = briObj.position.clone().project(camera), hd = briObj.position.clone().setY(briObj.position.y + 2.3).project(camera);
+      mono = { x: (f.x * 0.5 + 0.5) * w, y0: (-hd.y * 0.5 + 0.5) * h, y1: (-f.y * 0.5 + 0.5) * h + 6 };
+    }
     labelEls.forEach(([o, d]) => {
       if (compact && o.userData.kind !== 'now') { d.style.display = 'none'; return; }
       o.getWorldPosition(v); v.y += 0.05; v.z += 1.05; v.project(camera);
       const vis = v.z < 1 && Math.abs(v.x) < 1.1 && Math.abs(v.y) < 1.1;
       d.style.display = vis ? '' : 'none';
-      if (vis) d.style.transform = `translate(-50%,0) translate(${(v.x * 0.5 + 0.5) * w}px,${(-v.y * 0.5 + 0.5) * h}px)`;
+      if (vis) {
+        const x = (v.x * 0.5 + 0.5) * w, y = (-v.y * 0.5 + 0.5) * h;
+        d.style.transform = `translate(-50%,0) translate(${x}px,${y}px)`;
+        d.classList.toggle('behind', !!mono && Math.abs(x - mono.x) < 50 && y + 18 > mono.y0 && y < mono.y1);
+      }
     });
   }
 
@@ -390,7 +426,7 @@ function init() {
   renderer.domElement.addEventListener('pointerup', e => {
     if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 8) return;
     const pad = pick(e); if (!pad) return;
-    if (pad.userData.locked) { if (typeof sfx === 'function') sfx('bad'); if (pad.userData.trial && typeof trialGate === 'function') trialGate(); return; }
+    if (pad.userData.locked) { if (typeof sfx === 'function') sfx('bad'); if (pad.userData.trial && typeof trialGate === 'function') trialGate(); else if (pad.userData.il && window.isleLockToast) window.isleLockToast(pad.userData.il); return; }
     if (typeof sfx === 'function') sfx('tap');
     openLesson(pad.userData.page);
   });
@@ -417,12 +453,19 @@ function init() {
       if (k === 1) fly = null;
     }
     sunLight.position.set(controls.target.x + 9, 16, 8); sunLight.target.position.copy(controls.target);
-    if (briObj && nowPad) {
-      nowPad.getWorldPosition(v);
-      briObj.position.set(v.x, v.y + 0.55 + (still ? 0 : Math.abs(Math.sin(t * 3.2)) * 0.55), v.z);
+    const at = standPad || nowPad;
+    if (briObj && hop) {
+      const k = Math.max(0, (performance.now() - hop.t0) / hop.seg), n = hop.path.length - 1, i = Math.min(n - 1, Math.floor(k)), f = Math.min(1, k - i);
+      const a = hop.path[i], b = hop.path[i + 1];
+      briObj.position.lerpVectors(a, b, f); briObj.position.y += 0.55 + Math.sin(f * Math.PI) * 1.6;
+      briObj.rotation.y = Math.atan2(b.x - a.x, b.z - a.z) * 0.6;
+      if (k >= n) { hop = null; if (typeof sfx === 'function') sfx('tap'); }
+    } else if (briObj && at) {
+      at.getWorldPosition(v);
+      briObj.position.set(v.x, v.y + 0.55 + (still ? 0 : Math.abs(Math.sin(t * 2.4)) * 0.18), v.z);
       briObj.rotation.y = still ? 0 : Math.sin(t * 1.6) * 0.3;
-      if (!still) nowPad.scale.setScalar(1 + Math.sin(t * 4) * 0.05);
     } else if (briObj) briObj.visible = false;
+    if (nowPad && !still) nowPad.scale.setScalar(1 + Math.sin(t * 4) * 0.05);
     pads.forEach(m => { const p = m.userData.pad; if (p !== nowPad) p.scale.setScalar(p === hover && !p.userData.locked ? 1.08 : 1); });
     if (!still) flags.forEach((f, i) => { f.rotation.y = Math.sin(t * 3 + i) * 0.35; });
     controls.update();
@@ -507,7 +550,7 @@ function init() {
     const tmp = new THREE.Vector3();
     (function heroLoop(now) {
       requestAnimationFrame(heroLoop);
-      const dt = Math.min(0.1, ((now || performance.now()) - last) / 1000); last = now || performance.now();
+      const dt = Math.max(0, Math.min(0.1, ((now || performance.now()) - last) / 1000)); last = now || performance.now(); // nunca negativo: el primer cuadro puede traer una hora anterior
       if (!el.offsetParent) return;
       if (paused && !dirty) return;
       if (!paused) t += dt;
