@@ -537,6 +537,7 @@ body:not([data-view=home]) .roles{margin-left:auto;width:auto}
 .opt.gone{visibility:hidden}
 .glow{background:#FFF3C4!important;border-color:#E0A800!important;box-shadow:0 0 0 4px var(--sun)!important}
 .hint-pop{animation:hintpop .6s ease-in-out 2}
+.msg .spelled{display:block;margin-top:4px;font-family:"Baloo 2",sans-serif;font-size:22px;letter-spacing:2px}
 @keyframes hintpop{50%{transform:scale(1.08)}}
 .prompt .swatch{display:inline-block;vertical-align:middle;width:40px;height:40px;margin-right:10px}
 .chest.vocab{margin-bottom:24px;background:#E3F4E8}
@@ -797,7 +798,7 @@ body:not([data-view=home]) .roles{margin-left:auto;width:auto}
         </div>
       </div>
       <div class="grade-title"><h2 id="nb-title"></h2><span id="nb-level"></span><br><span class="guide" id="nb-guide"></span></div>
-      <div class="trial-bar" id="trial-bar" hidden><span class="tag">Prueba gratis</span><span>Juega los primeros 3 ejercicios de la Isla 1</span><button class="link-btn" id="trial-more">¿Cómo abro todo?</button></div>
+      <div class="trial-bar" id="trial-bar" hidden><span class="tag">Prueba gratis</span><span>Juega gratis las 3 primeras lecciones de la Isla 1</span><button class="link-btn" id="trial-more">¿Cómo abro todo?</button></div>
       <div class="w3d" id="world3d" tabindex="0" hidden aria-label="Mapa 3D de islas. Usa las flechas para cambiar de isla.">
         <div class="w3d-stage"></div>
         <div class="w3d-labels" aria-hidden="true"></div>
@@ -3924,21 +3925,57 @@ const G={
 };
 
 /* ---------------- Estado ---------------- */
-let state={grade:1,done:{}};
+let state={};
 try{const s=JSON.parse(localStorage.getItem("bmh-demo")||"null");if(s)state=s;}catch(e){}
 const save=()=>{try{localStorage.setItem("bmh-demo",JSON.stringify(state))}catch(e){}};
+/* ---------------- Avance por niño ----------------
+   Cada perfil guarda lo suyo en state.prog[nombre]: estampas (done), palabras (words), grado y si ya jugó la prueba.
+   state.done, state.words, state.grade y state.trialPlayed siempre apuntan al niño que está jugando (state.kid),
+   así que al cambiar de niño cambia todo su avance y no se mezcla con el de sus hermanos.
+   Cuando la app tenga servidor, state.prog es lo que se guarda por niño en la base de datos. */
+const KID_KEYS=["done","words","grade","trialPlayed"];
+function kidProg(name){
+  if(!state.prog||typeof state.prog!=="object")state.prog={};
+  const n=name||state.kid||"Sofía R.";
+  return state.prog[n]=state.prog[n]||{done:{},words:{}};}
+function forgetKid(n){ // empieza en ceros (por si en este dispositivo ya hubo alguien con ese nombre)
+  if(state.prog)delete state.prog[n];if(state.avatars)delete state.avatars[n];if(state.nudge)delete state.nudge[n];
+  if(state.log)state.log=state.log.filter(e=>e.kid!==n);}
+function moveKid(a,b){ // pasa todo el avance de un perfil a otro nombre
+  if(a===b)return;forgetKid(b);
+  if(state.prog&&state.prog[a]){state.prog[b]=state.prog[a];delete state.prog[a];}
+  if(state.avatars&&state.avatars[a]){state.avatars[b]=state.avatars[a];delete state.avatars[a];}
+  (state.log||[]).forEach(e=>{if(e.kid===a)e.kid=b;});
+  if(state.kid===a)state.kid=b;}
+function kidGrade(name){ // si el niño nunca eligió grado, abre en el de su grupo
+  const n=name||state.kid,f=state.family,k=f&&f.kids.find(x=>x.name===n);
+  return (k&&parseInt(k.group))||1;}
+(function(){
+  // Antes todo se guardaba junto: se reparte por niño con el registro de páginas (state.log).
+  const old={};KID_KEYS.forEach(k=>{if(Object.prototype.hasOwnProperty.call(state,k)){old[k]=state[k];delete state[k];}});
+  if(old.done&&Object.keys(old.done).length){
+    const owner={};(state.log||[]).forEach(e=>{if(e&&e.kid&&e.id)(owner[e.id]=owner[e.id]||new Set()).add(e.kid);});
+    for(const id in old.done){if(!old.done[id])continue;
+      const who=owner[id]?[...owner[id]]:[state.kid||"Sofía R."];who.forEach(n=>{kidProg(n).done[id]=true;});}}
+  if(old.words)Object.assign(kidProg().words,old.words);
+  if(old.grade&&!kidProg().grade)kidProg().grade=old.grade;
+  if(old.trialPlayed)kidProg().trialPlayed=true;
+  KID_KEYS.forEach(k=>Object.defineProperty(state,k,{enumerable:false,configurable:true, // no se duplica al guardar
+    get(){const p=kidProg();if(k==="grade")return p.grade||kidGrade();if((k==="done"||k==="words")&&!p[k])p[k]={};return p[k];},
+    set(v){kidProg()[k]=v;}}));
+})();
 /* ---------------- Prueba gratis ----------------
-   El código de prueba es público (se comparte con la liga). Con él solo se juegan los
-   primeros TRIAL.ex ejercicios de la primera página de la Isla 1 de 1.º; lo demás muestra
+   El código de prueba es público (se comparte con la liga). Con él se juegan completas
+   las primeras 3 lecciones de la Isla 1 de 1.º (TRIAL.pages); lo demás muestra
    el aviso para contratar. Los códigos que genera la maestra y el modo administrador abren todo.
    OJO: por ahora se revisa solo en el navegador (no hay servidor). */
-const TRIAL={code:"BM3A-K7P2",grade:1,page:"g1u1p1",ex:3};
+const TRIAL={code:"BM3A-K7P2",grade:1,pages:["g1u1p1","g1u1p2","g1u1p3"]};
 // Quien activó la demo antes de este cambio tiene a "Sofía R." con el código de prueba: pasa a prueba.
 if(state.family)state.family.kids.forEach(k=>{if(!("trial" in k)&&k.name==="Sofía R."&&k.group==="3.º A")k.trial=true;});
 function curKid(){const f=state.family;return f&&f.kids.find(k=>k.name===state.kid)||null;}
 function trialOn(){try{if(adminOn)return false;}catch(e){} // el admin ve todo
   const k=curKid();return !!(k&&k.trial);}
-function pageTrialLocked(p){return trialOn()&&p.id!==TRIAL.page;}
+function pageTrialLocked(p){return trialOn()&&!TRIAL.pages.includes(p.id);}
 const $=s=>document.querySelector(s);
 const el=(tag,attrs={},html="")=>{const e=document.createElement(tag);for(const k in attrs){if(k==="on")for(const ev in attrs.on)e.addEventListener(ev,attrs.on[ev]);else e.setAttribute(k,attrs[k]);}if(html)e.innerHTML=html;return e;};
 const SK={L:"Listening",S:"Speaking",R:"Reading",W:"Writing"};
@@ -4067,7 +4104,8 @@ function confetti(){
 }
 
 /* ---------------- Reproductor ---------------- */
-let L=null,idx=0,ans=null,checked=false,lastFocus=null;
+let L=null,idx=0,ans=null,checked=false,lastFocus=null,tries=0; // tries: fallos seguidos en el ejercicio
+const HINT_AFTER=3; // a los 3 fallos seguidos aparece la pista
 /* Voz en inglés (la del navegador). En celular fallaba por cuatro cosas:
    1) Chrome en Android se "traga" lo que se pide justo después de cancel().
    2) iPhone y varios Android solo dejan hablar si la primera vez sale de un toque.
@@ -4119,7 +4157,7 @@ function speak(t){
 }
 let runT0=0,runBad=0,runSaid="";
 function openLesson(p){
-  if(trialOn()){if(p.id!==TRIAL.page)return trialGate();p={...p,ex:p.ex.slice(0,TRIAL.ex),trialCut:true};}
+  if(pageTrialLocked(p))return trialGate();
   L=p;idx=0;runT0=Date.now();runBad=0;runSaid="";lastFocus=document.activeElement;$("#player").classList.add("on");renderEx();$("#p-close").focus();}
 function closeLesson(){$("#player").classList.remove("on");clearTimeout(sayTimer);try{speechSynthesis.cancel()}catch(e){};L=null;renderKid();if(lastFocus)lastFocus.focus();}
 $("#p-close").addEventListener("click",closeLesson);
@@ -4128,7 +4166,7 @@ const KIND={listen:"Listening",choose:"Reading",match:"Reading",order:"Writing",
 
 function setReady(v){$("#p-check").disabled=!v;}
 function renderEx(){
-  const ex=L.ex[idx];ans=null;checked=false;
+  const ex=L.ex[idx];ans=null;checked=false;tries=0;
   $("#p-bar").style.width=(idx/L.ex.length*100)+"%";
   $("#p-msg").textContent="";$("#p-msg").className="msg";
   $("#p-check").textContent="Revisar";setReady(false);$("#p-foot").style.display="flex";
@@ -4172,9 +4210,10 @@ function renderEx(){
       x.addEventListener("click",()=>{if(x.classList.contains("ok"))return;a.querySelectorAll(".opt").forEach(o=>o.setAttribute("aria-pressed",o===x));selA=x;});a.append(x);});
     rights.forEach(([l,r])=>{const y=el("button",{class:"opt"},r);
       y.addEventListener("click",()=>{if(!selA||y.classList.contains("ok"))return;
-        if(selA.dataset.k===l){sfx("ok");selA.classList.add("ok");y.classList.add("ok");selA.setAttribute("aria-pressed",false);selA=null;found++;speak(r);
+        if(selA.dataset.k===l){sfx("ok");selA.classList.add("ok");y.classList.add("ok");selA.setAttribute("aria-pressed",false);selA=null;found++;tries=0;
+          const en=isEnglish(r)?r:isEnglish(l)?l:"";if(en)sayAnswer(en);
           if(found===ex.pairs.length){ans="ok";checked=true;$("#p-msg").textContent="¡Todas unidas!";$("#p-msg").className="msg ok";$("#p-check").textContent="Continuar";setReady(true);}}
-        else{sfx("bad");y.classList.add("bad");setTimeout(()=>y.classList.remove("bad"),500);}});b.append(y);});
+        else{sfx("bad");y.classList.add("bad");setTimeout(()=>y.classList.remove("bad"),500);missed();}});b.append(y);});
     pairs.append(a,b);wrap.append(pairs);
   }
   if(ex.type==="speak"){
@@ -4213,7 +4252,14 @@ $("#p-check").addEventListener("click",()=>{
   else if(ex.type==="choose"||ex.type==="listen")ok=ans===ex.a; // la opción elegida trae su clave exacta (algunas son solo dibujos)
   else ok=norm(ans)===norm(ex.a);
   if(ex.type==="speak"&&!ok)ok=true; // en la demo se acepta el intento de habla
-  if(!ok)runBad++;
+  if(!ok){ // no se revela la respuesta: lo vuelve a intentar, y a los 3 fallos seguidos recibe una pista
+    if(!tries)runBad++; // el ejercicio cuenta como fallado una sola vez
+    sfx("bad");
+    document.querySelectorAll("#p-body .opts .opt[aria-pressed=true]").forEach(b=>{b.classList.add("bad");b.setAttribute("aria-pressed","false");setTimeout(()=>b.classList.remove("bad"),700);});
+    if(ex.type==="listen"||ex.type==="choose"){ans=null;setReady(false);}
+    missed(ex.type==="order"||ex.type==="spell"?"Revisa el orden y vuelve a intentarlo.":"Inténtalo otra vez.");
+    return;
+  }
   if(ex.type==="speak")runSaid=ex.phrase;
   checked=true;sfx(ok?"ok":"bad");
   document.querySelectorAll("#p-body .opt").forEach(b=>{if(b.dataset.k===ex.a)b.classList.add("ok");else if(b.getAttribute("aria-pressed")==="true")b.classList.add("bad");});
@@ -4222,7 +4268,6 @@ $("#p-check").addEventListener("click",()=>{
   $("#p-check").textContent="Continuar";
 });
 function finish(){
-  if(L.trialCut)return trialFinish();
   const before=wonKeys(),first=!state.done[L.id];
   state.done[L.id]=true;
   // Registro para el tablero de papás: quién, cuándo, aciertos y minutos (entre 1 y 30)
@@ -4230,29 +4275,19 @@ function finish(){
   save();sfx("win");confetti();
   const fresh=allChars().filter(c=>c.won&&!before.includes(c.key));
   const pts=first?(L.special?PTS_SPECIAL:PTS_PAGE):0;
+  const trialAll=trialOn()&&TRIAL.pages.every(id=>state.done[id]); // acabó la prueba gratis
   $("#p-bar").style.width="100%";$("#p-foot").style.display="none";
   $("#p-body").innerHTML=`<div class="done"><svg class="prize" viewBox="0 0 60 60"><use href="#${L.sticker}"/></svg>
     <h2>${L.special?"¡Lección especial completa!":"¡Ganaste una estampa!"}</h2>
     ${pts?`<div class="pts-won">+${pts} puntos${L.special?" extra":""}</div>`:""}
     <p>Terminaste <b>${L.t}</b>.${L.special?"":" Ya está en tu cofre de estampas."}</p>
     ${fresh.map(c=>`<div class="won-new">${charSVG(c,72)}<div><b>¡Nuevo personaje: ${c.n}!</b><br>${c.kind==="guide"?`Es el guía de ${c.g}.º grado.`:"Es el amigo de esta isla."} Búscalo en Mis personajes.</div></div>`).join("")}
-    <button class="btn" id="back">Volver al mapa</button></div>`;
-  $("#back").addEventListener("click",closeLesson);$("#back").focus();
+    ${trialAll?`<p><b>¡Terminaste las ${TRIAL.pages.length} lecciones de la prueba gratis!</b> Hay muchas más islas esperándote.</p>`:""}
+    <div class="row-btns" style="justify-content:center"><button class="btn${trialAll?" alt":""}" id="back">Volver al mapa</button>${trialAll?`<button class="btn" id="tf-more">¿Cómo abro todo?</button>`:""}</div></div>`;
+  $("#back").addEventListener("click",closeLesson);
+  if(trialAll){$("#tf-more").addEventListener("click",()=>{closeLesson();trialGate();});$("#tf-more").focus();}else $("#back").focus();
 }
 
-/* Fin de la prueba: no da estampa ni puntos (la página completa es del Plan Familia) */
-function trialFinish(){
-  state.trialPlayed=true;save();sfx("win");confetti();
-  $("#p-bar").style.width="100%";$("#p-foot").style.display="none";
-  $("#p-body").innerHTML=`<div class="done"><svg class="prize" viewBox="0 0 64 64"><use href="#bri"/></svg>
-    <h2>¡Muy bien, ${kidFirst()}!</h2>
-    <p>Terminaste tu prueba gratis de <b>${L.t}</b>.</p>
-    <p>Esta página tiene ${G[TRIAL.grade].units[0].pages[0].ex.length} ejercicios y hay muchas más islas esperándote.</p>
-    <div class="row-btns" style="justify-content:center"><button class="btn alt" id="back">Volver al mapa</button><button class="btn" id="tf-more">¿Cómo abro todo?</button></div></div>`;
-  $("#back").addEventListener("click",closeLesson);
-  $("#tf-more").addEventListener("click",()=>{closeLesson();trialGate();});
-  $("#tf-more").focus();
-}
 /* Aviso amable para contratar */
 let tgFocus=null;
 function trialGate(){
@@ -4260,7 +4295,7 @@ function trialGate(){
   const wa="https://wa.me/"+WHATS+"?text="+encodeURIComponent("Hola, probé Bright Minds en Casa y quiero inscribir a mi hijo");
   $("#tg-body").innerHTML=`<svg width="84" height="84" viewBox="0 0 64 64" aria-hidden="true"><use href="#bri"/></svg>
     <h2 id="tg-t">¡Esto se abre con el Plan Familia!</h2>
-    <p>En la prueba gratis se juegan los primeros ${TRIAL.ex} ejercicios de la Isla 1 de 1.º. Con el plan se abren los 6 grados, todas las islas, las estampas, las lecciones especiales y los juegos de palabras.</p>
+    <p>En la prueba gratis se juegan las primeras ${TRIAL.pages.length} lecciones de la Isla 1 de 1.º. Con el plan se abren los 6 grados, todas las islas, las estampas, las lecciones especiales y los juegos de palabras.</p>
     <p class="tg-price"><b>$${PRICE}</b> MXN al mes, IVA incluido · hasta 3 hijos</p>
     <p class="help">Para inscribirte, pide tu código a la maestra de Bright Minds.</p>
     <div class="row-btns"><a class="btn" href="${wa}" target="_blank" rel="noopener" style="text-decoration:none">Pedir informes por WhatsApp</a><button class="btn alt" id="tg-code">Ya tengo mi código</button></div>
@@ -5041,7 +5076,7 @@ function renderChoose(A){
 function renderCodeStep(A){
   const hasKids=state.family&&state.family.kids.length;
   A.innerHTML=`${backLink(hasKids?"kidlogin":"choose")}<h2>Escribe tu código</h2>
-   <p class="help">Es el código que te dio tu maestra. Pídele a tu mamá o papá que te ayude. ¿Solo quieres probar? Usa el código de prueba <b>${TRIAL.code}</b>: abre 3 ejercicios de 1.º.</p>
+   <p class="help">Es el código que te dio tu maestra. Pídele a tu mamá o papá que te ayude. ¿Solo quieres probar? Usa el código de prueba <b>${TRIAL.code}</b>: abre 3 lecciones de 1.º.</p>
    <div class="field"><label for="code-in">Código</label><input id="code-in" class="code" maxlength="10" autocomplete="off" placeholder="BM3A-XXXX"></div>
    <div class="err" id="code-err" aria-live="polite"></div>
    <button class="btn" id="code-go">Continuar</button>`;
@@ -5062,7 +5097,7 @@ function renderWizard(A){
   const w=wiz;
   if(w.step===1){
     const tr=!!w.kid.trial;
-    A.innerHTML=`${dots(1)}<h2>Tus datos</h2><p class="help">${tr?"Es la prueba gratis: tu hijo podrá jugar 3 ejercicios de 1.º. Crea tu cuenta de papá o mamá.":"Encontramos a tu hijo. Ahora crea tu cuenta de papá o mamá."}</p>${tr?`<div class="field"><label for="p-kid">Nombre de tu hijo (solo el primer nombre)</label><input id="p-kid" autocomplete="off" maxlength="20" value="${w.kidName||""}"></div>`:kidCard(w.kid)}
+    A.innerHTML=`${dots(1)}<h2>Tus datos</h2><p class="help">${tr?"Es la prueba gratis: tu hijo podrá jugar 3 lecciones completas de 1.º. Crea tu cuenta de papá o mamá.":"Encontramos a tu hijo. Ahora crea tu cuenta de papá o mamá."}</p>${tr?`<div class="field"><label for="p-kid">Nombre de tu hijo (solo el primer nombre)</label><input id="p-kid" autocomplete="off" maxlength="20" value="${w.kidName||""}"></div>`:kidCard(w.kid)}
       <div class="field"><label for="p-name">Tu nombre</label><input id="p-name" autocomplete="name" value="${w.parent.name||""}"></div>
       <div class="field"><label for="p-phone">WhatsApp (10 dígitos)</label><input id="p-phone" inputmode="numeric" maxlength="10" autocomplete="tel" value="${w.parent.phone||""}"></div>
       <div class="field"><label for="p-mail">Correo (opcional)</label><input id="p-mail" type="email" autocomplete="email" value="${w.parent.mail||""}"></div>
@@ -5074,6 +5109,11 @@ function renderWizard(A){
         w.kidName=kn;w.kid={name:kn,group:"1.º · prueba",teacher:"Bright Minds",trial:true};}
       if(!n){$("#w-err").textContent="Escribe tu nombre.";return;}
       if(ph.length!==10){$("#w-err").textContent="El WhatsApp debe tener 10 dígitos. Ahí te llega el código para entrar y el reporte semanal.";return;}
+      const fam=state.family;
+      if(fam&&fam.parent.phone===ph){ // misma cuenta: se agrega otro hijo
+        const stay=fam.kids.filter(k=>!(k.trial&&!w.kid.trial&&firstName(k.name)===firstName(w.kid.name)));
+        if(stay.some(k=>k.name===w.kid.name)){$("#w-err").textContent=`Ya hay un niño llamado ${w.kid.name} en tu cuenta. Escribe otro nombre (por ejemplo, con la inicial del apellido).`;return;}
+        if(stay.length>=3){$("#w-err").textContent="Tu cuenta ya tiene 3 hijos, que es el máximo del Plan Familia.";return;}}
       w.parent={name:n,phone:ph,mail:$("#p-mail").value.trim()};w.step=2;renderAccess();});
     $(tr?"#p-kid":"#p-name").focus({preventScroll:true});
   }
@@ -5099,7 +5139,18 @@ function renderWizard(A){
     $("#w-clear").addEventListener("click",()=>{w.pin=[];renderAccess();});
     $("#w-done").addEventListener("click",()=>{
       if(!w.kid.trial)state.codes[w.code].used=true;
-      state.family={parent:w.parent,kids:[{name:w.kid.name,group:w.kid.group,teacher:w.kid.teacher,pin:w.pin,trial:!!w.kid.trial}]};
+      const nk={name:w.kid.name,group:w.kid.group,teacher:w.kid.teacher,pin:w.pin,trial:!!w.kid.trial},fam=state.family;
+      if(fam&&fam.parent.phone===w.parent.phone){
+        // Misma cuenta: el hijo nuevo se agrega y sus hermanos conservan todo su avance.
+        const tr=fam.kids.find(k=>k.trial&&!nk.trial&&firstName(k.name)===firstName(nk.name));
+        if(tr){fam.kids.splice(fam.kids.indexOf(tr),1);moveKid(tr.name,nk.name);} // lo que jugó en la prueba gratis se queda
+        else forgetKid(nk.name);
+        fam.kids.push(nk);fam.parent={...fam.parent,...w.parent};
+      }else{
+        // Otra cuenta en este dispositivo: lo de la cuenta anterior no se le muestra a la nueva.
+        state.prog={};state.avatars={};state.log=[];state.nudge={};
+        state.family={parent:w.parent,kids:[nk]};
+      }
       save();w.step=4;renderAccess();});
   }
   else{
@@ -5173,7 +5224,7 @@ $("#team-link").addEventListener("click",e=>{if(location.hash==="#admin"){e.prev
 /* Maestra: generar códigos */
 function renderCodes(){
   const ul=$("#codes-list");ul.innerHTML="";
-  Object.entries(state.codes).reverse().forEach(([c,k])=>ul.insertAdjacentHTML("beforeend",`<li><span><b style="font-family:'Baloo 2',sans-serif;letter-spacing:1px">${c}</b> · ${k.name} · ${k.group}</span><span class="tag ${k.used?"ok":""}">${k.trial?"Prueba pública: 3 ejercicios":k.used?"Activada":"Sin activar"}</span></li>`));
+  Object.entries(state.codes).reverse().forEach(([c,k])=>ul.insertAdjacentHTML("beforeend",`<li><span><b style="font-family:'Baloo 2',sans-serif;letter-spacing:1px">${c}</b> · ${k.name} · ${k.group}</span><span class="tag ${k.used?"ok":""}">${k.trial?"Prueba pública: 3 lecciones":k.used?"Activada":"Sin activar"}</span></li>`));
 }
 $("#gen-code").addEventListener("click",()=>{
   const n=$("#new-kid").value.trim();
@@ -5262,8 +5313,9 @@ function renderWords(){
     $("#vw-bar").style.width=(list.length?k/list.length*100:0)+"%";
     $("#vw-grade").textContent=`Palabras de ${state.grade}.º: ${k} de ${list.length}`;}
   if($("#pw-num")){
-    $("#pw-num").textContent=n;
-    const last=Object.entries(w).sort((a,b)=>b[1]-a[1]).slice(0,8).map(x=>x[0]);
+    const fk=state.family&&state.family.kids[pdKid],pw=fk?kidProg(fk.name).words||{}:w; // el hijo que mira papá o mamá
+    $("#pw-num").textContent=Object.keys(pw).length;
+    const last=Object.entries(pw).sort((a,b)=>b[1]-a[1]).slice(0,8).map(x=>x[0]);
     $("#pw-last").textContent=last.length?"Las más recientes: "+last.join(", "):"Todavía no aprende palabras en la app.";}
 }
 
@@ -5305,6 +5357,15 @@ function giveHint(){
   $("#p-msg").textContent="💡 "+note;$("#p-msg").className="msg";
 }
 $("#p-hint").addEventListener("click",giveHint);
+// Un fallo más: a la tercera seguida sale el botón de pista y una pista para que lo resuelva él mismo
+function missed(msg){
+  tries++;
+  if(tries>=HINT_AFTER){const h=$("#p-hint");clearTimeout(hintT);h.hidden=false;h.classList.remove("hint-pop");void h.offsetWidth;h.classList.add("hint-pop");
+    giveHint();$("#p-msg").textContent="¡No te rindas! "+$("#p-msg").textContent;return;}
+  if(!msg)return; // en "une" no se escribe nada en cada fallo
+  $("#p-msg").textContent="Casi. "+msg+(tries===HINT_AFTER-1?" Si no sale, te doy una pista.":"");
+  $("#p-msg").className="msg bad";
+}
 // Cada pregunta nueva arranca el reloj de la pista
 const renderExBase=renderEx;
 renderEx=function(){renderExBase();armHint();};
@@ -5312,17 +5373,41 @@ renderEx=function(){renderExBase();armHint();};
 $("#p-body").addEventListener("click",e=>{
   const c=e.target.closest(".chips:not(.answer) .chip");
   if(c&&L&&!checked&&L.ex[idx].type==="spell")speak(c.textContent.toUpperCase()+".");});
-// Al revisar: si acertó el deletreo, la voz lo deletrea completo y la palabra cuenta como aprendida
+/* ---- Al acertar: se oye la palabra deletreada y luego completa (D-O-G… DOG!) ----
+   En 1.º a 4.º pasa en todo ejercicio cuya respuesta es una palabra en inglés; si es una frase, se dice completa.
+   Las respuestas en español no se leen con la voz en inglés. */
+const SPELL_UPTO=4;
 let wasChecked=false;
 $("#p-foot").addEventListener("click",()=>{wasChecked=checked;},true);
+const ESP=new Set("el la los las un una unos unas del en es y con por para que se hay muy su sus al mi tu le les nos pero como cuando donde porque ella ellos".split(" "));
+const ENG=(()=>{const S=new Set(VOCAB_SET),add=t=>String(t||"").toLowerCase().replace(/[^a-z' ]/g," ").split(/\s+/).forEach(w=>{if(w)S.add(w);});
+  for(const g in G)G[g].units.forEach(u=>u.pages.forEach(p=>(p.ex||[]).forEach(e=>{add(e.say);add(e.phrase);add(e.word);add((e.words||[]).join(" "));})));
+  return S;})();
+function isEnglish(t){t=String(t||"");if(/[áéíóúñ¿¡]/i.test(t))return false;
+  const ws=t.toLowerCase().replace(/[^a-z' ]/g," ").split(/\s+/).filter(Boolean);
+  return ws.length>0&&ws.every(w=>!ESP.has(w))&&ws.some(w=>ENG.has(w))&&ws.every(w=>ENG.has(w)||w.length>2);}
+const lessonGrade=()=>{const m=L&&String(L.id).match(/^g(\d)/);return m?+m[1]:state.grade;};
+const oneWord=t=>/^[A-Za-z]{1,12}$/.test(String(t||"").replace(/[!?.,]+$/,""));
+const spellDash=w=>w.toUpperCase().replace(/[^A-Z]/g,"").split("").join("-");
+// Dice la respuesta: deletreada y completa si es una palabra (en 1.º a 4.º), o completa si es frase. Regresa el texto para la pantalla.
+function sayAnswer(t,forceSpell){
+  t=String(t||"").trim();if(!t||!isEnglish(t)&&!forceSpell)return "";
+  const w=t.replace(/[!?.,]+$/,"");
+  if(oneWord(w)&&(forceSpell||lessonGrade()<=SPELL_UPTO)){
+    setTimeout(()=>speak(w.length>1?spellText(w)+" "+w+"!":w.toUpperCase()+"."),400);
+    return w.length>1?`${spellDash(w)} · ${w.toUpperCase()}`:"";}
+  setTimeout(()=>speak(t),400);return "";
+}
 $("#p-check").addEventListener("click",()=>{
   if(!L||wasChecked||!checked)return;
   clearTimeout(hintT);$("#p-hint").hidden=true;
   const ex=L.ex[idx];if(!$("#p-msg").classList.contains("ok"))return;
-  if(ex.type==="spell"&&!/nombre/i.test(ex.q)){learnWord(ex.word);setTimeout(()=>speak(spellText(ex.word)+" "+ex.word+"!"),400);}
-  if((ex.type==="listen"||ex.type==="choose")&&VOCAB_SET.has(String(ex.a).toLowerCase()))learnWord(ex.a);
+  let shown="";
+  if(ex.type==="spell"){shown=sayAnswer(ex.word,true);if(!/nombre/i.test(ex.q))learnWord(ex.word);}
+  if(ex.type==="listen"||ex.type==="choose"){shown=sayAnswer(ex.a);if(VOCAB_SET.has(String(ex.a).toLowerCase()))learnWord(ex.a);}
+  if(ex.type==="order")sayAnswer(ex.a);
+  if(shown)$("#p-msg").insertAdjacentHTML("beforeend",`<span class="spelled">${shown}</span>`);
 });
-
 /* ---- Juegos de palabras ---- */
 let VG=null,vgFocus=null,vgLastPos=-1;
 function pickWords(n){

@@ -36,8 +36,30 @@ def contestar(pg, ex):
     pg.click("#p-check")
 
 
+def entrar(pg, quien, clave):
+    """Pantalla de "¿Quién va a practicar?": elige al niño y toca sus 3 dibujos."""
+    pg.locator(".who button", has_text=quien).click()
+    for d in clave:
+        pg.click(f'.pics button[data-p="{d}"]')
+    if pg.is_visible("#avmaker"):
+        pg.click("#av-done")
+
+
+def jugar_pagina(pg):
+    """Juega la página abierta con las respuestas correctas. Regresa cuántos ejercicios jugó."""
+    jugados = 0
+    for _ in range(40):
+        if pg.locator("#back").count():
+            break
+        contestar(pg, pg.evaluate("L.ex[idx]"))
+        pg.click("#p-check")
+        jugados += 1
+    return jugados
+
+
 def revisar_prueba(b, fallas):
-    """Con el código de prueba solo se juegan 3 ejercicios de la Isla 1 de 1.º."""
+    """Con el código de prueba se juegan completas las 3 primeras lecciones de la Isla 1 de 1.º,
+    y el avance de cada niño queda guardado aparte."""
     pg = b.new_page(viewport={"width": 1100, "height": 900})
     pg.goto(DEMO.as_uri())
     pg.evaluate("localStorage.clear()")
@@ -56,10 +78,7 @@ def revisar_prueba(b, fallas):
         pg.click(f'.pics button[data-p="{d}"]')
     pg.click("#w-done")
     pg.click("#w-kid")
-    for d in clave:
-        pg.click(f'.pics button[data-p="{d}"]')
-    if pg.is_visible("#avmaker"):
-        pg.click("#av-done")
+    entrar(pg, "Ana", clave)
     if not pg.is_visible("#trial-bar"):
         fallas.append("Prueba: no se ve el aviso de prueba gratis")
     # Otro grado: aviso para contratar
@@ -67,10 +86,10 @@ def revisar_prueba(b, fallas):
     if not pg.is_visible("#trial-gate") or pg.evaluate("state.grade") != 1:
         fallas.append("Prueba: se pudo cambiar de grado")
     pg.click("#tg-stay")
-    # Segunda página de la isla 1: bloqueada
-    pg.locator(".isle").nth(0).locator(".stop button").nth(1).click()
+    # Cuarta página de la isla 1: bloqueada
+    pg.locator(".isle").nth(0).locator(".stop button").nth(3).click()
     if not pg.is_visible("#trial-gate") or pg.is_visible("#player"):
-        fallas.append("Prueba: se abrió la página 2 de la isla 1")
+        fallas.append("Prueba: se abrió la página 4 de la isla 1")
     pg.click("#tg-stay")
     # Isla 2: bloqueada
     pg.locator(".isle").nth(1).locator(".stop button").nth(0).click()
@@ -82,29 +101,96 @@ def revisar_prueba(b, fallas):
     if not pg.is_visible("#trial-gate") or pg.is_visible("#vgame"):
         fallas.append("Prueba: se abrieron los juegos de palabras")
     pg.click("#tg-stay")
-    # Primera página: exactamente 3 ejercicios
-    pg.locator(".isle").nth(0).locator(".stop button").nth(0).click()
-    jugados = 0
-    for _ in range(20):
-        if pg.locator("#back").count():
-            break
-        contestar(pg, pg.evaluate("L.ex[idx]"))
-        pg.click("#p-check")
-        jugados += 1
-    if jugados != 3:
-        fallas.append(f"Prueba: se jugaron {jugados} ejercicios en vez de 3")
-    if pg.evaluate("Object.keys(state.done).length"):
-        fallas.append("Prueba: la página quedó como terminada")
+    # Las 3 primeras lecciones se juegan completas
+    for n, pid in enumerate(["g1u1p1", "g1u1p2", "g1u1p3"]):
+        pg.locator(".isle").nth(0).locator(".stop button").nth(n).click()
+        total = pg.evaluate("L.ex.length")
+        jugados = jugar_pagina(pg)
+        if jugados != total:
+            fallas.append(f"Prueba: en {pid} se jugaron {jugados} de {total} ejercicios")
+        if not pg.evaluate(f"!!state.done['{pid}']"):
+            fallas.append(f"Prueba: {pid} no quedó como terminada")
+        if n < 2:
+            pg.click("#back")
+    if not pg.locator("#tf-more").count():
+        fallas.append("Prueba: al terminar las 3 lecciones no aparece el botón para contratar")
     pg.click("#tf-more")
     if not pg.is_visible("#trial-gate"):
         fallas.append("Prueba: al terminar no aparece el aviso para contratar")
-    # Ya tengo mi código: con un código de la maestra se abre todo
+    # Ya tengo mi código: con un código de la maestra se abre todo y se agrega otro hijo
     pg.click("#tg-code")
     pg.fill("#code-in", "BM1A-Q4ZN")
     pg.click("#code-go")
     if not pg.is_visible("#p-name") or pg.is_visible("#p-kid"):
         fallas.append("Prueba: el código de la maestra no siguió el registro normal")
-    print("Prueba gratis revisada: 3 ejercicios y lo demás con aviso")
+    pg.fill("#p-name", "Prueba")
+    pg.fill("#p-phone", "5512345678")
+    pg.click("#w-next")
+    pg.check("#c1")
+    pg.click("#w-next")
+    clave2 = ["🐶", "🌙", "⭐"]
+    for d in clave2:
+        pg.click(f'.pics button[data-p="{d}"]')
+    pg.click("#w-done")
+    if pg.evaluate("state.family.kids.map(k => k.name).join()") != "Ana,Mateo G.":
+        fallas.append("Avance: al agregar un hijo se borró al primero: "
+                      + pg.evaluate("state.family.kids.map(k => k.name).join()"))
+    pg.click("#w-kid")
+    entrar(pg, "Mateo", clave2)
+    if pg.evaluate("Object.keys(state.done).length"):
+        fallas.append("Avance: Mateo empezó con las estampas de Ana")
+    pg.locator(".isle").nth(0).locator(".stop button").nth(3).click()  # Mateo sí puede la 4
+    jugar_pagina(pg)
+    pg.click("#back")
+    # Recargar la página (como cerrar y abrir el navegador) y volver a entrar como Ana
+    pg.reload()
+    pg.click("#ch-kid")
+    entrar(pg, "Ana", clave)
+    hechas = pg.evaluate("Object.keys(state.done).sort().join()")
+    if hechas != "g1u1p1,g1u1p2,g1u1p3":
+        fallas.append(f"Avance: Ana tiene {hechas or 'nada'} en vez de sus 3 lecciones")
+    hechas = pg.evaluate("Object.keys(state.prog['Mateo G.'].done).join()")
+    if hechas != "g1u1p4":
+        fallas.append(f"Avance: Mateo tiene {hechas or 'nada'} en vez de g1u1p4")
+    if pg.evaluate("'done' in JSON.parse(localStorage.getItem('bmh-demo'))"):
+        fallas.append("Avance: todavía se guarda un avance compartido entre hermanos")
+    print("Prueba gratis revisada: 3 lecciones completas, lo demás con aviso y el avance de cada niño aparte")
+    pg.close()
+
+
+def revisar_pistas(b, fallas):
+    """Si falla 3 veces seguidas, aparece la pista y sigue en el mismo ejercicio.
+    Al acertar una palabra en 1.º a 4.º se ve deletreada (D-O-G · DOG)."""
+    pg = b.new_page(viewport={"width": 1100, "height": 900})
+    pg.goto(DEMO.as_uri())
+    pg.evaluate("localStorage.clear()")
+    pg.reload()
+    pg.evaluate("show('kid')")
+    if pg.is_visible("#avmaker"):
+        pg.click("#av-done")
+    # Busca un ejercicio "listen" de 1.º con respuesta de una palabra
+    pid, n = pg.evaluate("""(() => { for (const u of G[1].units) for (const p of u.pages) { const i = (p.ex||[]).findIndex(e => e.type === 'listen' && /^[a-z]{3,}$/i.test(e.a) && e.opts.length > 2);
+          if (i >= 0) return [p.id, i]; } })()""")
+    pg.evaluate(f"(() => {{ const p = PAGE['{pid}'].p; openLesson(p); idx = {n}; renderEx(); }})()")
+    ex = pg.evaluate("L.ex[idx]")
+    malas = [o["k"] for o in ex["opts"] if o["k"] != ex["a"]]
+    for vez in range(3):
+        pg.locator("#p-body .opt:not(.gone)").evaluate_all(
+            "(els, a) => els.find(e => e.dataset.k === a).click()", malas[0])
+        pg.click("#p-check")
+        if pg.evaluate("idx") != n:
+            fallas.append("Pistas: al fallar pasó al siguiente ejercicio")
+            break
+    if not pg.is_visible("#p-hint") or "💡" not in pg.inner_text("#p-msg"):
+        fallas.append("Pistas: a los 3 fallos no apareció la pista")
+    if pg.locator("#p-body .opt.gone").count() != 1:
+        fallas.append("Pistas: la pista no quitó una respuesta mala")
+    contestar(pg, ex)
+    deletreo = ex["a"].upper()
+    texto = pg.inner_text("#p-msg")
+    if "-".join(deletreo) not in texto or deletreo not in texto:
+        fallas.append(f"Deletreo: al acertar no se ve {'-'.join(deletreo)} · {deletreo} ({texto!r})")
+    print(f"Pistas y deletreo revisados ({pid}: {ex['a']})")
     pg.close()
 
 
@@ -121,6 +207,7 @@ def main():
         # Entra como alumno desde la portada, igual que un niño nuevo:
         # Soy alumno -> código -> datos del papá -> privacidad -> clave de dibujos
         revisar_prueba(b, fallas)
+        revisar_pistas(b, fallas)
         # Código hecho por la maestra: abre todo
         pg.click("#ch-kid")
         pg.fill("#code-in", "BM1A-Q4ZN")
