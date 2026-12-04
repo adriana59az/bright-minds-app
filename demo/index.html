@@ -242,12 +242,16 @@ select{font:inherit;border:2px solid var(--ink);border-radius:10px;padding:8px 1
 body{overflow-x:clip}
 .hero{position:relative;isolation:isolate;margin-top:-28px;padding:36px 0 30px}
 .hero::before{content:"";position:absolute;inset:0 calc(50% - 50vw);background:linear-gradient(180deg,#BFE3FA 0%,#DDF0FC 65%,var(--soft) 100%);z-index:-1}
-.hero .home{grid-template-columns:1fr 1fr;align-items:center;padding-top:0}
+.hero .home{grid-template-columns:1fr 1fr;align-items:stretch;padding-top:0}
 .hero h1{font-size:50px;max-width:13ch}
 .hero .lead{margin:12px 0 20px}
 .hero .badges{margin-top:16px}
-.hero-art{position:relative}
-.hero-art .hero3d{max-width:none;height:380px;margin:0}
+.hero-art{position:relative;display:flex;flex-direction:column;justify-content:center}
+/* la isla llena toda la columna derecha, de arriba abajo */
+.hero-art .hero3d{max-width:none;flex:1;height:auto;min-height:420px;margin:0}
+.hero-pause{position:absolute;right:12px;top:12px;z-index:2;width:40px;height:40px;border-radius:50%;border:2.5px solid var(--ink);background:#fff;box-shadow:2px 2px 0 var(--ink);font-size:15px;line-height:1;cursor:pointer;display:grid;place-items:center;color:var(--ink)}
+.hero-pause[hidden]{display:none}
+.hero-pause:focus-visible{outline:3px solid #3E95D8;outline-offset:3px}
 .hero-art .hero-scene{max-width:none;margin:0}
 .bubble{position:absolute;background:#fff;border:2.5px solid var(--ink);border-radius:14px;padding:4px 12px;font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;box-shadow:3px 3px 0 var(--ink);font-size:16px}
 .bubble.b1{left:-14px;top:24px;transform:rotate(-6deg)}.bubble.b2{right:-10px;bottom:30px;transform:rotate(5deg);background:var(--sun)}
@@ -345,7 +349,7 @@ body:not([data-view=home]) .roles{margin-left:auto;width:auto}
   body[data-view=home] .sticky-cta.hide{transform:translateY(110%)}
   .sticky-cta{transition:transform .2s}
   .hero h1{font-size:34px}
-  .hero-art{order:4}.hero-art .hero3d{height:240px}
+  .hero-art{order:4}.hero-art .hero3d{flex:none;height:300px;min-height:0}
   .bubble{font-size:13px}.bubble.b1{left:-4px}.bubble.b2{right:-4px}
   .trust-band{justify-content:flex-start;gap:8px 18px;font-size:13px}
   .phones{grid-template-columns:repeat(3,72%);overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 12px;margin:0 -16px;padding-left:16px}
@@ -687,6 +691,7 @@ body:not([data-view=home]) .roles{margin-left:auto;width:auto}
           <path d="M40 40a10 10 0 0 1 6-18 15 15 0 0 1 28-2 11 11 0 0 1 18 20z" fill="#fff"/>
           <g class="hb"><svg x="44" y="62" width="52" height="52" viewBox="0 0 64 64"><use href="#bri"/></svg></g>
         </svg>
+          <button class="hero-pause" id="hero-pause" type="button" hidden aria-label="Pausar animación" aria-pressed="false">❚❚</button>
           <span class="bubble b1">Hello!</span><span class="bubble b2">I like pizza!</span>
         </div>
       </div>

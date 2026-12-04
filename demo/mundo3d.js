@@ -472,27 +472,62 @@ function init() {
     });
     const b2 = bri(); b2.scale.setScalar(1.1); isle.add(b2);
     isle.add(cloud(-3.5, 6, -3, 0.9), cloud(4, 6.8, -1, 0.7));
+    // nubes extra para llenar el recuadro alto (sin sombra, para no ensuciar el piso)
+    [cloud(1, 7.4, -6.5, 0.7), cloud(-6, 3.5, 4, 0.6), cloud(6.5, 3, 4.5, 0.55)].forEach(c => { c.traverse(o => { o.castShadow = false; }); isle.add(c); });
 
-    cam.position.set(0, 9.5, 15.5); cam.lookAt(0, 1.2, 0);
-    function size() { const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return; r2.setSize(w, h, false); cam.aspect = w / h;
-      const half = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)) * cam.aspect, d = Math.max(24, 8.4 / half);
-      cam.position.copy(new THREE.Vector3(0, 9, 15.5).setLength(d)); cam.lookAt(0, 2.2, 0); cam.updateProjectionMatrix(); }
+    // La cámara se acomoda al tamaño del recuadro: la isla llena el ancho y,
+    // si el recuadro es alto (columna derecha), se ve un poco más desde arriba.
+    let dirty = true;
+    function size() {
+      const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return;
+      r2.setSize(w, h, false); cam.aspect = w / h;
+      const tanV = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)), half = tanV * cam.aspect;
+      const tall = THREE.MathUtils.clamp((1.3 - cam.aspect) / 0.6, 0, 1);
+      const d = Math.max((7.9 - tall * 0.9) / half, 7.4 / tanV);
+      cam.position.copy(new THREE.Vector3(0, 9 + tall * 8, 15.5 - tall * 5).setLength(d));
+      cam.lookAt(0, 2.2 - tall * 0.4, 0); cam.updateProjectionMatrix(); dirty = true;
+    }
     new ResizeObserver(size).observe(el); size();
 
-    // Bri va de base en base: brinca, espera y sigue
-    const ck = new THREE.Clock(), tmp = new THREE.Vector3();
-    (function heroLoop() {
+    // Bri va de base en base: brinca, espera y sigue.
+    // Con "reducir movimiento" del sistema, se mueve suave: la isla se mece
+    // despacio y Bri flota en su base, sin brincos. El botón pausa todo.
+    let paused = false, t = 0, last = performance.now();
+    const pauseBtn = document.getElementById('hero-pause');
+    if (pauseBtn) {
+      pauseBtn.hidden = false;
+      pauseBtn.addEventListener('click', () => {
+        paused = !paused;
+        pauseBtn.textContent = paused ? '▶' : '❚❚';
+        pauseBtn.setAttribute('aria-label', paused ? 'Reanudar animación' : 'Pausar animación');
+        pauseBtn.setAttribute('aria-pressed', String(paused));
+        dirty = true;
+      });
+    }
+    const tmp = new THREE.Vector3();
+    (function heroLoop(now) {
       requestAnimationFrame(heroLoop);
+      const dt = Math.min(0.1, ((now || performance.now()) - last) / 1000); last = now || performance.now();
       if (!el.offsetParent) return;
-      const t = ck.getElapsedTime();
-      if (!still) isle.rotation.y = Math.sin(t * 0.25) * 0.45;
-      const seg = still ? 1 : (t / 1.4) % 3, i = Math.floor(seg), k = seg - i;
-      const a = hp[i], b = hp[(i + 1) % 3];
-      const move = Math.min(1, Math.max(0, (k - 0.55) / 0.45));
-      tmp.lerpVectors(a, b, move);
-      b2.position.set(tmp.x, tmp.y + 0.55 + Math.sin(move * Math.PI) * 1.4 + (move === 0 && !still ? Math.abs(Math.sin(t * 6)) * 0.12 : 0), tmp.z);
-      heroPads.forEach((p, j) => p.scale.setScalar(j === i && move === 0 && !still ? 1 + Math.sin(t * 5) * 0.05 : 1));
-      if (!still) sch.userData.flag.rotation.y = Math.sin(t * 3) * 0.35;
+      if (paused && !dirty) return;
+      if (!paused) t += dt;
+      dirty = false;
+      if (still) {
+        isle.rotation.y = Math.sin(t * 0.15) * 0.22;
+        tmp.copy(hp[1]);
+        b2.position.set(tmp.x, tmp.y + 0.6 + (Math.sin(t * 1.4) + 1) * 0.08, tmp.z);
+        b2.rotation.y = Math.sin(t * 0.7) * 0.15;
+        sch.userData.flag.rotation.y = Math.sin(t * 1.2) * 0.2;
+      } else {
+        isle.rotation.y = Math.sin(t * 0.25) * 0.45;
+        const seg = (t / 1.4) % 3, i = Math.floor(seg), k = seg - i;
+        const a = hp[i], b = hp[(i + 1) % 3];
+        const move = Math.min(1, Math.max(0, (k - 0.55) / 0.45));
+        tmp.lerpVectors(a, b, move);
+        b2.position.set(tmp.x, tmp.y + 0.55 + Math.sin(move * Math.PI) * 1.4 + (move === 0 ? Math.abs(Math.sin(t * 6)) * 0.12 : 0), tmp.z);
+        heroPads.forEach((p, j) => p.scale.setScalar(j === i && move === 0 ? 1 + Math.sin(t * 5) * 0.05 : 1));
+        sch.userData.flag.rotation.y = Math.sin(t * 3) * 0.35;
+      }
       r2.render(sc, cam);
     })();
     el.dataset.ready = '1';
