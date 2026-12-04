@@ -152,6 +152,10 @@ def revisar_prueba(b, fallas):
     pg.locator(".isle").nth(1).locator(".stop button").nth(0).click()
     if pg.is_visible("#player") or "Isla 1" not in pg.text_content("#toast"):
         fallas.append("Islas: la isla 2 se abrió sin terminar la isla 1")
+    # Mateo se saltó las 3 primeras: el aviso y las flechas le dicen cuáles le faltan
+    if not pg.is_visible("#isle-miss") or "Good morning!" not in pg.inner_text("#isle-miss") \
+            or pg.locator(".isle").nth(0).locator(".stop.missing").count() != 3:
+        fallas.append("Islas: no se señalan las bases que Mateo se saltó")
     # Las actividades dicen el nombre del niño que entró, no "Sofi"
     pid = pg.evaluate("""Object.keys(PAGE).find(id => JSON.stringify(PAGE[id].p).includes('{name}'))""")
     pg.evaluate(f"openLesson(PAGE['{pid}'].p)")
