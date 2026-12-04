@@ -521,6 +521,43 @@ body:not([data-view=home]) .roles{margin-left:auto;width:auto}
 .won-new>div{flex:1;min-width:180px}
 @media (max-width:760px){.av-head{padding:14px 14px 4px;gap:12px;align-items:flex-start}.av-row{padding:8px 14px 0}.av-tabs{padding:8px 10px 0;gap:4px}.av-tabs button{padding:4px 6px;font-size:13.5px;border-width:2px}.av-prev{width:96px;height:130px;border-radius:18px}.av-prev svg{width:72px;height:116px}.av-head h2{font-size:21px}.av-say{font-size:13px}
   .hello .me{width:58px;height:58px}.hello .me svg.mono{width:50px;height:50px}.char{width:70px}}
+/* ---------- Pistas, deletreo y juegos de vocabulario ---------- */
+.hint-btn{background:var(--sun)!important;color:var(--ink)!important;box-shadow:3px 3px 0 var(--ink);padding:10px 16px}
+.hint-btn[hidden]{display:none}
+.opt.gone{visibility:hidden}
+.glow{background:#FFF3C4!important;border-color:#E0A800!important;box-shadow:0 0 0 4px var(--sun)!important}
+.hint-pop{animation:hintpop .6s ease-in-out 2}
+@keyframes hintpop{50%{transform:scale(1.08)}}
+.prompt .swatch{display:inline-block;vertical-align:middle;width:40px;height:40px;margin-right:10px}
+.chest.vocab{margin-bottom:24px;background:#E3F4E8}
+.vocab .vw-meter{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.vocab .vw-num{font-family:"Baloo 2",system-ui,sans-serif;font-size:44px;font-weight:800;line-height:1;background:#fff;border:3px solid var(--ink);border-radius:16px;padding:4px 14px;box-shadow:3px 3px 0 var(--ink)}
+.vocab .vw-meter p{margin:0;font-weight:700;flex:1;min-width:180px}
+.vocab .vw-meter small{display:block;color:var(--muted);font-weight:700}
+.vocab .vw-bar{display:block;height:14px;border:2px solid var(--ink);border-radius:999px;background:#fff;overflow:hidden;margin-top:6px}
+.vocab .vw-bar i{display:block;height:100%;background:var(--grass);width:0}
+.vw-games{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.vw-game{border:3px solid var(--ink);background:#fff;border-radius:16px;padding:12px 14px;text-align:left;display:flex;flex-direction:column;gap:2px;box-shadow:3px 3px 0 var(--ink);font-size:16px}
+.vw-game .ic{font-size:30px;line-height:1}
+.vw-game b{font-family:"Baloo 2",system-ui,sans-serif;font-size:19px}
+.vw-game small{color:var(--muted);font-weight:600}
+.vw-game:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.vg-score{font-weight:800;white-space:nowrap}
+.memo{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.memo button{aspect-ratio:1/1;border:2px solid var(--ink);border-radius:14px;background:var(--sky);color:#fff;font-size:34px;font-weight:800;display:grid;place-items:center;box-shadow:3px 3px 0 var(--ink);padding:4px;min-height:64px}
+.memo button.up{background:#fff;color:var(--ink)}
+.memo button.ok{background:#DDF3E6;border-color:var(--grass);color:var(--ink)}
+.memo button .w{font-family:"Baloo 2",system-ui,sans-serif;font-size:20px;word-break:break-word;line-height:1.1}
+.memo button .swatch{width:46px;height:46px}
+.vg-letters{font-family:"Baloo 2",system-ui,sans-serif;font-size:40px;font-weight:800;letter-spacing:10px;text-align:center;margin:6px 0 10px}
+.vg-pic{font-size:72px;text-align:center;line-height:1.1}
+.vg-pic .swatch{display:inline-block;width:80px;height:80px}
+.vg-end{text-align:center;padding:10px 0}
+.vg-end .words{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.vg-end .words span{background:#fff;border:2px solid var(--ink);border-radius:999px;padding:2px 12px;font-weight:700}
+.pw-big{font-family:"Baloo 2",system-ui,sans-serif;font-size:54px;font-weight:800;line-height:1;color:var(--grass)}
+@media (max-width:760px){#p-foot{flex-wrap:wrap;justify-content:flex-end}#p-foot .msg{flex-basis:100%}#p-foot .msg:empty{display:none}}
+@media (max-width:760px){.memo{grid-template-columns:repeat(3,1fr);gap:8px}.memo button{font-size:28px}.memo button .w{font-size:17px}.vg-letters{font-size:32px;letter-spacing:6px}}
 </style>
 </head>
 <body data-view="home">
@@ -687,6 +724,18 @@ body:not([data-view=home]) .roles{margin-left:auto;width:auto}
         <div class="w3d-nav"><button class="w3d-prev" aria-label="Isla anterior">◀</button><div class="w3d-name" aria-live="polite"></div><button class="w3d-next" aria-label="Isla siguiente">▶</button></div>
       </div>
       <div id="units"></div>
+      <div class="chest vocab" id="vocab">
+        <h3><span aria-hidden="true">🎮</span>Juegos de palabras</h3>
+        <div class="vw-meter">
+          <span class="vw-num" id="vw-num">0</span>
+          <p><span id="vw-txt">palabras en inglés que ya sabes</span><span class="vw-bar" aria-hidden="true"><i id="vw-bar"></i></span><small id="vw-grade"></small></p>
+        </div>
+        <div class="vw-games">
+          <button class="vw-game" data-game="memo"><span class="ic" aria-hidden="true">🃏</span><b>Memorama</b><small>Une cada dibujo con su palabra</small></button>
+          <button class="vw-game" data-game="spell"><span class="ic" aria-hidden="true">🐝</span><b>¿Qué palabra es?</b><small>Escucha letra por letra</small></button>
+          <button class="vw-game" data-game="say"><span class="ic" aria-hidden="true">🎤</span><b>Deletréala tú</b><small>Dila letra por letra en voz alta</small></button>
+        </div>
+      </div>
       <div class="chest">
         <h3><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="16" width="32" height="20" rx="3" fill="#B9773F" stroke="#1E2A5A" stroke-width="3"/><path d="M4 18a16 10 0 0 1 32 0" fill="#D08A4C" stroke="#1E2A5A" stroke-width="3"/><rect x="17" y="18" width="6" height="7" rx="1" fill="#FFC93C" stroke="#1E2A5A" stroke-width="2"/></svg>Mi cofre de estampas</h3>
         <div class="slots" id="album"></div>
@@ -726,6 +775,12 @@ body:not([data-view=home]) .roles{margin-left:auto;width:auto}
           <button aria-pressed="true">Tarjeta</button><button aria-pressed="false">Efectivo en OXXO</button><button aria-pressed="false">Transferencia</button>
         </div>
         <p class="note">Es opcional: la clase de inglés en la escuela no depende de este plan. En la demo no se hace ningún cobro.</p>
+      </div>
+      <div class="panel">
+        <h2>Palabras que ya sabe</h2>
+        <div class="pw-big" id="pw-num">0</div>
+        <p style="margin:4px 0 0;font-weight:700">palabras en inglés aprendidas en lecciones y juegos</p>
+        <p style="color:var(--muted);font-size:14px;margin:8px 0 0" id="pw-last"></p>
       </div>
       <div class="panel">
         <h2>Minutos de práctica esta semana</h2>
@@ -827,8 +882,20 @@ body:not([data-view=home]) .roles{margin-left:auto;width:auto}
     <div id="p-body"></div>
     <div class="foot" id="p-foot">
       <div class="msg" id="p-msg" aria-live="polite"></div>
+      <button class="btn hint-btn" id="p-hint" hidden>💡 Pista</button>
       <button class="btn" id="p-check" disabled>Revisar</button>
     </div>
+  </div>
+</div>
+<!-- ===== JUEGOS DE PALABRAS ===== -->
+<div class="player" id="vgame" role="dialog" aria-modal="true" aria-label="Juego de palabras">
+  <div class="sheet">
+    <div class="sheet-top">
+      <button class="close" id="vg-close" aria-label="Salir del juego">✕</button>
+      <div class="bar"><i id="vg-bar"></i></div>
+      <span class="vg-score" id="vg-score"></span>
+    </div>
+    <div class="ex" id="vg-body"></div>
   </div>
 </div>
 <div class="toast" id="toast" role="status"></div>
@@ -1036,12 +1103,12 @@ const G={
        {type:"choose",q:"What color is it?",prompt:"🍌",opts:["yellow","purple","blue"],a:"yellow"},
        {type:"listen",say:"orange",q:"Toca el color que escuchaste",opts:[{k:"orange",sw:"#F28C28"},{k:"pink",sw:"#EF5B7F"},{k:"brown",sw:"#8B5A2B"},{k:"black",sw:"#1E1E1E"}],a:"orange"},
        {type:"choose",q:"What color is it?",prompt:"🐸",opts:["pink","green","orange"],a:"green"},
-       {type:"match",q:"Une cada cosa con su color",pairs:[["🍫","brown"],["🐷","pink"],["🍊","orange"],["⬛","black"]]},
+       {type:"match",q:"Une cada cosa con su color",pairs:[["🍫","brown"],["🌸","pink"],["🍊","orange"],["⬛","black"]]},
        {type:"listen",say:"white",q:"Toca el color que escuchaste",opts:[{k:"black",sw:"#1E1E1E"},{k:"white",sw:"#FFFFFF"},{k:"brown",sw:"#8B5A2B"},{k:"pink",sw:"#EF5B7F"}],a:"white"},
        {type:"spell",q:"Escucha y deletrea",say:"red",prompt:"🍎",word:"red"},
        {type:"choose",q:"What color is it?",prompt:"🍓",opts:["red","white","green"],a:"red"},
        {type:"choose",q:"What color is it?",prompt:"🐻",opts:["brown","white","blue"],a:"brown"},
-       {type:"spell",q:"Escucha y deletrea",say:"pink",prompt:"🌸",word:"pink"},
+       {type:"spell",q:"Escucha y deletrea",say:"pink",prompt:'<span class="swatch" style="background:#EF5B7F"></span> 🌸',word:"pink",hint:"Es un color 🎨: el color de la flor."},
        {type:"listen",say:"black",q:"Toca el color que escuchaste",opts:[{k:"brown",sw:"#8B5A2B"},{k:"black",sw:"#1E1E1E"},{k:"white",sw:"#FFFFFF"},{k:"purple",sw:"#7E57C2"}],a:"black"}]},
      {id:"g1u2p3",t:"School things",s:"Útiles escolares",sk:["L","R"],sticker:"st-pencil",ex:[
        {type:"listen",say:"pencil",q:"¿Qué escuchaste?",opts:[{k:"pencil",em:"✏️"},{k:"ruler",em:"📏"},{k:"scissors",em:"✂️"}],a:"pencil"},
@@ -1103,7 +1170,7 @@ const G={
        {type:"choose",q:"¿Qué letra falta?",prompt:"🎒  b _ g",opts:["a","e","o"],a:"a"},
        {type:"spell",q:"Escucha y deletrea",say:"red",prompt:"🟥",word:"red"},
        {type:"choose",q:"¿Qué letras faltan?",prompt:"📕  b _ _ k",opts:["oo","ee","aa"],a:"oo"},
-       {type:"spell",q:"Ordena las letras",say:"pink",prompt:"🐷  K N I P",word:"pink"},
+       {type:"spell",q:"Ordena las letras",say:"pink",prompt:'<span class="swatch" style="background:#EF5B7F"></span> K N I P',word:"pink",hint:"Es un color 🎨, no un animal."},
        {type:"spell",q:"Escucha y deletrea",say:"bag",prompt:"🎒",word:"bag"},
        {type:"spell",q:"Escucha y deletrea",say:"book",prompt:"📕",word:"book"},
        {type:"choose",q:"¿Qué letra falta?",prompt:"🖊️  p _ n",opts:["e","a","i"],a:"e"},
@@ -1968,6 +2035,215 @@ $("#enter-btn").addEventListener("click",()=>toAccess("choose"));
 // En celular la barra fija de abajo se esconde mientras el cuadro de entrar está a la vista
 if("IntersectionObserver" in window)new IntersectionObserver(es=>$(".sticky-cta").classList.toggle("hide",es[0].isIntersecting)).observe($("#access"));
 document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>toAccess(b.dataset.go)));
+
+/* ---------------- Pistas, deletreo letra por letra y juegos de palabras ----------------
+   Pedidos de Miss Esmeralda en la reunión del 3 dic 2026:
+   - Pista cuando el niño se atora: a los 10 segundos aparece el botón "Pista".
+     Quita una respuesta mala, pone la siguiente letra o palabra, o hace brillar un par.
+     Un ejercicio puede traer su propia pista en texto con hint:"...".
+   - Deletreo letra por letra: en "Escucha y deletrea" cada letra que toca se oye,
+     y al acertar la voz deletrea la palabra completa (P. I. N. K. Pink!).
+   - Juegos solo de vocabulario con contador: "Ya sabes N palabras en inglés".
+     Cuenta las palabras que acierta en los juegos y las que deletrea bien en las lecciones. */
+const HINT_WAIT=10000;
+const spellText=w=>w.toUpperCase().replace(/[^A-Z]/g,"").split("").join(". ")+".";
+const swatch=c=>`<span class="swatch" style="background:${c}"></span>`;
+/* Vocabulario de los juegos por grado. Palabras de la lista A2 Key repartidas según los temas
+   del programa de cada grado; dibujos con emoji (nada de terceros). Los colores van con muestra. */
+const VOCAB={
+  1:[["red","#E53E3E"],["blue","#3E95D8"],["yellow","#FFC93C"],["green","#2F9E62"],["orange","#F28C28"],["purple","#7E57C2"],["pink","#EF5B7F"],["black","#1E1E1E"],["white","#FFFFFF"],["brown","#8B5A2B"],
+     ["pen","🖊️"],["pencil","✏️"],["book","📕"],["bag","🎒"],["ruler","📏"],["chair","🪑"],["cat","🐱"],["dog","🐶"],["fish","🐟"],["bird","🐦"],["horse","🐴"],["rabbit","🐰"],["frog","🐸"],["duck","🦆"],
+     ["ball","⚽"],["kite","🪁"],["eye","👁️"],["ear","👂"],["nose","👃"],["hand","✋"],["foot","🦶"],["mouth","👄"],["baby","👶"],["sun","☀️"]],
+  2:[["cake","🎂"],["house","🏠"],["bed","🛏️"],["door","🚪"],["window","🪟"],["sofa","🛋️"],["apple","🍎"],["banana","🍌"],["bread","🍞"],["cheese","🧀"],["egg","🥚"],["milk","🥛"],["juice","🧃"],
+     ["pizza","🍕"],["carrot","🥕"],["hat","🎩"],["shirt","👕"],["dress","👗"],["shoes","👟"],["socks","🧦"],["coat","🧥"],["jeans","👖"],["scarf","🧣"],["rain","🌧️"],["snow","❄️"],["cloud","☁️"],["umbrella","☂️"],["tree","🌳"]],
+  3:[["clock","🕐"],["bus","🚌"],["school","🏫"],["breakfast","🥣"],["lunch","🥪"],["bath","🛁"],["toothbrush","🪥"],["guitar","🎸"],["piano","🎹"],["football","🏈"],["swim","🏊"],["dance","💃"],["sing","🎤"],
+     ["read","📖"],["paint","🎨"],["park","🏞️"],["shop","🏪"],["hospital","🏥"],["bank","🏦"],["cinema","🎬"],["lion","🦁"],["monkey","🐒"],["elephant","🐘"],["giraffe","🦒"],["snake","🐍"],["bear","🐻"],["bike","🚲"]],
+  4:[["money","💵"],["present","🎁"],["ticket","🎟️"],["world","🌍"],["flower","🌷"],["mountain","⛰️"],["sea","🌊"],["island","🏝️"],["forest","🌲"],["moon","🌙"],["star","⭐"],["run","🏃"],["cook","🍳"],
+     ["write","✍️"],["phone","📱"],["computer","💻"],["camera","📷"],["train","🚆"],["plane","✈️"],["boat","⛵"],["market","🛒"],["ship","🚢"],["cup","☕"],["sandwich","🥪"],["chocolate","🍫"]],
+  5:[["space","🚀"],["camping","🏕️"],["map","🗺️"],["suitcase","🧳"],["hotel","🏨"],["beach","🏖️"],["tent","⛺"],["medicine","💊"],["tooth","🦷"],["heart","❤️"],["sleep","😴"],["salad","🥗"],["soup","🍲"],
+     ["rice","🍚"],["doctor","🩺"],["invitation","💌"],["desert","🏜️"],["winner","🏆"],["ambulance","🚑"],["vegetable","🥦"],["skateboard","🛹"],["calendar","📅"]],
+  6:[["letter","✉️"],["email","📧"],["newspaper","📰"],["message","💬"],["telephone","☎️"],["key","🔑"],["wallet","👛"],["glasses","👓"],["watch","⌚"],["castle","🏰"],["museum","🏛️"],["film","🎞️"],["police","🚓"],
+     ["king","🤴"],["queen","👸"],["photograph","🖼️"],["airport","🛫"],["festival","🎪"],["laptop","💻"],["headphones","🎧"],["magazine","📖"]]};
+for(const g in VOCAB)VOCAB[g]=VOCAB[g].map(([w,p])=>p.startsWith("#")?{w,sw:p}:{w,e:p});
+const VOCAB_SET=new Set(Object.values(VOCAB).flat().map(v=>v.w));
+const picOf=v=>v.sw?swatch(v.sw):`<span class="emo" aria-hidden="true">${v.e}</span>`;
+
+/* ---- Contador de palabras ---- */
+function learnWord(w){
+  w=String(w||"").toLowerCase().trim();if(!/^[a-z]+$/.test(w))return false;
+  state.words=state.words||{};if(state.words[w])return false;
+  state.words[w]=Date.now();save();renderWords();return true;}
+function renderWords(){
+  const w=state.words||{},n=Object.keys(w).length;
+  if($("#vw-num")){
+    const list=VOCAB[state.grade]||[],k=list.filter(v=>w[v.w]).length;
+    $("#vw-num").textContent=n;
+    $("#vw-txt").textContent=n===1?"palabra en inglés que ya sabes":"palabras en inglés que ya sabes";
+    $("#vw-bar").style.width=(list.length?k/list.length*100:0)+"%";
+    $("#vw-grade").textContent=`Palabras de ${state.grade}.º: ${k} de ${list.length}`;}
+  if($("#pw-num")){
+    $("#pw-num").textContent=n;
+    const last=Object.entries(w).sort((a,b)=>b[1]-a[1]).slice(0,8).map(x=>x[0]);
+    $("#pw-last").textContent=last.length?"Las más recientes: "+last.join(", "):"Todavía no aprende palabras en la app.";}
+}
+
+/* ---- Pistas dentro de las lecciones ---- */
+let hintT=null;
+function armHint(){
+  clearTimeout(hintT);const h=$("#p-hint");h.hidden=true;h.classList.remove("hint-pop");
+  hintT=setTimeout(()=>{if(L&&!checked&&$("#player").classList.contains("on")){h.hidden=false;h.classList.add("hint-pop");}},HINT_WAIT);}
+function giveHint(){
+  if(!L||checked){$("#p-hint").hidden=true;return;}
+  const ex=L.ex[idx],body=$("#p-body");let note=ex.hint||"";sfx("tap");
+  if(ex.type==="listen"||ex.type==="choose"){
+    if(ex.type==="listen")speak(ex.say);
+    const wrong=[...body.querySelectorAll(".opts .opt")].filter(b=>b.dataset.k!==ex.a&&!b.classList.contains("gone"));
+    if(wrong.length>1){const b=wrong[Math.floor(Math.random()*wrong.length)];
+      if(b.getAttribute("aria-pressed")==="true"){b.setAttribute("aria-pressed","false");ans=null;setReady(false);}
+      b.classList.add("gone");b.disabled=true;if(!note)note="Quité una respuesta que no es.";}
+    else if(!note)note="Ya solo quedan dos. ¡Tú puedes!";
+  }
+  if(ex.type==="spell"||ex.type==="order"){
+    const target=ex.words,ansBox=body.querySelector(".chips.answer");
+    const placed=[...ansBox.querySelectorAll(".chip")];
+    let k=0;while(k<placed.length&&placed[k].textContent===target[k])k++;
+    placed.slice(k).reverse().forEach(c=>c.click()); // quita lo que iba mal
+    if(k<target.length-1){
+      const c=[...body.querySelectorAll(".chips:not(.answer) .chip:not(.used)")].find(c=>c.textContent===target[k]);
+      if(c){c.click();const nw=ansBox.lastElementChild;if(nw){nw.classList.add("glow");setTimeout(()=>nw.classList.remove("glow"),1600);}}
+      if(!note)note=ex.type==="spell"?`La letra ${k+1} es “${target[k]}”.`:`La palabra ${k+1} es “${target[k]}”.`;
+    }else if(!note)note="Solo falta una. ¡Tú puedes!";
+  }
+  if(ex.type==="match"){
+    const l=body.querySelector(".col:first-child .opt:not(.ok)");
+    if(l){const pair=ex.pairs.find(p=>p[0]===l.dataset.k);
+      const r=[...body.querySelectorAll(".col:last-child .opt:not(.ok)")].find(b=>b.textContent===pair[1]);
+      [l,r].forEach(b=>{if(!b)return;b.classList.add("glow");setTimeout(()=>b.classList.remove("glow"),1800);});}
+    if(!note)note="Mira las dos que brillan: van juntas.";
+  }
+  if(ex.type==="speak"){speak(ex.phrase);if(!note)note="Escúchalo otra vez y repítelo despacio.";}
+  $("#p-msg").textContent="💡 "+note;$("#p-msg").className="msg";
+}
+$("#p-hint").addEventListener("click",giveHint);
+// Cada pregunta nueva arranca el reloj de la pista
+const renderExBase=renderEx;
+renderEx=function(){renderExBase();armHint();};
+// Cada letra que toca el niño se oye ("Escucha y deletrea" y "Ordena las letras")
+$("#p-body").addEventListener("click",e=>{
+  const c=e.target.closest(".chips:not(.answer) .chip");
+  if(c&&L&&!checked&&L.ex[idx].type==="spell")speak(c.textContent.toUpperCase()+".");});
+// Al revisar: si acertó el deletreo, la voz lo deletrea completo y la palabra cuenta como aprendida
+let wasChecked=false;
+$("#p-foot").addEventListener("click",()=>{wasChecked=checked;},true);
+$("#p-check").addEventListener("click",()=>{
+  if(!L||wasChecked||!checked)return;
+  clearTimeout(hintT);$("#p-hint").hidden=true;
+  const ex=L.ex[idx];if(!$("#p-msg").classList.contains("ok"))return;
+  if(ex.type==="spell"&&!/nombre/i.test(ex.q)){learnWord(ex.word);setTimeout(()=>speak(spellText(ex.word)+" "+ex.word+"!"),400);}
+  if((ex.type==="listen"||ex.type==="choose")&&VOCAB_SET.has(String(ex.a).toLowerCase()))learnWord(ex.a);
+});
+
+/* ---- Juegos de palabras ---- */
+let VG=null,vgFocus=null,vgLastPos=-1;
+function pickWords(n){
+  const list=VOCAB[state.grade]||VOCAB[1],w=state.words||{};
+  const fresh=shuffle(list.filter(v=>!w[v.w])),old=shuffle(list.filter(v=>w[v.w]));
+  const nNew=Math.min(fresh.length,Math.ceil(n*.7)); // casi todas nuevas y algunas de repaso
+  return shuffle([...fresh.slice(0,nNew),...old.slice(0,n-nNew),...fresh.slice(nNew)].slice(0,n));}
+function openGame(kind){
+  if(!VG)vgFocus=document.activeElement;VG={kind,i:0,learned:[]};vgLastPos=-1;
+  $("#vgame").classList.add("on");vgScore();
+  if(kind==="memo")memoStart();else{VG.list=pickWords(kind==="spell"?8:6);vgRound();}
+  $("#vg-close").focus();}
+function closeGame(){$("#vgame").classList.remove("on");try{speechSynthesis.cancel()}catch(e){};VG=null;renderWords();if(vgFocus)vgFocus.focus();}
+function vgScore(){$("#vg-score").textContent="⭐ "+Object.keys(state.words||{}).length+" palabras";}
+function vgLearn(w){if(learnWord(w))VG.learned.push(w);vgScore();}
+function vgBar(x){$("#vg-bar").style.width=Math.round(x*100)+"%";}
+$("#vg-close").addEventListener("click",closeGame);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&VG)closeGame();});
+document.querySelectorAll(".vw-game").forEach(b=>b.addEventListener("click",()=>{sfx("tap");openGame(b.dataset.game);}));
+
+/* Memorama: 6 pares de dibujo y palabra */
+function memoStart(){
+  const ws=pickWords(6),B=$("#vg-body");vgBar(0);
+  let first=null,lock=false,found=0;
+  B.innerHTML=`<div class="kind">Reading</div><h2>Memorama</h2><p style="margin:-10px 0 16px">Voltea dos cartas: un dibujo y su palabra.</p>`;
+  const grid=el("div",{class:"memo"});
+  shuffle([...ws.map(v=>({v,side:"pic"})),...ws.map(v=>({v,side:"word"}))]).forEach((c,i)=>{
+    const b=el("button",{"aria-label":`Carta ${i+1}, boca abajo`},"?");c.b=b;
+    const down=()=>{b.classList.remove("up");b.innerHTML="?";b.setAttribute("aria-label",`Carta ${i+1}, boca abajo`);};
+    b.addEventListener("click",()=>{
+      if(lock||b.classList.contains("up")||b.classList.contains("ok"))return;
+      b.classList.add("up");b.innerHTML=c.side==="pic"?picOf(c.v):`<span class="w">${c.v.w}</span>`;
+      b.setAttribute("aria-label",c.side==="pic"?`Carta ${i+1}, dibujo`:`Carta ${i+1}, ${c.v.w}`);
+      if(c.side==="word")speak(c.v.w);else sfx("tap");
+      if(!first){first=c;c.down=down;return;}
+      const a=first;first=null;
+      if(a.v.w===c.v.w){
+        [a.b,b].forEach(x=>{x.classList.remove("up");x.classList.add("ok");});
+        a.b.setAttribute("aria-label",`${c.v.w}, encontrada`);b.setAttribute("aria-label",`${c.v.w}, encontrada`);
+        sfx("ok");speak(c.v.w);vgLearn(c.v.w);found++;vgBar(found/ws.length);
+        if(found===ws.length)setTimeout(vgEnd,900);
+      }else{sfx("bad");lock=true;setTimeout(()=>{a.down();down();lock=false;},1000);}
+    });
+    grid.append(b);});
+  B.append(grid);}
+
+/* "¿Qué palabra es?" (escucha letra por letra) y "Deletréala tú" (habla letra por letra) */
+function vgRound(){
+  const B=$("#vg-body");vgBar(VG.i/VG.list.length);
+  if(VG.i>=VG.list.length)return vgEnd();
+  const v=VG.list[VG.i],next=el("button",{class:"btn",style:"margin-top:18px"},VG.i===VG.list.length-1?"Terminar":"Siguiente");
+  next.addEventListener("click",()=>{VG.i++;vgRound();});
+  const say=()=>speak(spellText(v.w));
+  B.innerHTML="";
+  if(VG.kind==="spell"){
+    let miss=false;
+    B.append(el("div",{class:"kind"},"Listening"),el("h2",{},"¿Qué palabra deletreé?"));
+    B.append(el("button",{class:"listen",on:{click:say}},"🔊 Escuchar letra por letra"));
+    const letters=el("div",{class:"vg-letters","aria-live":"polite"}),msg=el("p",{class:"msg","aria-live":"polite"});
+    const others=shuffle((VOCAB[state.grade]||VOCAB[1]).filter(x=>x.w!==v.w&&!(x.e&&x.e===v.e))).slice(0,3);
+    let order;do{order=shuffle([v,...others]);}while(order.indexOf(v)===vgLastPos);vgLastPos=order.indexOf(v);
+    const box=el("div",{class:"opts"});
+    order.forEach(o=>{const b=el("button",{class:"opt","aria-label":o.w},picOf(o));
+      b.addEventListener("click",()=>{if(box.dataset.done)return;
+        if(o===v){box.dataset.done=1;b.classList.add("ok");sfx("ok");letters.textContent=v.w.toUpperCase().split("").join(" ");
+          msg.textContent=miss?`Es ${v.w}.`:`¡Muy bien! Es ${v.w}.`;msg.className="msg ok";speak(spellText(v.w)+" "+v.w+"!");
+          if(!miss)vgLearn(v.w);B.append(next);next.focus();}
+        else{miss=true;b.classList.add("bad");b.disabled=true;sfx("bad");msg.textContent=`💡 Empieza con “${v.w[0].toUpperCase()}”. Escucha otra vez.`;msg.className="msg bad";setTimeout(say,500);}});
+      box.append(b);});
+    B.append(letters,box,msg);setTimeout(say,350);
+  }else{
+    B.append(el("div",{class:"kind"},"Speaking"),el("h2",{},"Deletréala en voz alta"));
+    B.append(el("div",{class:"vg-pic"},picOf(v)),el("div",{class:"vg-letters"},v.w.toUpperCase().split("").join(" ")));
+    B.append(el("button",{class:"listen",on:{click:say}},"🔊 Escuchar cómo se deletrea"));
+    const out=el("p",{class:"speak-out","aria-live":"polite"},"Toca el micrófono y di cada letra: "+v.w.toUpperCase().split("").join(" – ")+".");
+    const mic=el("button",{class:"mic","aria-label":"Grabar mi voz"},`<svg width="46" height="46" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="#fff"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>`);
+    mic.addEventListener("click",()=>{
+      const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+      if(!SR){out.textContent="Este navegador no puede escucharte. Deletréala en voz alta para alguien de tu casa y toca Siguiente.";return;}
+      const r=new SR();r.lang="en-US";r.interimResults=false;r.maxAlternatives=3;mic.classList.add("rec");out.textContent="Te escucho…";
+      r.onresult=e=>{const alts=[...e.results[0]].map(a=>a.transcript);
+        const ok=alts.some(t=>t.toLowerCase().replace(/[^a-z]/g,"")===v.w);
+        if(ok){sfx("ok");vgLearn(v.w);out.innerHTML=`¡Perfecto! Deletreaste <b>${v.w.toUpperCase().split("").join("-")}</b>.`;}
+        else out.innerHTML=`Escuché: <b>${alts[0]}</b>. ¡Buen intento! Escucha cómo se deletrea y prueba otra vez.`;};
+      r.onerror=()=>{out.textContent="No te escuché bien. Toca el micrófono otra vez.";};
+      r.onend=()=>mic.classList.remove("rec");try{r.start();}catch(e){mic.classList.remove("rec");}});
+    B.append(mic,out,next);setTimeout(say,350);
+  }
+}
+function vgEnd(){
+  vgBar(1);sfx("win");confetti();
+  const n=Object.keys(state.words||{}).length,L2=VG.learned;
+  $("#vg-body").innerHTML=`<div class="vg-end"><h2>¡Terminaste!</h2>
+    <p>${L2.length?`Aprendiste ${L2.length} ${L2.length===1?"palabra nueva":"palabras nuevas"}:`:"Repasaste tus palabras. ¡Así se quedan en tu cabeza!"}</p>
+    ${L2.length?`<div class="words">${L2.map(w=>`<span>${w}</span>`).join("")}</div>`:""}
+    <p><b>Ya sabes ${n} ${n===1?"palabra":"palabras"} en inglés.</b></p>
+    <div class="row-btns" style="justify-content:center"><button class="btn alt" id="vg-again">Jugar otra vez</button><button class="btn" id="vg-back">Volver al mapa</button></div></div>`;
+  const k=VG.kind;$("#vg-again").addEventListener("click",()=>openGame(k));$("#vg-back").addEventListener("click",closeGame);$("#vg-back").focus();}
+const renderKidBase=renderKid;
+renderKid=function(){renderKidBase();renderWords();};
+renderWords();
 
 renderKid();
 </script>
