@@ -274,8 +274,8 @@ function init() {
     }
     let nowFound = isles.some(x => x.userData.hasNow);
     stops.forEach((p, j) => {
-      const done = !!state.done[p.id], locked = !!(p.locked || !p.ex);
-      let kind = p.special ? (done ? 'specialDone' : 'special') : done ? 'done' : locked ? 'locked' : 'open';
+      const done = !!state.done[p.id], trial = typeof pageTrialLocked === 'function' && pageTrialLocked(p), locked = !!(p.locked || !p.ex || trial);
+      let kind = p.special && !trial ? (done ? 'specialDone' : 'special') : done ? 'done' : locked ? 'locked' : 'open';
       if (kind === 'open' && !nowFound) { kind = 'now'; nowFound = true; g.userData.hasNow = true; }
       const label = { done: '✓', locked: '🔒', now: '▶', open: String(j + 1), special: '★', specialDone: '★' }[kind];
       const colors = { done: C.sun, now: C.coral, open: C.white, locked: 0xD9DEE8, special: 0xFFE7A0, specialDone: C.sun };
@@ -287,7 +287,7 @@ function init() {
       const face = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 1.4), new THREE.MeshStandardMaterial({ map: padTexture(kind, label), transparent: true, roughness: 0.7 }));
       face.rotation.x = -Math.PI / 2; face.position.y = 0.545; face.receiveShadow = true; pad.add(face);
       pad.position.copy(pts[j]);
-      pad.userData = { page: p, locked, kind, title: p.special ? '★ Especial +30' : p.t, j };
+      pad.userData = { page: p, locked, trial, kind, title: p.special ? '★ Especial +30' : p.t, j };
       top.userData.pad = pad; base.userData.pad = pad;
       pads.push(top, base);
       g.add(pad);
@@ -390,7 +390,7 @@ function init() {
   renderer.domElement.addEventListener('pointerup', e => {
     if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 8) return;
     const pad = pick(e); if (!pad) return;
-    if (pad.userData.locked) { if (typeof sfx === 'function') sfx('bad'); return; }
+    if (pad.userData.locked) { if (typeof sfx === 'function') sfx('bad'); if (pad.userData.trial && typeof trialGate === 'function') trialGate(); return; }
     if (typeof sfx === 'function') sfx('tap');
     openLesson(pad.userData.page);
   });
