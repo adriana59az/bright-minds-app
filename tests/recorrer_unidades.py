@@ -36,6 +36,78 @@ def contestar(pg, ex):
     pg.click("#p-check")
 
 
+def revisar_prueba(b, fallas):
+    """Con el código de prueba solo se juegan 3 ejercicios de la Isla 1 de 1.º."""
+    pg = b.new_page(viewport={"width": 1100, "height": 900})
+    pg.goto(DEMO.as_uri())
+    pg.evaluate("localStorage.clear()")
+    pg.reload()
+    pg.click("#ch-kid")
+    pg.fill("#code-in", "BM3A-K7P2")
+    pg.click("#code-go")
+    pg.fill("#p-kid", "Ana")
+    pg.fill("#p-name", "Prueba")
+    pg.fill("#p-phone", "5512345678")
+    pg.click("#w-next")
+    pg.check("#c1")
+    pg.click("#w-next")
+    clave = ["🐱", "🍎", "🚗"]
+    for d in clave:
+        pg.click(f'.pics button[data-p="{d}"]')
+    pg.click("#w-done")
+    pg.click("#w-kid")
+    for d in clave:
+        pg.click(f'.pics button[data-p="{d}"]')
+    if pg.is_visible("#avmaker"):
+        pg.click("#av-done")
+    if not pg.is_visible("#trial-bar"):
+        fallas.append("Prueba: no se ve el aviso de prueba gratis")
+    # Otro grado: aviso para contratar
+    pg.locator(".grade-pick button").nth(2).click()
+    if not pg.is_visible("#trial-gate") or pg.evaluate("state.grade") != 1:
+        fallas.append("Prueba: se pudo cambiar de grado")
+    pg.click("#tg-stay")
+    # Segunda página de la isla 1: bloqueada
+    pg.locator(".isle").nth(0).locator(".stop button").nth(1).click()
+    if not pg.is_visible("#trial-gate") or pg.is_visible("#player"):
+        fallas.append("Prueba: se abrió la página 2 de la isla 1")
+    pg.click("#tg-stay")
+    # Isla 2: bloqueada
+    pg.locator(".isle").nth(1).locator(".stop button").nth(0).click()
+    if not pg.is_visible("#trial-gate") or pg.is_visible("#player"):
+        fallas.append("Prueba: se abrió la isla 2")
+    pg.click("#tg-stay")
+    # Juegos de palabras: bloqueados
+    pg.locator(".vw-game").first.click()
+    if not pg.is_visible("#trial-gate") or pg.is_visible("#vgame"):
+        fallas.append("Prueba: se abrieron los juegos de palabras")
+    pg.click("#tg-stay")
+    # Primera página: exactamente 3 ejercicios
+    pg.locator(".isle").nth(0).locator(".stop button").nth(0).click()
+    jugados = 0
+    for _ in range(20):
+        if pg.locator("#back").count():
+            break
+        contestar(pg, pg.evaluate("L.ex[idx]"))
+        pg.click("#p-check")
+        jugados += 1
+    if jugados != 3:
+        fallas.append(f"Prueba: se jugaron {jugados} ejercicios en vez de 3")
+    if pg.evaluate("Object.keys(state.done).length"):
+        fallas.append("Prueba: la página quedó como terminada")
+    pg.click("#tf-more")
+    if not pg.is_visible("#trial-gate"):
+        fallas.append("Prueba: al terminar no aparece el aviso para contratar")
+    # Ya tengo mi código: con un código de la maestra se abre todo
+    pg.click("#tg-code")
+    pg.fill("#code-in", "BM1A-Q4ZN")
+    pg.click("#code-go")
+    if not pg.is_visible("#p-name") or pg.is_visible("#p-kid"):
+        fallas.append("Prueba: el código de la maestra no siguió el registro normal")
+    print("Prueba gratis revisada: 3 ejercicios y lo demás con aviso")
+    pg.close()
+
+
 def main():
     fallas, paginas = [], 0
     with sync_playwright() as p:
@@ -48,8 +120,10 @@ def main():
         pg.reload()
         # Entra como alumno desde la portada, igual que un niño nuevo:
         # Soy alumno -> código -> datos del papá -> privacidad -> clave de dibujos
+        revisar_prueba(b, fallas)
+        # Código hecho por la maestra: abre todo
         pg.click("#ch-kid")
-        pg.fill("#code-in", "BM3A-K7P2")
+        pg.fill("#code-in", "BM1A-Q4ZN")
         pg.click("#code-go")
         pg.fill("#p-name", "Prueba")
         pg.fill("#p-phone", "5512345678")
