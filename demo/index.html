@@ -105,6 +105,8 @@ main{max-width:1080px;margin:0 auto;padding:28px 20px 80px}
 .opt.bad{background:#FCE1E8;border-color:var(--coral)}
 .swatch{width:54px;height:54px;border-radius:50%;border:2px solid var(--ink)}
 .emo{font-size:52px;line-height:1}
+.opt .cap{font-size:16px;line-height:1.2;text-align:center}
+.ex-count{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:17px;background:var(--sun);border:2px solid var(--ink);border-radius:999px;padding:2px 12px;white-space:nowrap;box-shadow:2px 2px 0 var(--ink)}
 .big{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:44px;line-height:1}
 .chips{display:flex;flex-wrap:wrap;gap:10px;min-height:56px}
 .answer{border-bottom:3px solid var(--ink);padding:6px 0 10px;margin-bottom:18px}
@@ -221,6 +223,14 @@ select{font:inherit;border:2px solid var(--ink);border-radius:10px;padding:8px 1
 .tg-body .row-btns{justify-content:center}
 .link-btn{border:0;background:none;color:var(--sky);font-weight:700;text-decoration:underline;padding:0;font-size:15px}
 .back-link{margin-bottom:12px;display:inline-block}
+.pin-show{font-size:22px;letter-spacing:4px;white-space:nowrap}
+.ad-pin{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0}
+.ad-pin>span:first-child{font-weight:700;min-width:58px}
+.ad-pin .ad-btn{text-decoration:none;color:var(--ink)}
+.rc-list{list-style:none;padding:0;margin:8px 0 16px;display:grid;gap:10px}
+.rc-list li{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:2px solid var(--ink);border-radius:14px;padding:10px 12px;background:#fff}
+.rc-list .av{width:36px;height:36px;border-radius:50%;background:var(--sun);display:grid;place-items:center;border:2px solid var(--ink);font-family:"Baloo 2",sans-serif;font-weight:800}
+.rc-list .ad-btn{margin-left:auto}
 .sub-note{margin-top:18px;padding-top:14px;border-top:2px dashed var(--rule);font-size:15px}
 .admin-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--ink);color:#fff;border-radius:14px;padding:10px 16px;margin-bottom:20px}
 .admin-bar b{font-family:"Baloo 2",system-ui,sans-serif;font-size:18px}
@@ -455,6 +465,7 @@ body:not([data-view=home]) .roles{margin-left:auto;width:auto}
 .w3d-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .w3d-lbl{position:absolute;left:0;top:0;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:0 10px;font-weight:800;font-size:13px;white-space:nowrap;box-shadow:0 2px 0 var(--ink)}
 .w3d-lbl.now{background:var(--coral);color:#fff}
+.w3d-lbl.behind{opacity:.18}
 .w3d-nav{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.92);border:3px solid var(--ink);border-radius:999px;padding:6px;box-shadow:0 4px 0 var(--ink)}
 .w3d-nav button{width:44px;height:44px;border-radius:50%;border:3px solid var(--ink);background:var(--sun);font-size:18px;font-weight:800}
 .w3d-nav button[disabled]{background:#E3E7EF;color:#9AA3B8;border-color:#9AA3B8;cursor:not-allowed}
@@ -979,9 +990,9 @@ body:not([data-view=home]) .roles{margin-left:auto;width:auto}
       </div>
       <div class="panel span2" data-tabs="familias">
         <h2>Familias y pagos</h2>
-        <p style="margin:-4px 0 10px;color:var(--muted)">Papás y mamás que ya activaron la cuenta de su hijo. Solo el administrador ve esta lista.</p>
+        <p style="margin:-4px 0 10px;color:var(--muted)">Papás y mamás que ya activaron la cuenta de su hijo. Solo el administrador ve esta lista. Si un niño olvida su clave de dibujos, aquí la ves y se la puedes mandar a su familia por WhatsApp; ellos también pueden recuperarla con la liga «¿Olvidaste tus dibujos?».</p>
         <div class="tbl-wrap"><table>
-          <thead><tr><th>Papá o mamá</th><th>WhatsApp</th><th>Hijos</th><th>Grupo</th><th>Pago</th></tr></thead>
+          <thead><tr><th>Papá o mamá</th><th>WhatsApp</th><th>Hijos y su clave de dibujos</th><th>Grupo</th><th>Pago</th></tr></thead>
           <tbody id="adm-families"></tbody>
         </table></div>
       </div>
@@ -1003,6 +1014,7 @@ body:not([data-view=home]) .roles{margin-left:auto;width:auto}
     <div class="sheet-top">
       <button class="close" id="p-close" aria-label="Salir de la lección">✕</button>
       <div class="bar"><i id="p-bar"></i></div>
+      <span class="ex-count" id="p-count" role="status"></span>
     </div>
     <div id="p-body"></div>
     <div class="foot" id="p-foot">
@@ -2226,7 +2238,7 @@ const G={
        {type:"order",q:"Ordena la oración",words:["Tom","has","lunch","at","one."],a:"Tom has lunch at one."},
        {type:"listen",say:"She watches TV after school.",q:"¿Qué escuchaste?",opts:[{k:"She watches TV after school."},{k:"She washes TV after school."},{k:"She watch TV after school."}],a:"She watches TV after school."},
        {type:"choose",q:"¿Cuál está bien escrita?",prompt:"🐱",opts:["My cat sleeps all day.","My cat sleep all day.","My cat sleepes all day."],a:"My cat sleeps all day."},
-       {type:"listen",say:"He goes to bed at nine.",q:"¿A qué hora se duerme?",opts:[{k:"9:00",em:"🛏️"},{k:"7:00",em:"🛏️"},{k:"5:00",em:"🛏️"}],a:"9:00"},
+       {type:"listen",say:"He goes to bed at nine.",q:"¿A qué hora se duerme?",opts:[{k:"9:00",em:"🕘"},{k:"7:00",em:"🕖"},{k:"5:00",em:"🕔"}],a:"9:00"},
        {type:"order",q:"Ordena la oración",words:["My","sister","does","her","homework."],a:"My sister does her homework."},
        {type:"speak",q:"Cuenta la rutina de alguien",phrase:"My brother gets up at seven and goes to school at eight."}]},
      {id:"g3u1p5",t:"I don't, he doesn't",s:"Oraciones en negativo",sk:["R","W","S"],sticker:"st-nope",ex:[
@@ -3556,7 +3568,7 @@ const G={
        {type:"choose",q:"Completa",prompt:"I ___ to Mexico City last year.",opts:["went","have gone","have been"],a:"went"},
        {type:"choose",q:"Completa",prompt:"I ___ to Mexico City three times in my life.",opts:["have been","went","was"],a:"have been"},
        {type:"match",q:"Une cada expresión con su tiempo",pairs:[["yesterday","pasado simple"],["ever","present perfect"],["in 2020","pasado (fecha)"]],small:true},
-       {type:"listen",say:"Have you ever been to a zoo? Yes, I went to the zoo last Sunday.",q:"¿Cuándo fue al zoológico?",opts:[{k:"el domingo pasado",em:"📅"},{k:"nunca",em:"🚫"},{k:"mañana",em:"🔜"}],a:"el domingo pasado"},
+       {type:"listen",say:"Have you ever been to a zoo? Yes, I went to the zoo last Sunday.",q:"¿Cuándo fue al zoológico?",opts:[{k:"last Sunday"},{k:"yesterday"},{k:"today"}],a:"last Sunday"},
        {type:"choose",q:"Elige la pregunta correcta",prompt:"❓ (hace dos días)",opts:["What did you do two days ago?","What have you done two days ago?","What you did two days ago?"],a:"What did you do two days ago?"},
        {type:"order",q:"Ordena la oración",words:["I","saw","a","whale","last","summer."],a:"I saw a whale last summer."},
        {type:"choose",q:"Lee y elige",prompt:"«I've lost my phone! I last saw it in the kitchen this morning.»",opts:["No encuentra su teléfono.","Encontró su teléfono.","Compró un teléfono."],a:"No encuentra su teléfono."},
@@ -3850,7 +3862,7 @@ const G={
        {type:"listen",say:"Our class has twenty-eight students.",q:"¿Cuántos alumnos hay?",opts:[{k:"28"},{k:"82"},{k:"18"}],a:"28"},
        {type:"listen",say:"The train to the city leaves from platform six.",q:"¿De qué andén sale?",opts:[{k:"6"},{k:"16"},{k:"60"}],a:"6"},
        {type:"listen",say:"My teacher's name is Mrs Pérez. That's P-E-R-E-Z.",q:"¿Cómo se escribe?",opts:[{k:"Pérez"},{k:"Peres"},{k:"Pirez"}],a:"Pérez"},
-       {type:"listen",say:"The swimming lesson is on Wednesday afternoon.",q:"¿Cuándo es la clase?",opts:[{k:"miércoles en la tarde",em:"🏊"},{k:"martes en la mañana",em:"🌅"},{k:"jueves en la noche",em:"🌙"}],a:"miércoles en la tarde"},
+       {type:"listen",say:"The swimming lesson is on Wednesday afternoon.",q:"¿Cuándo es la clase?",opts:[{k:"Wednesday afternoon"},{k:"Tuesday morning"},{k:"Thursday evening"}],a:"Wednesday afternoon"},
        {type:"listen",say:"Meet me at half past three outside the library.",q:"¿A qué hora se ven?",opts:[{k:"3:30"},{k:"2:30"},{k:"3:15"}],a:"3:30"},
        {type:"listen",say:"The museum is closed on Mondays.",q:"¿Qué día cierra?",opts:[{k:"lunes"},{k:"domingo"},{k:"viernes"}],a:"lunes"},
        {type:"listen",say:"It's about fifteen kilometres from here.",q:"¿Qué tan lejos está?",opts:[{k:"15 km"},{k:"50 km"},{k:"5 km"}],a:"15 km"},
@@ -4005,6 +4017,16 @@ document.querySelectorAll(".roles button").forEach(b=>b.addEventListener("click"
 
 /* ---------------- Vista alumno ---------------- */
 const XS=[22,58,80,46,18,50,82];
+/* Dónde se para el muñequito: en la última base que resolvió en este grado (la más reciente).
+   Si todavía no resuelve ninguna, regresa null y se para en la primera que le toca. */
+function standPageId(g){
+  const ids=new Set(),order=[];
+  G[g].units.forEach((u,i)=>{const sp=SPECIAL_BY[unitId(g,i)];[...u.pages,...(sp?[sp]:[])].forEach(p=>{ids.add(p.id);order.push(p.id);});});
+  const mine=(state.log||[]).filter(e=>e.kid===state.kid&&e.t&&ids.has(e.id)&&state.done[e.id]).sort((a,b)=>b.t-a.t)[0];
+  if(mine)return mine.id;
+  return order.filter(id=>state.done[id]).pop()||null; // avance viejo sin fecha: la última del camino
+}
+window.standPageId=standPageId;
 function renderKid(){
   if(state.nudge&&state.nudge[state.kid]){const m=state.nudge[state.kid];delete state.nudge[state.kid];save();setTimeout(()=>toast("📌 "+m,4000,"warn"),400);}
   const T=trialOn();
@@ -4017,6 +4039,7 @@ function renderKid(){
   $("#nb-title").textContent=state.grade+".º · "+d.title;
   $("#nb-level").textContent=d.level;
   const U=$("#units");U.innerHTML="";
+  const standId=standPageId(state.grade),meOn=`<span class="me-on">${monoSVG(myAvatar(),74,"mono")}${charSVG(buddy(),34,"bud")}</span>`;
   let nowSet=false;
   d.units.forEach((u,i)=>{
     const isle=el("section",{class:"isle"+(u.pages.length?"":" soon")});
@@ -4044,14 +4067,14 @@ function renderKid(){
       else b.addEventListener("click",()=>{sfx("tap");openLesson(p);});
       st.append(b);
       st.append(el("span",{class:"lbl"},p.t));
-      if(isNow)st.insertAdjacentHTML("afterbegin",`<span class="me-on">${monoSVG(myAvatar(),74,"mono")}${charSVG(buddy(),34,"bud")}</span>`);
+      if(standId?p.id===standId:isNow)st.insertAdjacentHTML("afterbegin",meOn);
       trail.append(st);
     });
     if(sp){const done=!!state.done[sp.id],j=stops.length-1,tl=pageTrialLocked(sp);
       const st=el("div",{class:"stop special"+(done?" done":"")+(tl?" locked":""),style:`left:${pts[j][0]}%;top:${pts[j][1]}px`});
       const b=el("button",{"aria-label":`Lección especial, opcional, ${PTS_SPECIAL} puntos extra${done?", terminada":tl?", se abre con el Plan Familia":""}`},done?`<svg viewBox="0 0 60 60"><use href="#st-bonus"/></svg>`:tl?"🔒":"★");
       b.addEventListener("click",()=>{if(tl){sfx("bad");trialGate();return;}sfx("tap");openLesson(sp);});
-      st.append(b,el("span",{class:"lbl"},`Especial · +${PTS_SPECIAL}`));trail.append(st);}
+      st.append(b,el("span",{class:"lbl"},`Especial · +${PTS_SPECIAL}`));if(sp.id===standId)st.insertAdjacentHTML("afterbegin",meOn);trail.append(st);}
     isle.append(trail);U.append(isle);
   });
   const A=$("#album");A.innerHTML="";
@@ -4169,10 +4192,22 @@ $("#p-close").addEventListener("click",closeLesson);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&L)closeLesson();});
 const KIND={listen:"Listening",choose:"Reading",match:"Reading",order:"Writing",spell:"Writing",speak:"Speaking"};
 
+/* Opciones con dibujo: el dibujo solo se muestra sin texto cuando la respuesta es la palabra que se oye
+   ("¿Qué escuchaste?" → 🌋). Si la respuesta es en español, una idea (cuándo, por qué, sí/no) o dos dibujos
+   se parecen, se agrega el texto debajo para que la pregunta y sus opciones digan lo mismo. */
+const ES_OPT=/[áéíóúñ]|^(sí|no)$|\b(el|la|los|las|del|al|de|en|con|un|una|que|por|porque|su|sus|muy|nunca|ayer|hoy|mañana)\b/i;
+function emCaption(ex){
+  if(ex.cap)return true;
+  const ems=ex.opts.map(o=>o.em);
+  if(new Set(ems).size<ems.length)return true;
+  if(ex.opts.some(o=>ES_OPT.test(o.k)))return true;
+  return !(ex.say||"").toLowerCase().includes(String(ex.a).toLowerCase());
+}
 function setReady(v){$("#p-check").disabled=!v;}
 function renderEx(){
   const ex=L.ex[idx];ans=null;checked=false;tries=0;
   $("#p-bar").style.width=(idx/L.ex.length*100)+"%";
+  $("#p-count").textContent=`${idx+1}/${L.ex.length}`;$("#p-count").setAttribute("aria-label",`Ejercicio ${idx+1} de ${L.ex.length}`);
   $("#p-msg").textContent="";$("#p-msg").className="msg";
   $("#p-check").textContent="Revisar";setReady(false);$("#p-foot").style.display="flex";
   const B=$("#p-body");B.innerHTML="";
@@ -4182,7 +4217,8 @@ function renderEx(){
   if(ex.nota)wrap.append(el("p",{class:"nota"},ex.nota));
   if(ex.type==="listen"){
     const btn=el("button",{class:"listen",on:{click:()=>speak(ex.say)}},`<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#1E2A5A"/><path d="M16 8a5 5 0 0 1 0 8M18.5 5.5a8.5 8.5 0 0 1 0 13" fill="none" stroke="#1E2A5A" stroke-width="2" stroke-linecap="round"/></svg> Escuchar`);
-    wrap.append(btn);wrap.append(options(ex.opts.map(o=>({k:o.k,html:o.img?`<svg width="96" height="72"><use href="#${o.img}"/></svg>${o.k}`:o.sw?`<span class="swatch" style="background:${o.sw}"></span>`:o.em?`<span class="emo" aria-hidden="true">${o.em}</span>`:o.big?`<span class="big">${o.k}</span>`:o.k,label:(o.sw||o.em)?o.k:null}))));
+    const cap=emCaption(ex);
+    wrap.append(btn);wrap.append(options(ex.opts.map(o=>({k:o.k,html:o.img?`<svg width="96" height="72"><use href="#${o.img}"/></svg>${o.k}`:o.sw?`<span class="swatch" style="background:${o.sw}"></span>`:o.em?`<span class="emo" aria-hidden="true">${o.em}</span>${cap?`<span class="cap" aria-hidden="true">${o.k}</span>`:""}`:o.big?`<span class="big">${o.k}</span>`:o.k,label:(o.sw||o.em)?o.k:null}))));
     setTimeout(()=>speak(ex.say),300);
   }
   if(ex.type==="choose"){
@@ -4281,7 +4317,7 @@ function finish(){
   const fresh=allChars().filter(c=>c.won&&!before.includes(c.key));
   const pts=first?(L.special?PTS_SPECIAL:PTS_PAGE):0;
   const trialAll=trialOn()&&TRIAL.pages.every(id=>state.done[id]); // acabó la prueba gratis
-  $("#p-bar").style.width="100%";$("#p-foot").style.display="none";
+  $("#p-bar").style.width="100%";$("#p-count").textContent=`${L.ex.length}/${L.ex.length}`;$("#p-foot").style.display="none";
   $("#p-body").innerHTML=`<div class="done"><svg class="prize" viewBox="0 0 60 60"><use href="#${L.sticker}"/></svg>
     <h2>${L.special?"¡Lección especial completa!":"¡Ganaste una estampa!"}</h2>
     ${pts?`<div class="pts-won">+${pts} puntos${L.special?" extra":""}</div>`:""}
@@ -4792,7 +4828,7 @@ const SPECIAL={
     {type:"choose",q:"¿Qué significa «I don't mind»?",prompt:"🤷",opts:["me da igual","no me gusta","no entiendo"],a:"me da igual"},
     {type:"speak",q:"Elige y explica",phrase:"I'd rather go to the beach than the city because the beach is more relaxing."}]},
   g6u1:{t:"Experience challenge",s:"Lección especial",sk:["L","R","W","S"],ex:[
-    {type:"listen",say:"Have you ever seen a volcano? Yes, I have. I saw Popocatépetl last year.",q:"¿Cuándo vio el volcán?",opts:[{k:"el año pasado",em:"🌋"},{k:"nunca",em:"🚫"},{k:"ayer",em:"📅"}],a:"el año pasado"},
+    {type:"listen",say:"Have you ever seen a volcano? Yes, I have. I saw Popocatépetl last year.",q:"¿Cuándo vio el volcán?",opts:[{k:"last year"},{k:"yesterday"},{k:"today"}],a:"last year"},
     {type:"choose",q:"Elige el participio",prompt:"speak →",opts:["spoken","spoke","speaked"],a:"spoken"},
     {type:"match",q:"Une cada palabra con su significado",pairs:[["already","ya (afirmando)"],["just","hace un momento"],["never","nunca"]],small:true},
     {type:"choose",q:"Completa",prompt:"She hasn't called me ___.",opts:["yet","already","just"],a:"yet"},
@@ -4969,7 +5005,7 @@ const ROSTER=[["Mateo G.","1.º A",4,70,55,60,48,1],["Ana L.","1.º A",3,62,40,5
 const GROUPS=[["1.º A","Miss Esmeralda",24,15],["2.º A","Miss Esmeralda",26,17],["3.º A","Miss Esmeralda",28,19],["4.º A","Miss Adri",25,14],["5.º A","Miss Adri",27,20],["6.º A","Miss Adri",23,12]];
 // Promedio de aciertos por grupo: Listening, Reading, Writing, Speaking
 const GROUP_SK={"1.º A":[71,58,50,52],"2.º A":[74,66,54,50],"3.º A":[72,64,55,41],"4.º A":[66,72,58,48],"5.º A":[90,84,76,70],"6.º A":[48,52,46,38]};
-const SAMPLE_FAMS=[{name:"Laura Ramírez",phone:"5512345678",kids:"Sofía, Mateo",group:"3.º A, 1.º A",pay:"Al día"},{name:"Jorge Pérez",phone:"5587654321",kids:"Valeria",group:"3.º A",pay:"Prueba · 3 días"},{name:"Ana Hernández",phone:"5511223344",kids:"Diego",group:"3.º A",pay:"Vencido"}];
+const SAMPLE_FAMS=[{name:"Laura Ramírez",phone:"5512345678",kids:[{name:"Sofía",pin:["🐶","🌙","⭐"]},{name:"Mateo",pin:["🚗","🍎","🐟"]}],group:"3.º A, 1.º A",pay:"Al día"},{name:"Jorge Pérez",phone:"5587654321",kids:[{name:"Valeria",pin:["🌈","🐱","🎈"]}],group:"3.º A",pay:"Prueba · 3 días"},{name:"Ana Hernández",phone:"5511223344",kids:[{name:"Diego",pin:["⭐","🚗","🐶"]}],group:"3.º A",pay:"Vencido"}];
 const PRICE=129,PAYING=41,OVERDUE=3;
 const money=n=>"$"+n.toLocaleString("es-MX",{minimumFractionDigits:2,maximumFractionDigits:2});
 const lastTxt=d=>d==null?'<span style="color:var(--muted)">Nunca</span>':d===0?"Hoy":d===1?"Ayer":`Hace ${d} días`;
@@ -5032,8 +5068,10 @@ function renderAdmin(){
   $("#ad-alerts").querySelectorAll("[data-to]").forEach(b=>b.addEventListener("click",()=>{const t=b.dataset.to;if(t.startsWith("g:"))goGroup(t.slice(2));else adTab(t);}));
   $("#ad-money").innerHTML=`<span>${PAYING} suscripciones × $${PRICE}</span><b>${money(total)}</b><span>IVA 16 % incluido</span><b>${money(iva)}</b><span>Comisiones de cobro (aprox. 3.6 %)</span><b>−${money(fee)}</b><span class="tot">Queda para Bright Minds</span><b class="tot">${money(total-iva-fee)}</b>`;
   const payChip=p=>`<span class="chip ${p==="Al día"?"g":p==="Vencido"?"r":"y"}">${p}</span>`;
-  $("#adm-families").innerHTML=fams.map(f=>`<tr><td>${f.parent.name}</td><td>${f.parent.phone}</td><td>${f.kids.map(k=>k.name).join(", ")}</td><td>${f.kids.map(k=>k.group).join(", ")}</td><td>${payChip("Prueba · demo")}</td></tr>`).join("")+
-    SAMPLE_FAMS.map(f=>`<tr><td>${f.name} <span style="color:var(--muted);font-size:12px">(ejemplo)</span></td><td>${f.phone}</td><td>${f.kids}</td><td>${f.group}</td><td>${payChip(f.pay)}</td></tr>`).join("");
+  const kidPins=(f,ph)=>f.kids.map(k=>{const msg=encodeURIComponent(`Hola, soy Miss Esmeralda. La clave de dibujos de ${firstName(k.name)} para entrar a Bright Minds en Casa es: ${(k.pin||[]).join(" ")}`);
+    return `<div class="ad-pin"><span>${firstName(k.name)}</span>${k.pin?pinShow(k.pin):'<span style="color:var(--muted)">Sin clave</span>'}${k.pin?`<a class="ad-btn" target="_blank" rel="noopener" href="https://wa.me/52${ph}?text=${msg}" aria-label="Mandar la clave de ${firstName(k.name)} por WhatsApp">Mandar</a>`:""}</div>`;}).join("");
+  $("#adm-families").innerHTML=fams.map(f=>`<tr><td>${f.parent.name}</td><td>${f.parent.phone}</td><td>${kidPins(f,f.parent.phone)}</td><td>${f.kids.map(k=>k.group).join(", ")}</td><td>${payChip("Prueba · demo")}</td></tr>`).join("")+
+    SAMPLE_FAMS.map(f=>`<tr><td>${f.name} <span style="color:var(--muted);font-size:12px">(ejemplo)</span></td><td>${f.phone}</td><td>${kidPins(f,f.phone)}</td><td>${f.group}</td><td>${payChip(f.pay)}</td></tr>`).join("");
   $("#ad-content").innerHTML=[1,2,3,4,5,6].map(g=>{const ps=G[g].units.flatMap(u=>u.pages.filter(p=>p.ex));return `<tr><td><b>${g}.º</b> · ${G[g].title}</td><td>${G[g].level}</td><td>${G[g].units.length}</td><td>${ps.length}</td><td>${ps.reduce((a,p)=>a+p.ex.length,0)}</td></tr>`;}).join("");
   renderGroups();renderRoster();fillAssign();renderCodes();
 }
@@ -5051,6 +5089,11 @@ state.family=state.family||null;
 const cleanCode=c=>c.toUpperCase().replace(/[^A-Z0-9]/g,"").replace(/^(.{4})(.+)$/,"$1-$2");
 function newCode(group){const g=group.replace(/[^0-9A-Z]/gi,"").toUpperCase();let c;do{c="BM"+g+"-"+Array.from({length:4},()=>CODE_CHARS[Math.floor(Math.random()*CODE_CHARS.length)]).join("");}while(state.codes[c]);return c;}
 const initials=n=>n.split(" ")[0][0].toUpperCase();
+/* Clave de dibujos: entre hermanos de la misma cuenta no se repite (ni con los mismos 3 dibujos en otro orden),
+   para que no se confundan al entrar en el mismo celular. */
+const pinKey=p=>[...(p||[])].sort().join("");
+const pinTwin=(pin,kids,skip)=>(kids||[]).find(k=>k.name!==skip&&k.pin&&pinKey(k.pin)===pinKey(pin));
+const pinShow=p=>`<span class="pin-show" aria-label="Clave: ${(p||[]).join(", ")}">${(p||[]).join(" ")}</span>`;
 
 let tab="choose",wiz=null,adminOn=false;
 function go(role){show(role);}
@@ -5063,6 +5106,7 @@ function renderAccess(){
   else if(tab==="activate"){if(wiz)renderWizard(A);else renderCodeStep(A);}
   else if(tab==="parent")renderParentLogin(A);
   else if(tab==="kidlogin")renderKidLogin(A);
+  else if(tab==="recover")renderRecover(A);
   if(tab!=="activate"||!wiz)bindBack(A);
 }
 
@@ -5143,6 +5187,9 @@ function renderWizard(A){
     A.querySelectorAll(".pics button").forEach(b=>b.addEventListener("click",()=>{if(w.pin.length<3&&!w.pin.includes(b.dataset.p)){w.pin.push(b.dataset.p);renderAccess();}}));
     $("#w-clear").addEventListener("click",()=>{w.pin=[];renderAccess();});
     $("#w-done").addEventListener("click",()=>{
+      const fam0=state.family,sibs=fam0&&fam0.parent.phone===w.parent.phone?fam0.kids.filter(k=>!(k.trial&&!w.kid.trial&&firstName(k.name)===firstName(w.kid.name))):[];
+      const twin=pinTwin(w.pin,sibs,w.kid.name);
+      if(twin){w.pin=[];renderAccess();$("#w-err").textContent=`Esos 3 dibujos ya son la clave de ${firstName(twin.name)}. Elige otros para que no se confundan.`;return;}
       if(!w.kid.trial)state.codes[w.code].used=true;
       const nk={name:w.kid.name,group:w.kid.group,teacher:w.kid.teacher,pin:w.pin,trial:!!w.kid.trial},fam=state.family;
       if(fam&&fam.parent.phone===w.parent.phone){
@@ -5198,14 +5245,56 @@ function renderKidLogin(A){
     <div class="pin-slots">${[0,1,2].map(i=>`<i>${tries[i]?"●":""}</i>`).join("")}</div>
     <div class="pics">${PICS.map(p=>`<button data-p="${p}" aria-label="${p}">${p}</button>`).join("")}</div>
     <div class="err" id="k-err" aria-live="polite"></div>
-    <p class="sub-note">¿Eres nuevo? <button class="link-btn" id="k-new">Tengo un código</button></p>`;
+    <p class="sub-note"><button class="link-btn" id="k-forgot">¿Olvidaste tus dibujos?</button> · ¿Eres nuevo? <button class="link-btn" id="k-new">Tengo un código</button></p>`;
     bindBack(A);
+    $("#k-forgot").addEventListener("click",()=>{tab="recover";renderAccess();});
     $("#k-new").addEventListener("click",()=>{tab="activate";wiz=null;renderAccess();});
     A.querySelectorAll(".who button").forEach(b=>b.addEventListener("click",()=>{who=kids[+b.dataset.i];tries=[];draw();}));
     A.querySelectorAll(".pics button").forEach(b=>b.addEventListener("click",()=>{tries.push(b.dataset.p);
       if(tries.length<3)return draw();
       if(tries.join()===who.pin.join()){state.kid=who.name;save();go("kid");}
       else{tries=[];draw();$("#k-err").textContent="Esos no son tus dibujos. ¡Inténtalo otra vez!";}}));};
+  draw();
+}
+
+/* Recuperar la clave de dibujos: la ve papá o mamá con el código de WhatsApp, y puede elegir una nueva */
+function renderRecover(A){
+  const fam=state.family;let step="phone",who=null,pin=[];
+  const draw=()=>{
+    if(step==="phone"){
+      A.innerHTML=`${backLink("kidlogin")}<h2>Recupera la clave de dibujos</h2><p class="help">Pídele ayuda a tu mamá o papá. Le mandamos un código por WhatsApp para ver las claves de sus hijos.</p>
+        <div class="field"><label for="rc-phone">WhatsApp de papá o mamá (10 dígitos)</label><input id="rc-phone" inputmode="numeric" maxlength="10"></div>
+        <div id="rc-otp"></div><div class="err" id="rc-err" aria-live="polite"></div>
+        <button class="btn" id="rc-send">Enviarme el código</button>`;
+      bindBack(A);
+      $("#rc-send").addEventListener("click",function send(){
+        const ph=$("#rc-phone").value.replace(/\D/g,"");
+        if(ph.length!==10){$("#rc-err").textContent="El WhatsApp debe tener 10 dígitos.";return;}
+        if(!fam||fam.parent.phone!==ph){$("#rc-err").textContent="Ese número no es el de la cuenta. Escribe el WhatsApp con el que se activó.";return;}
+        $("#rc-err").textContent="";
+        $("#rc-otp").innerHTML=`<div class="field"><label for="rc-code">Código de WhatsApp <span style="color:var(--muted);font-weight:400">(en la demo: 123456)</span></label><input id="rc-code" class="code" maxlength="6" inputmode="numeric"></div>`;
+        const b=$("#rc-send");b.textContent="Ver las claves";b.removeEventListener("click",send);
+        b.addEventListener("click",()=>{if($("#rc-code").value==="123456"){step="list";draw();}else $("#rc-err").textContent="El código no coincide. Revisa el último mensaje de WhatsApp.";});
+        $("#rc-code").focus();});
+    }else if(step==="list"){
+      A.innerHTML=`${backLink("kidlogin")}<h2>Las claves de tus hijos</h2><p class="help">Tómale foto o anótala. Si prefieres, elige una nueva.</p>
+        <ul class="rc-list">${fam.kids.map((k,i)=>`<li><span class="av" aria-hidden="true">${initials(k.name)}</span><b>${firstName(k.name)}</b>${pinShow(k.pin)}<button class="ad-btn" data-i="${i}">Elegir otra</button></li>`).join("")}</ul>
+        <button class="btn" id="rc-done">Listo, a practicar</button>`;
+      bindBack(A);
+      A.querySelectorAll(".rc-list [data-i]").forEach(b=>b.addEventListener("click",()=>{who=fam.kids[+b.dataset.i];pin=[];step="new";draw();}));
+      $("#rc-done").addEventListener("click",()=>{tab="kidlogin";renderAccess();});
+    }else{
+      A.innerHTML=`<h2>Nueva clave de ${firstName(who.name)}</h2><p class="help">Elige 3 dibujos en orden, junto con ${firstName(who.name)}.</p>
+        <div class="pin-slots">${[0,1,2].map(i=>`<i>${pin[i]||""}</i>`).join("")}</div>
+        <div class="pics">${PICS.map(p=>`<button data-p="${p}" aria-label="${p}">${p}</button>`).join("")}</div>
+        <div class="err" id="rc-err" aria-live="polite"></div>
+        <div class="row-btns"><button class="btn alt" id="rc-back">Atrás</button><button class="btn" id="rc-save" ${pin.length<3?"disabled":""}>Guardar clave</button></div>`;
+      A.querySelectorAll(".pics button").forEach(b=>b.addEventListener("click",()=>{if(pin.length<3&&!pin.includes(b.dataset.p)){pin.push(b.dataset.p);draw();}}));
+      $("#rc-back").addEventListener("click",()=>{step="list";draw();});
+      $("#rc-save").addEventListener("click",()=>{const twin=pinTwin(pin,fam.kids,who.name);
+        if(twin){pin=[];draw();$("#rc-err").textContent=`Esos 3 dibujos ya son la clave de ${firstName(twin.name)}. Elige otros para que no se confundan.`;return;}
+        who.pin=pin;save();step="list";draw();toast(`Clave nueva de ${firstName(who.name)} guardada`);});
+    }};
   draw();
 }
 
