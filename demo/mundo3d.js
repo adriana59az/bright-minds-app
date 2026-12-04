@@ -275,9 +275,10 @@ function init() {
       tube.scale.y = 0.18; tube.position.y = TOP * 0.82 + 0.05; g.add(tube);
     }
     let nowFound = isles.some(x => x.userData.hasNow);
+    const il = typeof window.isleLocked === 'function' ? window.isleLocked(state.grade, i) : 0; // isla cerrada hasta terminar la anterior
     stops.forEach((p, j) => {
-      const done = !!state.done[p.id], trial = typeof pageTrialLocked === 'function' && pageTrialLocked(p), locked = !!(p.locked || !p.ex || trial);
-      let kind = p.special && !trial ? (done ? 'specialDone' : 'special') : done ? 'done' : locked ? 'locked' : 'open';
+      const done = !!state.done[p.id], trial = typeof pageTrialLocked === 'function' && pageTrialLocked(p), locked = !!(p.locked || !p.ex || trial || il);
+      let kind = p.special && !trial && !il ? (done ? 'specialDone' : 'special') : done ? 'done' : locked ? 'locked' : 'open';
       if (kind === 'open' && !nowFound) { kind = 'now'; nowFound = true; g.userData.hasNow = true; }
       const label = { done: '✓', locked: '🔒', now: '▶', open: String(j + 1), special: '★', specialDone: '★' }[kind];
       const colors = { done: C.sun, now: C.coral, open: C.white, locked: 0xD9DEE8, special: 0xFFE7A0, specialDone: C.sun };
@@ -289,7 +290,7 @@ function init() {
       const face = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 1.4), new THREE.MeshStandardMaterial({ map: padTexture(kind, label), transparent: true, roughness: 0.7 }));
       face.rotation.x = -Math.PI / 2; face.position.y = 0.545; face.receiveShadow = true; pad.add(face);
       pad.position.copy(pts[j]);
-      pad.userData = { page: p, locked, trial, kind, title: p.special ? '★ Especial +30' : p.t, j };
+      pad.userData = { page: p, locked, trial, il, kind, title: p.special ? '★ Especial +30' : p.t, j };
       top.userData.pad = pad; base.userData.pad = pad;
       pads.push(top, base);
       g.add(pad);
@@ -425,7 +426,7 @@ function init() {
   renderer.domElement.addEventListener('pointerup', e => {
     if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 8) return;
     const pad = pick(e); if (!pad) return;
-    if (pad.userData.locked) { if (typeof sfx === 'function') sfx('bad'); if (pad.userData.trial && typeof trialGate === 'function') trialGate(); return; }
+    if (pad.userData.locked) { if (typeof sfx === 'function') sfx('bad'); if (pad.userData.trial && typeof trialGate === 'function') trialGate(); else if (pad.userData.il && window.isleLockToast) window.isleLockToast(pad.userData.il); return; }
     if (typeof sfx === 'function') sfx('tap');
     openLesson(pad.userData.page);
   });

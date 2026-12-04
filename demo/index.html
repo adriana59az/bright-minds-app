@@ -506,6 +506,26 @@ body:not([data-view=home]) .roles{margin-left:auto;width:auto}
 .stop.special.done button{background:var(--sun);border-style:solid}
 .stop.special .lbl{background:var(--sun)}
 .chest.friends{margin-top:24px;background:#DDEEFB}
+.chest.dips{background:#FFF1C7}
+.dip-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.dip-btn{border:0;background:none;padding:0;text-align:inherit}
+.dip-btn:hover .diploma{transform:rotate(-1deg) translateY(-2px)}
+.diploma{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;background:#FFFDF4;border:3px solid var(--ink);border-radius:16px;box-shadow:5px 5px 0 var(--ink);outline:3px dashed var(--sun);outline-offset:-10px;padding:22px 20px 18px;max-width:420px;margin:8px auto;font-size:15px;transition:transform .15s}
+.diploma small{font-weight:800;color:var(--sky);letter-spacing:1px;text-transform:uppercase;font-size:12px}
+.diploma .dp-t{font-family:"Baloo 2",system-ui,sans-serif;font-size:36px;line-height:1;color:var(--coral)}
+.diploma .dp-to{color:var(--muted);font-size:13px;margin-top:6px}
+.diploma .dp-name{font-family:"Baloo 2",system-ui,sans-serif;font-size:28px;line-height:1.1;border-bottom:3px solid var(--ink);padding:0 18px 2px;margin-bottom:4px}
+.diploma .dp-foot{color:var(--muted);font-size:13px;margin-top:6px;padding:0 34px}
+.diploma .dp-seal{position:absolute;top:-14px;right:-10px;width:48px;height:48px;border-radius:50%;background:var(--sun);border:3px solid var(--ink);display:grid;place-items:center;font-size:24px;box-shadow:2px 2px 0 var(--ink)}
+.diploma .dp-bri{position:absolute;bottom:8px;left:10px;width:34px;height:34px}
+.diploma.mini{padding:16px 10px 12px;font-size:12px;box-shadow:3px 3px 0 var(--ink);margin:6px 0}
+.diploma.mini .dp-t{font-size:24px}.diploma.mini .dp-name{font-size:19px;padding:0 8px}
+.diploma.mini .dp-seal{width:32px;height:32px;font-size:16px;top:-10px;right:-6px}
+.diploma.mini .dp-bri{width:22px;height:22px;bottom:4px;left:6px}.diploma.mini .dp-foot{font-size:11px;padding:0 18px}
+.isle-win{margin:14px 0;padding:12px;border-radius:16px;background:#FFF1C7;border:2px solid var(--ink)}
+.isle-win h3{font-size:22px;font-weight:800;margin-bottom:6px}
+.lock-note{display:inline-block;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:2px 12px;font-weight:800;font-size:14px;margin-top:6px}
+@media (prefers-reduced-motion: reduce){.diploma{transition:none}.dip-btn:hover .diploma{transform:none}}
 .chest.friends h3 .cnt{margin-left:auto;font-size:18px;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:0 12px}
 .chest.friends h4{font-family:"Baloo 2",system-ui,sans-serif;font-size:17px;margin:12px 0 6px}
 .chars-help{margin:-4px 0 4px;color:var(--muted);font-size:14px}
@@ -838,6 +858,10 @@ body:not([data-view=home]) .roles{margin-left:auto;width:auto}
         <h3><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="16" width="32" height="20" rx="3" fill="#B9773F" stroke="#1E2A5A" stroke-width="3"/><path d="M4 18a16 10 0 0 1 32 0" fill="#D08A4C" stroke="#1E2A5A" stroke-width="3"/><rect x="17" y="18" width="6" height="7" rx="1" fill="#FFC93C" stroke="#1E2A5A" stroke-width="2"/></svg>Mi cofre de estampas</h3>
         <div class="slots" id="album"></div>
       </div>
+      <div class="chest friends dips">
+        <h3><span aria-hidden="true" style="font-size:30px">🎓</span>Mis diplomas<span class="cnt" id="dips-count"></span></h3>
+        <div id="diplomas"></div>
+      </div>
       <div class="chest friends">
         <h3><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><use href="#bri"/></svg>Mis personajes<span class="cnt" id="chars-count"></span></h3>
         <div id="chars"></div>
@@ -1029,6 +1053,13 @@ body:not([data-view=home]) .roles{margin-left:auto;width:auto}
   <div class="sheet">
     <div class="sheet-top"><button class="close" id="tg-x" aria-label="Cerrar">✕</button></div>
     <div class="tg-body" id="tg-body"></div>
+  </div>
+</div>
+<!-- ===== DIPLOMA EN GRANDE ===== -->
+<div class="player" id="dip-view" role="dialog" aria-modal="true" aria-label="Diploma">
+  <div class="sheet">
+    <div class="sheet-top"><button class="close" id="dip-x" aria-label="Cerrar">✕</button></div>
+    <div class="tg-body" id="dip-body"></div>
   </div>
 </div>
 <!-- ===== JUEGOS DE PALABRAS ===== -->
@@ -1418,11 +1449,11 @@ const G={
        {type:"choose",q:"Suma y elige",prompt:"10 + 2 = ___",opts:["twelve","twenty","eleven"],a:"twelve"},
        {type:"speak",q:"Cuenta en voz alta",phrase:"Eleven, twelve, thirteen, fourteen, fifteen!"}]},
      {id:"g1u1p8",t:"My name is…",s:"Preséntate",sk:["W","S"],sticker:"st-heart",ex:[
-       {type:"choose",q:"Elige la respuesta",prompt:"What's your name?",opts:["My name is Sofi.","I'm fine.","Good night!"],a:"My name is Sofi."},
+       {type:"choose",q:"Elige la respuesta",prompt:"What's your name?",opts:["My name is {name}.","I'm fine.","Good night!"],a:"My name is {name}."},
        {type:"order",q:"Ordena la oración",words:["My","name","is","Ana."],a:"My name is Ana."},
        {type:"order",q:"Ordena la pregunta",words:["What's","your","name?"],a:"What's your name?"},
        {type:"spell",q:"Deletrea el nombre",say:"Tom. T, O, M.",prompt:"👦",word:"Tom"},
-       {type:"speak",q:"Dilo en voz alta",phrase:"Hello! My name is Sofi."},
+       {type:"speak",q:"Dilo en voz alta",phrase:"Hello! My name is {name}."},
        {type:"listen",say:"Hello! My name is Leo.",q:"¿Cómo se llama el niño?",opts:[{k:"Leo"},{k:"Luis"},{k:"Lalo"}],a:"Leo"},
        {type:"choose",q:"¿Qué le preguntaron?",prompt:"❓ … My name is Tom.",opts:["What's your name?","How are you?","What day is it?"],a:"What's your name?"},
        {type:"order",q:"Ordena la oración",words:["Nice","to","meet","you!"],a:"Nice to meet you!"},
@@ -1434,7 +1465,7 @@ const G={
        {type:"choose",q:"¿Qué día sigue?",prompt:"Friday, Saturday, ___",opts:["Sunday","Monday","Thursday"],a:"Sunday"},
        {type:"listen",say:"eighteen",q:"¿Qué número escuchaste?",opts:[{k:"8",big:1},{k:"18",big:1},{k:"80",big:1}],a:"18"},
        {type:"spell",q:"Escucha y deletrea",say:"dog",prompt:"🐶",word:"dog"},
-       {type:"speak",q:"Dilo en voz alta",phrase:"Good morning! My name is Sofi."},
+       {type:"speak",q:"Dilo en voz alta",phrase:"Good morning! My name is {name}."},
        {type:"match",q:"Une cada número con su palabra",pairs:[["5","five"],["12","twelve"],["20","twenty"]]},
        {type:"listen",say:"Wednesday",q:"¿Qué día escuchaste?",opts:[{k:"Wednesday"},{k:"Tuesday"},{k:"Thursday"}],a:"Wednesday"},
        {type:"order",q:"Ordena la oración",words:["My","name","is","Leo."],a:"My name is Leo."},
@@ -3993,6 +4024,22 @@ function curKid(){const f=state.family;return f&&f.kids.find(k=>k.name===state.k
 function trialOn(){try{if(adminOn)return false;}catch(e){} // el admin ve todo
   const k=curKid();return !!(k&&k.trial);}
 function pageTrialLocked(p){return trialOn()&&!TRIAL.pages.includes(p.id);}
+/* Islas en orden: una isla se abre cuando el niño termina todas las páginas de las anteriores
+   (la lección especial es opcional y no cuenta). En modo administrador todo está abierto. */
+const islePages=(g,i)=>{const u=G[g].units[i];return u?u.pages.filter(p=>p.ex):[];};
+const isleDone=(g,i)=>{const ps=islePages(g,i);return ps.length>0&&ps.every(p=>state.done[p.id]);};
+function isleLocked(g,i){
+  let adm=false;try{adm=adminOn;}catch(e){}
+  if(adm)return 0;
+  for(let k=0;k<i;k++)if(islePages(g,k).length&&!isleDone(g,k))return k+1; // regresa la isla que falta terminar
+  return 0;}
+window.isleLocked=isleLocked;
+function pageIsleLock(p){
+  for(const g in G)for(let i=0;i<G[g].units.length;i++){const u=G[g].units[i],sp=SPECIAL_BY[unitId(g,i)];
+    if(u.pages.includes(p)||sp===p)return isleLocked(+g,i);}
+  return 0;}
+function isleLockToast(k){sfx("bad");toast(`🔒 Primero termina la Isla ${k}. ¡Tú puedes!`,2600,"warn");}
+window.isleLockToast=isleLockToast;
 const $=s=>document.querySelector(s);
 const el=(tag,attrs={},html="")=>{const e=document.createElement(tag);for(const k in attrs){if(k==="on")for(const ev in attrs.on)e.addEventListener(ev,attrs.on[ev]);else e.setAttribute(k,attrs[k]);}if(html)e.innerHTML=html;return e;};
 const SK={L:"Listening",S:"Speaking",R:"Reading",W:"Writing"};
@@ -4056,13 +4103,16 @@ function renderKid(){
       <path d="${dPath}" fill="none" stroke="#5E9E4C" stroke-width="22" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
       <path d="${dPath}" fill="none" stroke="#F7DFA6" stroke-width="14" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
       <path d="${dPath}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`;
+    const il=isleLocked(state.grade,i);
+    if(il)isle.classList.add("isle-lock"),isle.querySelector(".what").insertAdjacentHTML("afterend",`<p class="lock-note">🔒 Se abre cuando termines la Isla ${il}</p>`);
     u.pages.forEach((p,j)=>{
-      const done=!!state.done[p.id],tl=pageTrialLocked(p),locked=p.locked||!p.ex||tl;
+      const done=!!state.done[p.id],tl=pageTrialLocked(p),locked=p.locked||!p.ex||tl||!!il;
       let cls="stop"+(done?" done":"")+(locked?" locked":"");
       const isNow=!done&&!locked&&!nowSet;if(isNow){cls+=" now";nowSet=true;}
       const st=el("div",{class:cls,style:`left:${pts[j][0]}%;top:${pts[j][1]}px`});
       const b=el("button",{"aria-label":`${p.t}${done?", terminada":locked?", bloqueada":""}`},done?`<svg viewBox="0 0 60 60"><use href="#${p.sticker}"/></svg>`:locked?"🔒":isNow?"▶":String(j+1));
       if(tl&&p.ex){b.title="Se abre con el Plan Familia";b.addEventListener("click",()=>{sfx("bad");trialGate();});}
+      else if(il&&p.ex){b.title=`Se abre al terminar la Isla ${il}`;b.addEventListener("click",()=>isleLockToast(il));}
       else if(locked){b.disabled=true;b.title="Se abre más adelante";}
       else b.addEventListener("click",()=>{sfx("tap");openLesson(p);});
       st.append(b);
@@ -4070,10 +4120,10 @@ function renderKid(){
       if(standId?p.id===standId:isNow)st.insertAdjacentHTML("afterbegin",meOn);
       trail.append(st);
     });
-    if(sp){const done=!!state.done[sp.id],j=stops.length-1,tl=pageTrialLocked(sp);
+    if(sp){const done=!!state.done[sp.id],j=stops.length-1,tl=pageTrialLocked(sp)||!!il;
       const st=el("div",{class:"stop special"+(done?" done":"")+(tl?" locked":""),style:`left:${pts[j][0]}%;top:${pts[j][1]}px`});
       const b=el("button",{"aria-label":`Lección especial, opcional, ${PTS_SPECIAL} puntos extra${done?", terminada":tl?", se abre con el Plan Familia":""}`},done?`<svg viewBox="0 0 60 60"><use href="#st-bonus"/></svg>`:tl?"🔒":"★");
-      b.addEventListener("click",()=>{if(tl){sfx("bad");trialGate();return;}sfx("tap");openLesson(sp);});
+      b.addEventListener("click",()=>{if(il&&!pageTrialLocked(sp))return isleLockToast(il);if(tl){sfx("bad");trialGate();return;}sfx("tap");openLesson(sp);});
       st.append(b,el("span",{class:"lbl"},`Especial · +${PTS_SPECIAL}`));if(sp.id===standId)st.insertAdjacentHTML("afterbegin",meOn);trail.append(st);}
     isle.append(trail);U.append(isle);
   });
@@ -4086,7 +4136,7 @@ function renderKid(){
   $(".hello h1").textContent=`Hi, ${kidFirst()}!`;
   $("#me-btn").innerHTML=`${monoSVG(me,60,"mono",true)}${charSVG(buddy(),34,"bud")}<span class="pen" aria-hidden="true">✏️</span>`;
   $("#nb-guide").innerHTML=`${charSVG(gd,38)}<span>Guía de ${state.grade}.º: ${gd.n} <small>${gd.won?"· ¡ya es tuyo!":"· lo ganas al terminar el grado"}</small></span>`;
-  renderChars();
+  renderChars();renderDiplomas();
   if(!me&&!$("#avmaker").classList.contains("on")&&$("#v-kid").classList.contains("on"))openMaker(true);
   const use3d=!!window.World3D&&!state.lite;
   $("#world3d").hidden=!use3d;$("#units").hidden=use3d;
@@ -4184,9 +4234,15 @@ function speak(t){
   }catch(e){voiceHelp();}
 }
 let runT0=0,runBad=0,runSaid="";
+/* En el contenido, {name} se cambia por el primer nombre del niño que entró ("My name is Adriana.") */
+function withName(p){
+  const raw=JSON.stringify(p);if(!raw.includes("{name}"))return p;
+  const n=(state.kid?kidFirst():"Bri").replace(/[\\"]/g,"");
+  return JSON.parse(raw.split("{name}").join(n));}
 function openLesson(p){
   if(pageTrialLocked(p))return trialGate();
-  L=p;idx=0;runT0=Date.now();runBad=0;runSaid="";lastFocus=document.activeElement;$("#player").classList.add("on");renderEx();$("#p-close").focus();}
+  const il=pageIsleLock(p);if(il)return isleLockToast(il);
+  L=withName(p);idx=0;runT0=Date.now();runBad=0;runSaid="";lastFocus=document.activeElement;$("#player").classList.add("on");renderEx();$("#p-close").focus();}
 function closeLesson(){$("#player").classList.remove("on");clearTimeout(sayTimer);try{speechSynthesis.cancel()}catch(e){};L=null;renderKid();if(lastFocus)lastFocus.focus();}
 $("#p-close").addEventListener("click",closeLesson);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&L)closeLesson();});
@@ -4309,7 +4365,7 @@ $("#p-check").addEventListener("click",()=>{
   $("#p-check").textContent="Continuar";
 });
 function finish(){
-  const before=wonKeys(),first=!state.done[L.id];
+  const before=wonKeys(),first=!state.done[L.id],PI=PAGE[L.id],isleWas=PI?isleDone(PI.g,PI.ui):true;
   state.done[L.id]=true;
   // Registro para el tablero de papás: quién, cuándo, aciertos y minutos (entre 1 y 30)
   state.log=state.log||[];state.log.push({id:L.id,kid:state.kid,t:Date.now(),ok:L.ex.length-runBad,n:L.ex.length,min:Math.min(30,Math.max(1,Math.round((Date.now()-runT0)/6e4))),said:runSaid});
@@ -4317,12 +4373,18 @@ function finish(){
   const fresh=allChars().filter(c=>c.won&&!before.includes(c.key));
   const pts=first?(L.special?PTS_SPECIAL:PTS_PAGE):0;
   const trialAll=trialOn()&&TRIAL.pages.every(id=>state.done[id]); // acabó la prueba gratis
+  const isleNew=PI&&!isleWas&&isleDone(PI.g,PI.ui); // con esta página terminó toda la isla: diploma
+  if(isleNew){setTimeout(confetti,700);setTimeout(confetti,1500);}
+  const nextU=isleNew&&G[PI.g].units[PI.ui+1];
   $("#p-bar").style.width="100%";$("#p-count").textContent=`${L.ex.length}/${L.ex.length}`;$("#p-foot").style.display="none";
   $("#p-body").innerHTML=`<div class="done"><svg class="prize" viewBox="0 0 60 60"><use href="#${L.sticker}"/></svg>
     <h2>${L.special?"¡Lección especial completa!":"¡Ganaste una estampa!"}</h2>
     ${pts?`<div class="pts-won">+${pts} puntos${L.special?" extra":""}</div>`:""}
     <p>Terminaste <b>${L.t}</b>.${L.special?"":" Ya está en tu cofre de estampas."}</p>
     ${fresh.map(c=>`<div class="won-new">${charSVG(c,72)}<div><b>¡Nuevo personaje: ${c.n}!</b><br>${c.kind==="guide"?`Es el guía de ${c.g}.º grado.`:"Es el amigo de esta isla."} Búscalo en Mis personajes.</div></div>`).join("")}
+    ${isleNew?`<div class="isle-win"><h3>🎉 ¡Felicidades, ${kidFirst()}! Terminaste la Isla ${PI.ui+1}</h3>
+      ${diplomaHTML(PI.g,PI.ui)}
+      <p>Tu diploma se guardó en <b>Mis diplomas</b>.${nextU&&nextU.pages.length?` ¡Ya se abrió la Isla ${PI.ui+2}: ${nextU.t}!`:""}</p></div>`:""}
     ${trialAll?`<p><b>¡Terminaste las ${TRIAL.pages.length} lecciones de la prueba gratis!</b> Hay muchas más islas esperándote.</p>`:""}
     <div class="row-btns" style="justify-content:center"><button class="btn${trialAll?" alt":""}" id="back">Volver al mapa</button>${trialAll?`<button class="btn" id="tf-more">¿Cómo abro todo?</button>`:""}</div></div>`;
   $("#back").addEventListener("click",closeLesson);
@@ -4589,6 +4651,32 @@ function closeMaker(saveIt){
 $("#av-done").addEventListener("click",()=>closeMaker(true));
 $("#av-cancel").addEventListener("click",()=>closeMaker(false));
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&avDraft&&$("#avmaker").dataset.first!=="1")closeMaker(false);});
+
+/* ---- Mis diplomas: uno por cada isla terminada ---- */
+function isleDate(g,i){ // cuándo terminó la isla: la última página que jugó de ella
+  const ids=islePages(g,i).map(p=>p.id),t=(state.log||[]).filter(e=>e.kid===state.kid&&e.t&&ids.includes(e.id)).reduce((a,e)=>Math.max(a,e.t),0);
+  return new Date(t||Date.now()).toLocaleDateString("es-MX",{day:"numeric",month:"long",year:"numeric"});}
+function diplomaHTML(g,i,mini){
+  const u=G[g].units[i];
+  return `<div class="diploma${mini?" mini":""}" role="img" aria-label="Diploma de ${kidFirst()} por terminar la Isla ${i+1}, ${u.t}, de ${g}.º grado">
+    <span class="dp-seal" aria-hidden="true">⭐</span>
+    <small>Bright Minds en Casa</small><b class="dp-t">Diploma</b>
+    <span class="dp-to">${mini?"":"Se entrega a"}</span><b class="dp-name">${kidFirst()}</b>
+    <span>por terminar la <b>Isla ${i+1} · ${u.t}</b></span>
+    <span class="dp-foot">${g}.º grado · ${isleDate(g,i)}</span>
+    <svg class="dp-bri" viewBox="0 0 64 64" aria-hidden="true"><use href="#bri"/></svg></div>`;}
+function renderDiplomas(){
+  const box=$("#diplomas");if(!box)return;
+  const all=[];for(let g=1;g<=6;g++)G[g].units.forEach((u,i)=>{if(islePages(g,i).length)all.push([g,i]);});
+  const won=all.filter(([g,i])=>isleDone(g,i));
+  $("#dips-count").textContent=`${won.length} / ${all.length}`;
+  box.innerHTML=won.length?`<div class="dip-row">${won.map(([g,i])=>`<button class="dip-btn" data-g="${g}" data-i="${i}" aria-label="Ver diploma de la Isla ${i+1} de ${g}.º">${diplomaHTML(g,i,true)}</button>`).join("")}</div>`
+    :`<p class="chars-help">Termina todas las páginas de una isla y aquí guardas tu diploma. 🎓</p>`;
+  box.querySelectorAll(".dip-btn").forEach(b=>b.addEventListener("click",()=>{sfx("tap");
+    $("#dip-body").innerHTML=diplomaHTML(+b.dataset.g,+b.dataset.i);$("#dip-view").classList.add("on");$("#dip-x").focus();}));
+}
+$("#dip-x").addEventListener("click",()=>$("#dip-view").classList.remove("on"));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#dip-view").classList.remove("on");});
 
 /* ---- Mis personajes: colección y compañero ---- */
 function renderChars(){

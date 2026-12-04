@@ -148,6 +148,17 @@ def revisar_prueba(b, fallas):
     pg.locator(".isle").nth(0).locator(".stop button").nth(3).click()  # Mateo sí puede la 4
     jugar_pagina(pg)
     pg.click("#back")
+    # La isla 2 no se abre hasta terminar la isla 1
+    pg.locator(".isle").nth(1).locator(".stop button").nth(0).click()
+    if pg.is_visible("#player") or "Isla 1" not in pg.text_content("#toast"):
+        fallas.append("Islas: la isla 2 se abrió sin terminar la isla 1")
+    # Las actividades dicen el nombre del niño que entró, no "Sofi"
+    pid = pg.evaluate("""Object.keys(PAGE).find(id => JSON.stringify(PAGE[id].p).includes('{name}'))""")
+    pg.evaluate(f"openLesson(PAGE['{pid}'].p)")
+    texto = pg.evaluate("JSON.stringify(L.ex)")
+    if "{name}" in texto or "My name is Mateo" not in texto:
+        fallas.append(f"Nombre: en {pid} no se cambió {{name}} por Mateo")
+    pg.evaluate("closeLesson()")
     # El muñequito se para en la última base que resolvió, no en la primera pendiente
     if pg.evaluate("standPageId(1)") != "g1u1p4" or not pg.locator(".isle").nth(0).locator(".stop").nth(3).locator(".me-on").count():
         fallas.append("Muñequito: no quedó parado en la última base que resolvió Mateo (g1u1p4)")
@@ -237,7 +248,7 @@ def revisar_pistas(b, fallas):
 
 
 def main():
-    fallas, paginas = [], 0
+    fallas, paginas, diplomas = [], 0, 0
     with sync_playwright() as p:
         b = p.chromium.launch()
         pg = b.new_page(viewport={"width": 1100, "height": 900})
@@ -294,13 +305,20 @@ def main():
                         if not msg.startswith(("¡", "Great")):
                             fallas.append(f"{g}.º · isla {u + 1} · {titulo}: {ex['type']} → {msg}")
                         pg.click("#p-check")
+                    if pg.locator(".isle-win .diploma").count():
+                        diplomas += 1
                     pg.click("#back")
                     paginas += 1
         puntos = pg.evaluate("points()")
         ganados = pg.evaluate("allChars().filter(c => c.won).map(c => c.n)")
         especiales = pg.evaluate("Object.keys(SPECIAL).length")
+        islas_total = pg.evaluate("[1,2,3,4,5,6].reduce((a, g) => a + G[g].units.filter((u, i) => islePages(g, i).length).length, 0)")
+        if diplomas != islas_total:
+            fallas.append(f"Diplomas: salieron {diplomas} al terminar islas, deberían ser {islas_total}")
+        if pg.locator("#diplomas .diploma").count() != islas_total:
+            fallas.append("Diplomas: el apartado Mis diplomas no tiene uno por isla")
         b.close()
-    print(f"Páginas jugadas: {paginas} (incluye {especiales} lecciones especiales)")
+    print(f"Páginas jugadas: {paginas} (incluye {especiales} lecciones especiales) · Diplomas: {diplomas}")
     print(f"Puntos: {puntos} · Personajes ganados: {', '.join(ganados)}")
     for f in fallas + errores:
         print("FALLA:", f)
