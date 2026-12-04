@@ -560,6 +560,76 @@ body:not([data-view=home]) .roles{margin-left:auto;width:auto}
 .pw-big{font-family:"Baloo 2",system-ui,sans-serif;font-size:54px;font-weight:800;line-height:1;color:var(--grass)}
 @media (max-width:760px){#p-foot{flex-wrap:wrap;justify-content:flex-end}#p-foot .msg{flex-basis:100%}#p-foot .msg:empty{display:none}}
 @media (max-width:760px){.memo{grid-template-columns:repeat(3,1fr);gap:8px}.memo button{font-size:28px}.memo button .w{font-size:17px}.vg-letters{font-size:32px;letter-spacing:6px}}
+
+/* ---------- tablero de papás (pd-) y panel admin (ad-) ---------- */
+.pd-sub{margin:0;color:var(--muted)}
+.pd-tiles{margin-bottom:20px}
+.stat .em{float:right;font-size:24px;line-height:1}
+.pd-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:start}
+.pd-col{display:grid;gap:20px;min-width:0}
+.panel.shadow,.pd-col>.panel{box-shadow:4px 4px 0 var(--ink)}
+.pd-hw{background:var(--sun)}
+.pd-bar{height:16px;background:#fff;border:2px solid var(--ink);border-radius:999px;overflow:hidden;margin:10px 0}
+.pd-bar i{display:block;height:100%;background:var(--grass)}
+.pd-hint{font-family:"Nunito",system-ui,sans-serif;font-size:14px;color:var(--muted);font-weight:400}
+.pd-unit{border:2px solid var(--ink);border-radius:12px;margin:10px 0;overflow:hidden}
+.pd-unit>button{width:100%;display:flex;align-items:center;gap:10px;background:#fff;border:0;padding:10px 12px;text-align:left}
+.pd-unit>button b{flex:1;min-width:0}
+.pd-unit>button .pct{font-weight:800;min-width:44px;text-align:right}
+.pd-unit>button[aria-expanded=true]{background:var(--soft)}
+.pd-dots{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.pd-dots i{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);background:#fff}
+.pd-dots i.d{background:var(--grass)}
+.pd-pages{padding:2px 12px 8px}
+.pd-pages[hidden]{display:none}
+.pd-pg{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px dashed var(--rule);font-size:15px}
+.pd-pg:last-child{border-bottom:0}
+.pd-pg .t{flex:1;min-width:0}.pd-pg small{color:var(--muted)}
+.chip{font-size:12px;font-weight:700;border:1.5px solid var(--ink);border-radius:999px;padding:1px 8px;background:#fff;white-space:nowrap}
+.chip.g{background:#D8F0E2}.chip.y{background:#FFF1C7}.chip.r{background:#FCDDE5}
+.pd-skill{display:grid;grid-template-columns:110px 1fr 74px;gap:10px;align-items:center;width:100%;margin:4px 0;padding:6px;border:2px solid transparent;border-radius:10px;background:none;text-align:left}
+.pd-skill[aria-pressed=true]{border-color:var(--ink);background:var(--soft)}
+.pd-skill .track{height:16px;border-radius:999px;background:var(--soft);overflow:hidden}
+.pd-skill .track i{display:block;height:100%;border-radius:999px}
+.pd-skill b{text-align:right;font-size:14px}
+.pd-tip{background:#FFF7DE;border:2px dashed var(--ink);border-radius:12px;padding:10px 12px;font-size:15px;margin-top:8px}
+.pd-seg{display:inline-flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden;font-size:13px}
+.pd-seg button{border:0;background:#fff;padding:3px 10px;font-weight:700}
+.pd-seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.pd-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.pd-h h2{margin:0}
+.pd-week i{border:2px solid var(--ink)}
+.pd-road{display:flex;margin:8px 0 4px}
+.pd-road div{flex:1;text-align:center;font-size:12px;font-weight:700}
+.pd-road div i{display:block;height:12px;border:2px solid var(--ink);border-right:0;background:#fff;margin-bottom:2px}
+.pd-road div:first-child i{border-radius:999px 0 0 999px}
+.pd-road div:last-child i{border-right:2px solid var(--ink);border-radius:0 999px 999px 0}
+.pd-road div.d i{background:var(--grass)}
+.pd-stk{display:flex;flex-wrap:wrap;gap:6px}
+.pd-stk svg{width:40px;height:40px}
+.pd-acct{margin-top:22px;border-top:2px dashed var(--rule);padding-top:12px;font-size:14px;color:var(--muted)}
+.pd-acct summary{cursor:pointer;font-weight:700;color:var(--ink)}
+.pd-acct dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:10px 0 0;color:var(--ink)}
+.pd-acct dt{color:var(--muted)}.pd-acct dd{margin:0;font-weight:700}
+.pd-empty{color:var(--muted);font-size:15px;margin:4px 0}
+.ad-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.ad-tabs button{border:2px solid var(--ink);background:#fff;border-radius:10px;padding:6px 12px;font-weight:700;font-size:14px}
+.ad-tabs button[aria-selected=true]{background:var(--ink);color:#fff}
+#v-teacher [data-tabs]{display:none}
+#v-teacher [data-tabs].on{display:block}
+#v-teacher .stats[data-tabs].on{display:grid}
+.ad-alert{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.ad-alert:last-child{border-bottom:0}.ad-alert .t{flex:1}
+.ad-btn{border:2px solid var(--ink);border-radius:999px;padding:4px 12px;font-weight:700;font-size:13px;background:#fff;white-space:nowrap}
+.ad-btn.y{background:var(--sun)}
+.ad-heat{display:grid;grid-template-columns:56px repeat(4,1fr);gap:4px;font-size:12px;font-weight:700}
+.ad-heat div{padding:6px 2px;border-radius:6px;text-align:center;border:1.5px solid var(--ink)}
+.ad-heat .l{border:0;text-align:left;padding-left:0}
+.ad-money{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:15px}
+.ad-money b{text-align:right}.ad-money .tot{border-top:2px solid var(--ink);padding-top:4px;font-weight:800}
+.ad-foot{font-size:13px;color:var(--muted);margin:8px 0 0}
+.ad-search{font:inherit;border:2px solid var(--ink);border-radius:10px;padding:8px 12px;min-width:220px}
+@media (max-width:760px){.pd-grid{grid-template-columns:1fr}.pd-unit>button{flex-wrap:wrap}.pd-dots{order:3;width:100%;justify-content:flex-start;padding-left:26px}.pd-skill{grid-template-columns:96px 1fr 64px}.ad-heat{grid-template-columns:44px repeat(4,1fr);font-size:11px}}
 </style>
 </head>
 <body data-view="home">
@@ -749,54 +819,59 @@ body:not([data-view=home]) .roles{margin-left:auto;width:auto}
     </div>
   </section>
 
-  <!-- ===== PAPÁ ===== -->
+  <!-- ===== PAPÁ =====
+       Tablero de avances. Ya tienen cuenta: aquí no se vende nada (ni precio ni prueba gratis).
+       Su plan solo aparece al pie, en "Mi cuenta y pagos". Todo se llena en renderParent(). -->
   <section class="view" id="v-parent">
     <div class="dash-head">
-      <div><h1>Así va Sofi</h1><p>3.º grado · Escuela Primaria Justo Fernández González</p></div>
-      <div class="kid-tabs" role="group" aria-label="Hijos">
-        <button aria-pressed="true">Sofi · 3.º</button>
-        <button aria-pressed="false">Mateo · 1.º</button>
-      </div>
+      <div><h1 id="pd-hello">Hola</h1><p class="pd-sub" id="pd-sub"></p></div>
+      <div class="kid-tabs" role="group" aria-label="Hijos" id="pd-kids"></div>
     </div>
-    <div class="grid">
-      <div class="panel">
-        <h2>Avance por habilidad</h2>
-        <div id="skills"></div>
-        <p style="color:var(--muted);font-size:14px;margin:12px 0 0">Speaking va más lento: pídele que te diga en inglés su rutina de la mañana.</p>
-      </div>
-      <div class="panel plan">
-        <h2 style="color:#fff">Plan Familia</h2>
-        <div class="price">$129 <small>MXN al mes, IVA incluido</small></div>
-        <ul>
-          <li>Hasta 3 hijos en una cuenta</li>
-          <li>Lo mismo que ven en clase, para practicar en casa</li>
-          <li>Reporte semanal por WhatsApp</li>
-        </ul>
-        <div>Pagar con</div>
-        <div class="pay" role="group" aria-label="Forma de pago">
-          <button aria-pressed="true">Tarjeta</button><button aria-pressed="false">Efectivo en OXXO</button><button aria-pressed="false">Transferencia</button>
+    <div class="stats pd-tiles" id="pd-tiles"></div>
+    <div class="pd-grid">
+      <div class="pd-col">
+        <div class="panel pd-hw" id="pd-hw"></div>
+        <div class="panel">
+          <h2>Su camino en <span id="pd-grade"></span> <span class="pd-hint">· toca una unidad para ver sus páginas</span></h2>
+          <div id="pd-units"></div>
         </div>
-        <p class="note">Es opcional: la clase de inglés en la escuela no depende de este plan. En la demo no se hace ningún cobro.</p>
+        <div class="panel">
+          <h2>Lo último que hizo</h2>
+          <ul class="feed" id="pd-feed"></ul>
+        </div>
       </div>
-      <div class="panel">
-        <h2>Palabras que ya sabe</h2>
-        <div class="pw-big" id="pw-num">0</div>
-        <p style="margin:4px 0 0;font-weight:700">palabras en inglés aprendidas en lecciones y juegos</p>
-        <p style="color:var(--muted);font-size:14px;margin:8px 0 0" id="pw-last"></p>
-      </div>
-      <div class="panel">
-        <h2>Minutos de práctica esta semana</h2>
-        <div class="week" id="week"></div>
-      </div>
-      <div class="panel">
-        <h2>Lo último que hizo</h2>
-        <ul class="feed">
-          <li><span class="when">Hoy</span><span>Terminó <b>My daily routine · Página 2</b> y ganó una estampa</span></li>
-          <li><span class="when">Ayer</span><span>Grabó su voz diciendo <i>“I get up at seven.”</i></span></li>
-          <li><span class="when">Lunes</span><span>La maestra Esmeralda asignó la unidad <b>My hobbies</b></span></li>
-        </ul>
+      <div class="pd-col">
+        <div class="panel">
+          <h2>Habilidades</h2>
+          <div id="skills"></div>
+          <div class="pd-tip" id="pd-tip" aria-live="polite"></div>
+        </div>
+        <div class="panel">
+          <div class="pd-h"><h2>Práctica</h2><span class="pd-seg" role="group" aria-label="Periodo"><button data-per="w" aria-pressed="true">Semana</button><button data-per="m" aria-pressed="false">Mes</button></span></div>
+          <div class="week pd-week" id="week"></div>
+          <p class="pd-empty" id="week-note"></p>
+        </div>
+        <div class="panel">
+          <h2>Rumbo a A2</h2>
+          <div class="pd-road" id="pd-road"></div>
+          <p class="pd-empty" id="pd-road-t"></p>
+        </div>
+        <div class="panel">
+          <h2>Sus estampas <span class="pd-hint" id="pd-stk-n"></span></h2>
+          <div class="pd-stk" id="pd-stk"></div>
+        </div>
+        <div class="panel">
+          <h2>Palabras que ya sabe</h2>
+          <div class="pw-big" id="pw-num">0</div>
+          <p style="margin:4px 0 0;font-weight:700">palabras en inglés aprendidas en lecciones y juegos</p>
+          <p style="color:var(--muted);font-size:14px;margin:8px 0 0" id="pw-last"></p>
+        </div>
       </div>
     </div>
+    <details class="pd-acct" id="pd-acct">
+      <summary>👤 Mi cuenta y pagos</summary>
+      <dl id="pd-acct-dl"></dl>
+    </details>
   </section>
 
   <!-- ===== ADMINISTRADOR (maestras y equipo) =====
@@ -821,16 +896,33 @@ body:not([data-view=home]) .roles{margin-left:auto;width:auto}
     <div class="dash-head">
       <div><h1>Todo Bright Minds en Casa</h1><p>Todos los grupos, familias y códigos en un solo lugar</p></div>
     </div>
-    <div class="stats" id="adm-stats" style="margin-bottom:20px"></div>
+    <div class="ad-tabs" role="tablist" aria-label="Secciones del administrador" id="ad-tabs">
+      <button role="tab" data-tab="resumen" aria-selected="true">Resumen</button><button role="tab" data-tab="grupos" aria-selected="false">Grupos</button><button role="tab" data-tab="alumnos" aria-selected="false">Alumnos</button><button role="tab" data-tab="familias" aria-selected="false">Familias y pagos</button><button role="tab" data-tab="codigos" aria-selected="false">Códigos</button><button role="tab" data-tab="tareas" aria-selected="false">Tareas</button><button role="tab" data-tab="contenido" aria-selected="false">Contenido</button>
+    </div>
+    <div class="stats" id="adm-stats" style="margin-bottom:20px" data-tabs="resumen"></div>
     <div class="grid">
-      <div class="panel span2">
+      <div class="panel" data-tabs="resumen">
+        <h2>⚠️ Necesitan atención</h2>
+        <div id="ad-alerts"></div>
+      </div>
+      <div class="panel" data-tabs="resumen familias">
+        <h2>Dinero del mes</h2>
+        <div class="ad-money" id="ad-money"></div>
+        <p class="ad-foot">Cifras de ejemplo con el precio de $129 IVA incluido. Confirmar con el contador cómo se declara.</p>
+      </div>
+      <div class="panel span2" data-tabs="resumen grupos">
+        <h2>Habilidades por grupo</h2>
+        <div class="ad-heat" id="ad-heat"></div>
+        <p class="ad-foot">Verde: 70 % o más · Amarillo: 45 a 69 % · Rosa: menos de 45 %. Toca un grupo para ver a sus alumnos.</p>
+      </div>
+      <div class="panel span2" data-tabs="grupos">
         <h2>Grupos</h2>
         <div class="tbl-wrap"><table>
           <thead><tr><th>Grupo</th><th>Maestra</th><th>Alumnos</th><th>Practican en casa</th><th>Unidad asignada</th></tr></thead>
           <tbody id="adm-groups"></tbody>
         </table></div>
       </div>
-      <div class="panel span2">
+      <div class="panel span2" data-tabs="codigos">
         <h2>Dar de alta a un alumno</h2>
         <p style="margin:-4px 0 14px;color:var(--muted)">Se genera un código de un solo uso. Mándaselo a la familia para que active la cuenta.</p>
         <div class="assign">
@@ -841,32 +933,48 @@ body:not([data-view=home]) .roles{margin-left:auto;width:auto}
         <div id="code-out"></div>
         <ul class="codes-list" id="codes-list"></ul>
       </div>
-      <div class="panel span2">
+      <div class="panel span2" data-tabs="tareas">
         <h2>Tarea de la semana</h2>
         <div class="assign">
-          <select id="assign-unit" aria-label="Unidad">
-            <option>Unit 1 · My daily routine</option><option selected>Unit 2 · My hobbies</option>
-            <option>Unit 3 · My neighbourhood</option><option>Unit 4 · People and animals</option>
-          </select>
-          <select aria-label="Fecha límite"><option>Para el viernes 11 de dic.</option><option>Para el lunes 14 de dic.</option></select>
+          <select id="assign-group" aria-label="Grupo"><option>1.º A</option><option>2.º A</option><option selected>3.º A</option><option>4.º A</option><option>5.º A</option><option>6.º A</option></select>
+          <select id="assign-unit" aria-label="Unidad"></select>
+          <select id="assign-due" aria-label="Fecha límite"></select>
           <button class="btn" id="assign-btn">Asignar al grupo</button>
           <button class="btn alt" id="remind-btn">Recordar a papás</button>
         </div>
       </div>
-      <div class="panel span2">
-        <h2>Quién practicó esta semana</h2>
-        <div class="assign" style="margin-bottom:10px"><select id="roster-group" aria-label="Filtrar por grupo"><option value="">Todos los grupos</option><option>1.º A</option><option>2.º A</option><option>3.º A</option><option>4.º A</option><option>5.º A</option><option>6.º A</option></select></div>
+      <div class="panel span2" data-tabs="resumen tareas">
+        <h2>Tareas activas</h2>
         <div class="tbl-wrap"><table>
-          <thead><tr><th>Alumno</th><th>Grupo</th><th>Páginas</th><th>Listening</th><th>Speaking</th><th>Reading</th><th>Writing</th></tr></thead>
+          <thead><tr><th>Grupo</th><th>Unidad</th><th>Para el</th><th>Ya la terminaron</th></tr></thead>
+          <tbody id="ad-hw"></tbody>
+        </table></div>
+      </div>
+      <div class="panel span2" data-tabs="alumnos">
+        <h2>Quién practicó esta semana</h2>
+        <div class="assign" style="margin-bottom:10px">
+          <input class="ad-search" id="roster-q" type="search" placeholder="Buscar alumno" aria-label="Buscar alumno">
+          <select id="roster-group" aria-label="Filtrar por grupo"><option value="">Todos los grupos</option><option>1.º A</option><option>2.º A</option><option>3.º A</option><option>4.º A</option><option>5.º A</option><option>6.º A</option></select>
+          <button class="btn alt" id="roster-csv">Descargar para Excel</button>
+        </div>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Alumno</th><th>Grupo</th><th>Páginas</th><th>Última vez</th><th>Listening</th><th>Speaking</th><th>Reading</th><th>Writing</th></tr></thead>
           <tbody id="roster"></tbody>
         </table></div>
       </div>
-      <div class="panel span2">
-        <h2>Familias con cuenta</h2>
+      <div class="panel span2" data-tabs="familias">
+        <h2>Familias y pagos</h2>
         <p style="margin:-4px 0 10px;color:var(--muted)">Papás y mamás que ya activaron la cuenta de su hijo. Solo el administrador ve esta lista.</p>
         <div class="tbl-wrap"><table>
-          <thead><tr><th>Papá o mamá</th><th>WhatsApp</th><th>Hijos</th><th>Grupo</th></tr></thead>
+          <thead><tr><th>Papá o mamá</th><th>WhatsApp</th><th>Hijos</th><th>Grupo</th><th>Pago</th></tr></thead>
           <tbody id="adm-families"></tbody>
+        </table></div>
+      </div>
+      <div class="panel span2" data-tabs="contenido">
+        <h2>Contenido de la app</h2>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Grado</th><th>Nivel</th><th>Unidades</th><th>Páginas</th><th>Ejercicios</th></tr></thead>
+          <tbody id="ad-content"></tbody>
         </table></div>
       </div>
     </div>
@@ -3816,6 +3924,7 @@ function show(view){
   document.querySelectorAll(".view").forEach(v=>v.classList.remove("on"));
   $("#v-"+view).classList.add("on");
   if(view==="kid")renderKid();
+  if(view==="parent")renderParent();
   if(view==="home"&&typeof renderAccess==="function"){tab="choose";wiz=null;renderAccess();}
   window.scrollTo(0,0);
 }
@@ -3827,6 +3936,7 @@ document.querySelectorAll(".roles button").forEach(b=>b.addEventListener("click"
 /* ---------------- Vista alumno ---------------- */
 const XS=[22,58,80,46,18,50,82];
 function renderKid(){
+  if(state.nudge&&state.nudge[state.kid]){const m=state.nudge[state.kid];delete state.nudge[state.kid];save();setTimeout(()=>toast("📌 "+m,4000,"warn"),400);}
   const gp=$(".grade-pick");gp.innerHTML="";
   for(let g=1;g<=6;g++)gp.append(el("button",{"aria-pressed":state.grade===g,"aria-label":g+".º grado",on:{click:()=>{state.grade=g;save();sfx("tap");renderKid();}}},g+"º"));
   const d=G[state.grade];
@@ -3974,7 +4084,8 @@ function speak(t){
     if(busy)sayTimer=setTimeout(go,150);else go();
   }catch(e){voiceHelp();}
 }
-function openLesson(p){L=p;idx=0;lastFocus=document.activeElement;$("#player").classList.add("on");renderEx();$("#p-close").focus();}
+let runT0=0,runBad=0,runSaid="";
+function openLesson(p){L=p;idx=0;runT0=Date.now();runBad=0;runSaid="";lastFocus=document.activeElement;$("#player").classList.add("on");renderEx();$("#p-close").focus();}
 function closeLesson(){$("#player").classList.remove("on");clearTimeout(sayTimer);try{speechSynthesis.cancel()}catch(e){};L=null;renderKid();if(lastFocus)lastFocus.focus();}
 $("#p-close").addEventListener("click",closeLesson);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&L)closeLesson();});
@@ -4067,6 +4178,8 @@ $("#p-check").addEventListener("click",()=>{
   else if(ex.type==="choose"||ex.type==="listen")ok=ans===ex.a; // la opción elegida trae su clave exacta (algunas son solo dibujos)
   else ok=norm(ans)===norm(ex.a);
   if(ex.type==="speak"&&!ok)ok=true; // en la demo se acepta el intento de habla
+  if(!ok)runBad++;
+  if(ex.type==="speak")runSaid=ex.phrase;
   checked=true;sfx(ok?"ok":"bad");
   document.querySelectorAll("#p-body .opt").forEach(b=>{if(b.dataset.k===ex.a)b.classList.add("ok");else if(b.getAttribute("aria-pressed")==="true")b.classList.add("bad");});
   $("#p-msg").textContent=(ok?["¡Muy bien!","Great job!","¡Eso es!"][idx%3]:"Casi. La respuesta es: "+ex.a+".")+(ex.why?" "+ex.why:"");
@@ -4075,7 +4188,10 @@ $("#p-check").addEventListener("click",()=>{
 });
 function finish(){
   const before=wonKeys(),first=!state.done[L.id];
-  state.done[L.id]=true;save();sfx("win");confetti();
+  state.done[L.id]=true;
+  // Registro para el tablero de papás: quién, cuándo, aciertos y minutos (entre 1 y 30)
+  state.log=state.log||[];state.log.push({id:L.id,kid:state.kid,t:Date.now(),ok:L.ex.length-runBad,n:L.ex.length,min:Math.min(30,Math.max(1,Math.round((Date.now()-runT0)/6e4))),said:runSaid});
+  save();sfx("win");confetti();
   const fresh=allChars().filter(c=>c.won&&!before.includes(c.key));
   const pts=first?(L.special?PTS_SPECIAL:PTS_PAGE):0;
   $("#p-bar").style.width="100%";$("#p-foot").style.display="none";
@@ -4612,33 +4728,208 @@ const SPECIAL={
 };
 for(const uid in SPECIAL){Object.assign(SPECIAL[uid],{id:uid+"sp",special:true,sticker:"st-bonus"});SPECIAL_BY[uid]=SPECIAL[uid];}
 
-/* ---------------- Papá ---------------- */
-[["Listening",78,"#3E95D8"],["Reading",64,"#2F9E62"],["Writing",52,"#FFC93C"],["Speaking",35,"#EF5B7F"]].forEach(([n,v,c])=>
-  $("#skills").insertAdjacentHTML("beforeend",`<div class="skill"><span>${n}</span><span class="track"><i style="width:${v}%;background:${c}"></i></span><b>${v}%</b></div>`));
-[["L",12],["M",18],["M",0],["J",22],["V",15],["S",8],["D",0]].forEach(([d,m])=>
-  $("#week").insertAdjacentHTML("beforeend",`<div><i style="height:${m/25*100}%" title="${m} min"></i><span>${d}</span></div>`));
-document.querySelectorAll(".kid-tabs button,.pay button").forEach(b=>b.addEventListener("click",()=>{b.parentElement.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));}));
+/* ---------------- Papá: tablero de avances ----------------
+   Ya tienen cuenta, así que aquí no se vende nada. Los datos salen de state.log:
+   cada página terminada guarda {id, kid, t (fecha), ok (aciertos), n (ejercicios), min, said}.
+   Sin familia activada (por ejemplo "Ver como papá o mamá" desde el administrador) se ve una familia de ejemplo. */
+state.log=state.log||[];
+state.hw=state.hw||{};
+state.nudge=state.nudge||{};
+const DAY=864e5;
+const PAGE={};
+for(let g=1;g<=6;g++)G[g].units.forEach((u,ui)=>u.pages.forEach((p,pi)=>{if(p.ex)PAGE[p.id]={p,g,ui,pi,unit:u};}));
+for(const uid in SPECIAL_BY){const m=uid.match(/^g(\d)u(\d)$/),g=+m[1],ui=+m[2]-1;PAGE[SPECIAL_BY[uid].id]={p:SPECIAL_BY[uid],g,ui,pi:99,unit:G[g].units[ui]};}
+// Si el niño ya había practicado antes de que existiera el registro, sus páginas cuentan (sin fecha).
+if(!state.log.length&&state.done&&Object.keys(state.done).length&&state.family)
+  for(const id in state.done)if(state.done[id]&&PAGE[id])state.log.push({id,kid:state.kid,t:null,ok:PAGE[id].p.ex.length,n:PAGE[id].p.ex.length,min:0});
+const gradeOfGroup=gr=>parseInt(gr)||1;
+const nextWeekday=(wd,skip=0)=>{const d=new Date();d.setHours(12,0,0,0);do d.setDate(d.getDate()+1);while(d.getDay()!==wd);d.setDate(d.getDate()+7*skip);return d.toISOString().slice(0,10);};
+const fmtDay=iso=>new Date(iso+"T12:00:00").toLocaleDateString("es-MX",{weekday:"long",day:"numeric",month:"long"});
+const HW_DEFAULT={"1.º A":{u:1,due:nextWeekday(1)},"3.º A":{u:1,due:nextWeekday(5)}};
+const hwOf=gr=>state.hw[gr]||HW_DEFAULT[gr]||null;
 
-/* ---------------- Maestra ---------------- */
+/* Familia de ejemplo: solo se ve cuando no hay una cuenta activada en este dispositivo */
+const DEMO_FAM={parent:{name:"Laura Ramírez",phone:"5512345678"},plan:{status:"Al día",method:"Tarjeta"},
+  kids:[{name:"Sofía R.",group:"3.º A",teacher:"Miss Esmeralda"},{name:"Mateo G.",group:"1.º A",teacher:"Miss Esmeralda"}]};
+const DEMO_LOG=(()=>{const out=[],now=Date.now(),said=id=>{const s=PAGE[id].p.ex.find(e=>e.type==="speak");return s?s.phrase:"";};
+  const add=(kid,ids,days,miss,mins)=>ids.forEach((id,i)=>{if(PAGE[id]){const n=PAGE[id].p.ex.length;out.push({id,kid,t:now-days[i]*DAY-3600e3*(i%3),ok:n-miss[i],n,min:mins[i],said:said(id)});}});
+  add("Sofía R.",["g3u1p1","g3u1p2","g3u1p3","g3u1p4","g3u1p5","g3u1p6","g3u1p7","g3u1p8","g3u1p9","g3u2p1","g3u2p2"],
+    [26,23,21,19,16,13,10,3,2,1,0],[0,1,2,1,3,2,0,1,2,0,2],[14,12,16,15,13,17,12,14,18,15,16]);
+  add("Mateo G.",["g1u1p1","g1u1p2","g1u1p3","g1u1p4"],[9,6,4,1],[0,1,1,0],[10,12,9,11]);
+  return out;})();
+const famNow=()=>state.family||DEMO_FAM;
+const logOf=kid=>(state.family?state.log:DEMO_LOG).filter(e=>e.kid===kid.name);
+const firstName=n=>n.split(" ")[0];
+const SKCOL={L:"#3E95D8",R:"#2F9E62",W:"#FFC93C",S:"#EF5B7F"};
+const SKICON={L:"🎧",R:"📖",W:"✏️",S:"🗣️"};
+const TIPS={L:"Pongan una canción infantil en inglés y pregúntale qué palabras reconoce.",
+  R:"Lean juntos los letreros o empaques en inglés que encuentren en la casa o en la calle.",
+  W:"Pídele que escriba la lista del súper con 3 palabras en inglés.",
+  S:"En la cena pídele que te cuente en inglés, con una oración, algo que hizo hoy."};
+let pdKid=0,pdSkill=null,pdPer="w";
+const pdBtn=(per)=>document.querySelectorAll("#v-parent [data-per]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.per===per));
+document.querySelectorAll("#v-parent [data-per]").forEach(b=>b.addEventListener("click",()=>{pdPer=b.dataset.per;renderParent();}));
+
+function kidStats(kid){
+  const log=logOf(kid),best={};
+  log.forEach(e=>{if(!best[e.id]||e.ok/e.n>best[e.id].ok/best[e.id].n)best[e.id]=e;});
+  const sk={};"LRWS".split("").forEach(k=>{let a=0,n=0;Object.values(best).forEach(e=>{if(PAGE[e.id].p.sk.includes(k)){a+=e.ok;n+=e.n;}});sk[k]=n?Math.round(a/n*100):null;});
+  const days=new Set(log.filter(e=>e.t).map(e=>new Date(e.t).toDateString()));
+  let streak=0;const d=new Date();if(!days.has(d.toDateString()))d.setDate(d.getDate()-1);
+  while(days.has(d.toDateString())){streak++;d.setDate(d.getDate()-1);}
+  const since=t=>log.filter(e=>e.t&&e.t>=t).reduce((a,e)=>a+e.min,0);
+  const today=new Date();today.setHours(0,0,0,0);
+  const okAll=Object.values(best).reduce((a,e)=>a+e.ok,0),nAll=Object.values(best).reduce((a,e)=>a+e.n,0);
+  return {log,best,sk,streak,week:since(today-6*DAY),avg:nAll?Math.round(okAll/nAll*100):null,today};
+}
+
+function renderParent(){
+  const fam=famNow(),kids=fam.kids;if(pdKid>=kids.length)pdKid=0;
+  const kid=kids[pdKid],g=gradeOfGroup(kid.group),st=kidStats(kid),kn=firstName(kid.name);
+  const pages=G[g].units.flatMap(u=>u.pages.filter(p=>p.ex)),doneG=pages.filter(p=>st.best[p.id]);
+  $("#pd-hello").textContent=`Hola, ${firstName(fam.parent.name)} 👋`;
+  $("#pd-sub").innerHTML=`Así va <b>${kn}</b> · ${kid.group} con ${kid.teacher||"su maestra"}${state.family?"":" · <i>familia de ejemplo</i>"}`;
+  $("#pd-kids").innerHTML=kids.map((k,i)=>`<button aria-pressed="${i===pdKid}" data-k="${i}">${firstName(k.name)} · ${gradeOfGroup(k.group)}.º</button>`).join("");
+  $("#pd-kids").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{pdKid=+b.dataset.k;pdSkill=null;renderParent();}));
+  $("#pd-tiles").innerHTML=[["🔥",st.streak,st.streak===1?"día seguido practicando":"días seguidos practicando"],
+    ["⏱️",st.week,"minutos en los últimos 7 días (meta 60)"],["📘",doneG.length,`páginas terminadas de ${pages.length}`],
+    ["⭐",st.avg==null?"—":st.avg+"%","de aciertos en sus páginas"]].map(([e,n,t])=>`<div class="stat"><span class="em" aria-hidden="true">${e}</span><b>${n}</b><span>${t}</span></div>`).join("");
+  // Tarea de la maestra
+  const hw=hwOf(kid.group),H=$("#pd-hw");
+  if(hw&&G[g].units[hw.u]){const u=G[g].units[hw.u],up=u.pages.filter(p=>p.ex),ud=up.filter(p=>st.best[p.id]).length,left=up.length-ud;
+    H.innerHTML=`<h2>📌 Tarea de ${kid.teacher||"la maestra"}</h2><div><b>Unit ${hw.u+1} · ${u.t}</b> · para el ${fmtDay(hw.due)}</div>
+      <div class="pd-bar" role="progressbar" aria-label="Avance de la tarea" aria-valuemin="0" aria-valuemax="${up.length}" aria-valuenow="${ud}"><i style="width:${ud/up.length*100}%"></i></div>
+      <div style="font-size:15px">${left?`Lleva <b>${ud} de ${up.length} páginas</b>. Le faltan unos ${left*15} minutos.`:"<b>¡Ya la terminó!</b> 🎉"}
+      ${left?` <button class="ad-btn" id="pd-nudge">Recordárselo</button>`:""}</div>`;
+    const nb=$("#pd-nudge");if(nb)nb.addEventListener("click",()=>{state.nudge[kid.name]=`Tu familia te recuerda la tarea: ${u.t}`;save();toast(`Listo: ${kn} verá el recordatorio cuando entre a practicar`);});
+  }else H.innerHTML=`<h2>📌 Tarea de la maestra</h2><p class="pd-empty">${kid.teacher||"La maestra"} no ha dejado tarea esta semana. ${kn} puede seguir su camino a su ritmo.</p>`;
+  // Camino del grado (interactivo)
+  $("#pd-grade").textContent=g+".º";
+  const firstOpen=G[g].units.findIndex(u=>u.pages.some(p=>p.ex&&!st.best[p.id]));
+  $("#pd-units").innerHTML=G[g].units.map((u,ui)=>{const up=u.pages.filter(p=>p.ex),ud=up.filter(p=>st.best[p.id]).length,pct=up.length?Math.round(ud/up.length*100):0;
+    const ic=pct===100?"✅":ud?"✏️":"○",open=ui===firstOpen;
+    return `<div class="pd-unit"><button aria-expanded="${open}" aria-controls="pdu-${ui}"><span aria-hidden="true">${ic}</span><b>Unit ${ui+1} · ${u.t}</b><span class="pd-dots" aria-hidden="true">${up.map(p=>`<i class="${st.best[p.id]?"d":""}"></i>`).join("")}</span><span class="pct">${pct}%</span></button>
+      <div class="pd-pages" id="pdu-${ui}"${open?"":" hidden"}>${up.map((p,pi)=>{const e=st.best[p.id],r=e?e.ok/e.n:0;
+        return `<div class="pd-pg"><span aria-hidden="true">${e?"⭐":"○"}</span><span class="t">${pi+1} · ${p.t} <small>· ${p.sk.join(" ")}</small></span>${e?`<span class="chip ${r>=.8?"g":r>=.6?"y":"r"}">${e.ok} de ${e.n}</span>`:'<span class="chip">Pendiente</span>'}</div>`;}).join("")}</div></div>`;}).join("");
+  $("#pd-units").querySelectorAll(".pd-unit>button").forEach(b=>b.addEventListener("click",()=>{const o=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",o);b.nextElementSibling.hidden=!o;}));
+  // Lo último que hizo
+  const rel=t=>{const d=Math.round((+st.today-new Date(t).setHours(0,0,0,0))/DAY);return d<=0?"Hoy":d===1?"Ayer":new Date(t).toLocaleDateString("es-MX",{weekday:"short",day:"numeric"});};
+  const feed=st.log.filter(e=>e.t).sort((a,b)=>b.t-a.t).slice(0,5).map(e=>{const P=PAGE[e.id];
+    return `<li><span class="when">${rel(e.t)}</span><span>Terminó <b>${P.p.t}</b> (${P.unit.t}) con ${e.ok} de ${e.n} y ganó su estampa${e.said?`. Practicó decir: <i>“${e.said}”</i>`:""}</span></li>`;});
+  $("#pd-feed").innerHTML=feed.length?feed.join(""):`<li><span>${kn} todavía no termina páginas. Cuando practique, aquí verás qué hizo cada día.</span></li>`;
+  // Habilidades con consejo
+  const known=Object.entries(st.sk).filter(([,v])=>v!=null);
+  if(!pdSkill)pdSkill=known.length?known.sort((a,b)=>a[1]-b[1])[0][0]:"S";
+  $("#skills").innerHTML="LRWS".split("").map(k=>{const v=st.sk[k];return `<button class="pd-skill" data-sk="${k}" aria-pressed="${k===pdSkill}"><span>${SKICON[k]} ${SK[k]}</span><span class="track"><i style="width:${v||0}%;background:${SKCOL[k]}"></i></span><b>${v==null?"Sin datos":v+"%"}</b></button>`;}).join("");
+  $("#skills").querySelectorAll(".pd-skill").forEach(b=>b.addEventListener("click",()=>{pdSkill=b.dataset.sk;renderParent();}));
+  const lastSaid=st.log.filter(e=>e.said).sort((a,b)=>(b.t||0)-(a.t||0))[0];
+  const tip=pdSkill==="S"&&lastSaid?`Pídele que te diga lo que practicó: <i>“${lastSaid.said}”</i>`:TIPS[pdSkill];
+  $("#pd-tip").innerHTML=`<b>💡 Cómo ayudar en casa (${SK[pdSkill]}):</b> ${tip}`;
+  // Práctica: semana o mes
+  pdBtn(pdPer);
+  let bars;
+  if(pdPer==="w")bars=[...Array(7)].map((_,i)=>{const d0=+st.today-(6-i)*DAY;return ["DLMMJVS"[new Date(d0).getDay()],st.log.filter(e=>e.t&&e.t>=d0&&e.t<d0+DAY).reduce((a,e)=>a+e.min,0)];});
+  else bars=[...Array(4)].map((_,i)=>{const d0=+st.today-(27-i*7)*DAY;return ["Sem "+(i+1),st.log.filter(e=>e.t&&e.t>=d0&&e.t<d0+7*DAY).reduce((a,e)=>a+e.min,0)];});
+  const mx=Math.max(pdPer==="w"?20:60,...bars.map(b=>b[1]));
+  $("#week").innerHTML=bars.map(([d,m])=>`<div><i style="height:${Math.max(m/mx*100,3)}%;${m?"":"background:#fff"}" title="${m} min"></i><span>${d}</span></div>`).join("");
+  $("#week-note").textContent=pdPer==="w"?`${st.week} minutos esta semana. La meta es 60 (unos 10 minutos al día).`:"Minutos por semana en las últimas 4 semanas.";
+  // Rumbo a A2
+  const kidGradeDone=gg=>G[gg].units.every(u=>u.pages.filter(p=>p.ex).every(p=>st.best[p.id]));
+  $("#pd-road").innerHTML=[1,2,3,4,5,6].map(gg=>`<div class="${gg<g||kidGradeDone(gg)?"d":""}"><i${gg===g?` style="background:linear-gradient(90deg,var(--sun) ${doneG.length/pages.length*100}%,#fff 0)"`:""}></i>${gg}.º</div>`).join("");
+  $("#pd-road-t").textContent=`${g}.º grado = nivel ${G[g].level}. Al terminar 6.º llega preparado para el examen A2 Key for Schools.`;
+  // Estampas
+  $("#pd-stk-n").textContent=`· ${doneG.length} de ${pages.length}`;
+  $("#pd-stk").innerHTML=doneG.length?doneG.map(p=>`<svg viewBox="0 0 60 60" role="img" aria-label="Estampa de ${p.t}"><use href="#${p.sticker}"/></svg>`).join(""):`<p class="pd-empty">Cada página terminada le da una estampa.</p>`;
+  // Mi cuenta (sin vender nada: solo su plan)
+  const nx=new Date();nx.setMonth(nx.getMonth()+1);
+  $("#pd-acct-dl").innerHTML=[["Titular",fam.parent.name],["WhatsApp",fam.parent.phone],["Hijos en la cuenta",`${kids.length} de 3`],
+    ["Plan","Plan Familia · activo"],["Forma de pago",(fam.plan&&fam.plan.method)||"Tarjeta"],["Próximo cargo",nx.toLocaleDateString("es-MX",{day:"numeric",month:"long"})+" · $129 MXN (IVA incluido)"],
+    ["Reporte semanal por WhatsApp","Sí"]].map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join("")+`<dt></dt><dd style="font-weight:400;color:var(--muted)">En la demo no se hace ningún cobro.</dd>`;
+  renderWords();
+  if(!state.family){$("#pw-num").textContent=kid.name===DEMO_FAM.kids[0].name?148:52;$("#pw-last").textContent="Las más recientes: swim, dance, guitar, piano, football, clock, breakfast, bus";}
+}
+
+/* ---------------- Maestra / administrador ----------------
+   Pestañas: Resumen, Grupos, Alumnos, Familias y pagos, Códigos, Tareas y Contenido.
+   Los grupos, alumnos y pagos de ejemplo son fijos; la familia activada en este dispositivo se suma de verdad. */
 const C={hi:"#2F9E62",mid:"#FFC93C",lo:"#EF5B7F"};
 const lv=v=>`<span class="dot" style="background:${v>=70?C.hi:v>=45?C.mid:C.lo}"></span>${v}%`;
-const ROSTER=[["Mateo G.","1.º A",4,70,55,60,48],["Ana L.","1.º A",3,62,40,50,38],["Luis M.","2.º A",5,74,50,66,54],["Sofía R.","3.º A",6,78,35,64,52],["Valeria P.","3.º A",7,88,62,80,71],["Diego H.","3.º A",1,40,20,35,30],["Camila T.","4.º A",5,66,48,72,58],["Regina F.","5.º A",8,90,70,84,76],["Emiliano S.","6.º A",0,"—","—","—","—"]];
-function renderRoster(){const g=$("#roster-group").value;$("#roster").innerHTML="";
-  ROSTER.filter(r=>!g||r[1]===g).forEach(r=>$("#roster").insertAdjacentHTML("beforeend",`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td>${r.slice(3).map(v=>`<td>${typeof v==="number"?lv(v):'<span style="color:var(--muted)">Sin práctica</span>'}</td>`).join("")}</tr>`));}
-$("#roster-group").addEventListener("change",renderRoster);renderRoster();
-const GROUPS=[["1.º A","Miss Esmeralda",24,15,"Unit 2 · My classroom"],["2.º A","Miss Esmeralda",26,17,"Unit 1"],["3.º A","Miss Esmeralda",28,19,"Unit 2 · My hobbies"],["4.º A","Miss Adri",25,14,"Unit 1"],["5.º A","Miss Adri",27,20,"Unit 1"],["6.º A","Miss Adri",23,12,"Unit 1"]];
-GROUPS.forEach(r=>$("#adm-groups").insertAdjacentHTML("beforeend",`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${lv(Math.round(r[3]/r[2]*100))} <span style="color:var(--muted)">(${r[3]})</span></td><td>${r[4]}</td></tr>`));
+// [alumno, grupo, páginas, L, S, R, W, días desde la última vez]
+const ROSTER=[["Mateo G.","1.º A",4,70,55,60,48,1],["Ana L.","1.º A",3,62,40,50,38,8],["Luis M.","2.º A",5,74,50,66,54,2],["Sofía R.","3.º A",11,85,72,80,78,0],["Valeria P.","3.º A",7,88,62,80,71,1],["Diego H.","3.º A",1,40,20,35,30,12],["Camila T.","4.º A",5,66,48,72,58,3],["Regina F.","5.º A",8,90,70,84,76,0],["Emiliano S.","6.º A",0,"—","—","—","—",null]];
+const GROUPS=[["1.º A","Miss Esmeralda",24,15],["2.º A","Miss Esmeralda",26,17],["3.º A","Miss Esmeralda",28,19],["4.º A","Miss Adri",25,14],["5.º A","Miss Adri",27,20],["6.º A","Miss Adri",23,12]];
+// Promedio de aciertos por grupo: Listening, Reading, Writing, Speaking
+const GROUP_SK={"1.º A":[71,58,50,52],"2.º A":[74,66,54,50],"3.º A":[72,64,55,41],"4.º A":[66,72,58,48],"5.º A":[90,84,76,70],"6.º A":[48,52,46,38]};
+const SAMPLE_FAMS=[{name:"Laura Ramírez",phone:"5512345678",kids:"Sofía, Mateo",group:"3.º A, 1.º A",pay:"Al día"},{name:"Jorge Pérez",phone:"5587654321",kids:"Valeria",group:"3.º A",pay:"Prueba · 3 días"},{name:"Ana Hernández",phone:"5511223344",kids:"Diego",group:"3.º A",pay:"Vencido"}];
+const PRICE=129,PAYING=41,OVERDUE=3;
+const money=n=>"$"+n.toLocaleString("es-MX",{minimumFractionDigits:2,maximumFractionDigits:2});
+const lastTxt=d=>d==null?'<span style="color:var(--muted)">Nunca</span>':d===0?"Hoy":d===1?"Ayer":`Hace ${d} días`;
+function rosterRows(){
+  const rows=ROSTER.map(r=>[...r]);
+  if(state.family)state.family.kids.forEach(k=>{const st=kidStats(k),n=Object.keys(st.best).length,last=st.log.filter(e=>e.t).sort((a,b)=>b.t-a.t)[0];
+    const row=[k.name,k.group,n,st.sk.L??"—",st.sk.S??"—",st.sk.R??"—",st.sk.W??"—",last?Math.round((+st.today-new Date(last.t).setHours(0,0,0,0))/DAY):null];
+    const i=rows.findIndex(r=>r[0]===k.name);if(i>=0)rows[i]=row;else rows.push(row);});
+  return rows;
+}
+function renderRoster(){
+  const g=$("#roster-group").value,q=$("#roster-q").value.trim().toLowerCase();
+  $("#roster").innerHTML=rosterRows().filter(r=>(!g||r[1]===g)&&(!q||r[0].toLowerCase().includes(q))).map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[7]!=null&&r[7]>=7?`<span class="chip r">${lastTxt(r[7])}</span>`:lastTxt(r[7])}</td>${r.slice(3,7).map(v=>`<td>${typeof v==="number"?lv(v):'<span style="color:var(--muted)">Sin práctica</span>'}</td>`).join("")}</tr>`).join("")||`<tr><td colspan="8" style="color:var(--muted)">No hay alumnos con ese nombre.</td></tr>`;
+}
+$("#roster-group").addEventListener("change",renderRoster);
+$("#roster-q").addEventListener("input",renderRoster);
+$("#roster-csv").addEventListener("click",()=>{
+  const head=["Alumno","Grupo","Páginas","Días sin practicar","Listening","Speaking","Reading","Writing"];
+  const csv=[head,...rosterRows().map(r=>[r[0],r[1],r[2],r[7]??"",r[3],r[4],r[5],r[6]])].map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(",")).join("\r\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+csv],{type:"text/csv;charset=utf-8"}));a.download="alumnos-bright-minds.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+});
+function adTab(t){
+  document.querySelectorAll("#ad-tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===t));
+  document.querySelectorAll("#v-teacher [data-tabs]").forEach(p=>p.classList.toggle("on",p.dataset.tabs.split(" ").includes(t)));
+}
+document.querySelectorAll("#ad-tabs button").forEach(b=>b.addEventListener("click",()=>adTab(b.dataset.tab)));
+const goGroup=g=>{$("#roster-group").value=g;$("#roster-q").value="";renderRoster();adTab("alumnos");};
+const unitName=(gr,u)=>{const g=gradeOfGroup(gr),x=G[g].units[u];return x?`Unit ${u+1} · ${x.t}`:"—";};
+function renderGroups(){
+  $("#adm-groups").innerHTML=GROUPS.map(r=>{const h=hwOf(r[0]);return `<tr><td><button class="link-btn" data-g="${r[0]}"><b>${r[0]}</b></button></td><td>${r[1]}</td><td>${r[2]}</td><td>${lv(Math.round(r[3]/r[2]*100))} <span style="color:var(--muted)">(${r[3]})</span></td><td>${h?unitName(r[0],h.u):'<span style="color:var(--muted)">Sin tarea</span>'}</td></tr>`;}).join("");
+  const cell=v=>`<div style="background:${v>=70?"#D8F0E2":v>=45?"#FFF1C7":"#FCDDE5"}">${v}%</div>`;
+  $("#ad-heat").innerHTML=`<div class="l"></div>${["Listening","Reading","Writing","Speaking"].map(x=>`<div class="l">${x}</div>`).join("")}`+
+    GROUPS.map(r=>`<div class="l"><button class="link-btn" data-g="${r[0]}">${r[0]}</button></div>${GROUP_SK[r[0]].map(cell).join("")}`).join("");
+  document.querySelectorAll("#v-teacher button[data-g]").forEach(b=>b.addEventListener("click",()=>goGroup(b.dataset.g)));
+  const hws=GROUPS.filter(r=>hwOf(r[0]));
+  $("#ad-hw").innerHTML=hws.length?hws.map(r=>{const h=hwOf(r[0]),done=Math.round(r[3]*.6);return `<tr><td><b>${r[0]}</b></td><td>${unitName(r[0],h.u)}</td><td>${fmtDay(h.due)}</td><td>${done} de ${r[2]}</td></tr>`;}).join(""):`<tr><td colspan="4" style="color:var(--muted)">No hay tareas activas.</td></tr>`;
+}
+function fillAssign(){
+  const gr=$("#assign-group").value,g=gradeOfGroup(gr),h=hwOf(gr);
+  $("#assign-unit").innerHTML=G[g].units.map((u,i)=>`<option value="${i}"${h&&h.u===i?" selected":""}>Unit ${i+1} · ${u.t}</option>`).join("");
+  $("#assign-due").innerHTML=[nextWeekday(5),nextWeekday(1),nextWeekday(5,1)].map(d=>`<option value="${d}">Para el ${fmtDay(d)}</option>`).join("");
+}
+$("#assign-group").addEventListener("change",fillAssign);
+$("#assign-btn").addEventListener("click",()=>{const gr=$("#assign-group").value;state.hw[gr]={u:+$("#assign-unit").value,due:$("#assign-due").value};save();renderAdmin();toast(`Asignada a ${gr}: ${unitName(gr,state.hw[gr].u)}`);});
+$("#remind-btn").addEventListener("click",()=>{const r=GROUPS.find(x=>x[0]===$("#assign-group").value);toast(`Recordatorio enviado a ${r[3]} familias de ${r[0]}`);});
 function renderAdmin(){
   const codes=Object.values(state.codes),fams=state.family?[state.family]:[];
-  const kids=GROUPS.reduce((a,r)=>a+r[2],0),act=GROUPS.reduce((a,r)=>a+r[3],0);
-  $("#adm-stats").innerHTML=[[GROUPS.length,"grupos"],[kids,"alumnos"],[act,"practican en casa"],[codes.filter(c=>!c.used).length,"códigos sin activar"]].map(([n,t])=>`<div class="stat"><b>${n}</b><span>${t}</span></div>`).join("");
-  $("#adm-families").innerHTML=fams.length?fams.map(f=>`<tr><td>${f.parent.name}</td><td>${f.parent.phone}</td><td>${f.kids.map(k=>k.name).join(", ")}</td><td>${f.kids.map(k=>k.group).join(", ")}</td></tr>`).join(""):`<tr><td colspan="4" style="color:var(--muted)">Todavía no hay familias en este dispositivo. Activa una cuenta desde “Soy alumno” para verla aquí.</td></tr>`;
-  renderCodes();
+  const kids=GROUPS.reduce((a,r)=>a+r[2],0),act=GROUPS.reduce((a,r)=>a+r[3],0),free=codes.filter(c=>!c.used).length;
+  const total=PRICE*PAYING,iva=total/1.16*.16,fee=total*.036;
+  $("#adm-stats").innerHTML=[["👧",kids,`alumnos · ${act} practican (${Math.round(act/kids*100)}%)`],["🏠",PAYING,"familias pagando"],["💰","$"+total.toLocaleString("es-MX"),"cobrado este mes (IVA incluido)"],["🎟️",free,"códigos sin activar"]]
+    .map(([e,n,t])=>`<div class="stat"><span class="em" aria-hidden="true">${e}</span><b>${n}</b><span>${t}</span></div>`).join("");
+  const rows=rosterRows(),idle=rows.filter(r=>r[7]==null||r[7]>=7);
+  let low=null;GROUPS.forEach(r=>GROUP_SK[r[0]].forEach((v,i)=>{if(!low||v<low[1])low=[r[0],v,["Listening","Reading","Writing","Speaking"][i]];}));
+  $("#ad-alerts").innerHTML=[
+    ["😴",`<b>${idle.length} alumnos</b> no practican hace 7 días o más (${idle.map(r=>r[0]).join(", ")})`,"Ver","alumnos"],
+    ["💳",`<b>${OVERDUE} familias</b> con pago vencido`,"Ver","familias"],
+    ["🎟️",`<b>${free} códigos</b> entregados sin activar`,"Ver","codigos"],
+    ["📉",`${low[0]}: <b>${low[2]} ${low[1]}%</b>, lo más bajo de la escuela`,"Ver grupo","g:"+low[0]]]
+    .map(([i,t,b,to])=>`<div class="ad-alert"><span aria-hidden="true">${i}</span><span class="t">${t}</span><button class="ad-btn" data-to="${to}">${b}</button></div>`).join("");
+  $("#ad-alerts").querySelectorAll("[data-to]").forEach(b=>b.addEventListener("click",()=>{const t=b.dataset.to;if(t.startsWith("g:"))goGroup(t.slice(2));else adTab(t);}));
+  $("#ad-money").innerHTML=`<span>${PAYING} suscripciones × $${PRICE}</span><b>${money(total)}</b><span>IVA 16 % incluido</span><b>${money(iva)}</b><span>Comisiones de cobro (aprox. 3.6 %)</span><b>−${money(fee)}</b><span class="tot">Queda para Bright Minds</span><b class="tot">${money(total-iva-fee)}</b>`;
+  const payChip=p=>`<span class="chip ${p==="Al día"?"g":p==="Vencido"?"r":"y"}">${p}</span>`;
+  $("#adm-families").innerHTML=fams.map(f=>`<tr><td>${f.parent.name}</td><td>${f.parent.phone}</td><td>${f.kids.map(k=>k.name).join(", ")}</td><td>${f.kids.map(k=>k.group).join(", ")}</td><td>${payChip("Prueba · demo")}</td></tr>`).join("")+
+    SAMPLE_FAMS.map(f=>`<tr><td>${f.name} <span style="color:var(--muted);font-size:12px">(ejemplo)</span></td><td>${f.phone}</td><td>${f.kids}</td><td>${f.group}</td><td>${payChip(f.pay)}</td></tr>`).join("");
+  $("#ad-content").innerHTML=[1,2,3,4,5,6].map(g=>{const ps=G[g].units.flatMap(u=>u.pages.filter(p=>p.ex));return `<tr><td><b>${g}.º</b> · ${G[g].title}</td><td>${G[g].level}</td><td>${G[g].units.length}</td><td>${ps.length}</td><td>${ps.reduce((a,p)=>a+p.ex.length,0)}</td></tr>`;}).join("");
+  renderGroups();renderRoster();fillAssign();renderCodes();
 }
+adTab("resumen");
 let toastT=null;
 function toast(t,ms=2200,kind=""){const x=$("#toast");x.textContent=t;x.className="toast on"+(kind?" "+kind:"");clearTimeout(toastT);toastT=setTimeout(()=>x.classList.remove("on"),ms);}
-$("#assign-btn").addEventListener("click",()=>toast("Asignada: "+$("#assign-unit").value));
-$("#remind-btn").addEventListener("click",()=>toast("Recordatorio enviado a 9 familias"));
 
 
 /* ---------------- Acceso: códigos, activación y clave de dibujos ---------------- */
