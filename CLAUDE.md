@@ -19,6 +19,7 @@ Plataforma web de inglés para que niños de primaria (1.º a 6.º) practiquen e
 | `demo/vendor/` | Three.js 0.170 y OrbitControls (MIT). No los edites |
 | `index.html` | Redirige a `demo/` |
 | `tests/recorrer_unidades.py` | Juega todas las páginas con las respuestas correctas |
+| `.claude/agents/` | Agentes revisores (código, UI/UX, rendimiento). Ver `.claude/README.md` |
 
 El contenido vive en `const G` dentro de `demo/index.html`: grado → unidades → páginas → ejercicios. Ids de página: `g{grado}u{unidad}p{página}` (por ejemplo `g1u2p3`).
 
