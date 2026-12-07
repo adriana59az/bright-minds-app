@@ -3,6 +3,7 @@
    Usa variables globales de index.html: G, state, openLesson, sfx. */
 import * as THREE from 'three';
 import { OrbitControls } from './vendor/OrbitControls.js';
+import { makeScene, sceneKind } from './escenas.js';
 
 const host = document.getElementById('world3d');
 
@@ -285,6 +286,9 @@ function init() {
   }
 
   /* ---------- islas ---------- */
+  const SK = { THREE, C: { ...C, green: 0x2F9E62 }, mesh, mat, canvasTex, FONT };
+  const SCENE_STILL_T = 4.2;
+  let sceneT0 = performance.now(); // la escena empieza desde el principio cada vez que el niño llega a la isla
   const world = new THREE.Group(); scene.add(world);
   let isles = [], pads = [], briObj = null, nowPad = null, focus = 0, flags = [], arrows = [];
   // El muñequito se para en la última base que resolvió (standPad); al resolver otra, salta hasta ella.
@@ -312,19 +316,15 @@ function init() {
     const th = themeOf(u.t);
     const grass = slab(ISLE_W + 0.15, ISLE_D + 0.15, 1.85, 0.25, soon ? C.grassSoon : th.grass, 0.14); grass.position.y = 1.5; g.add(grass);
 
-    // camino de autos al frente
-    const road = mesh(new THREE.BoxGeometry(ISLE_W - 1.2, 0.05, 1.3), mat(C.road)); road.position.set(0, TOP + 0.01, 5.1); g.add(road);
-    for (let k = -6; k <= 6; k += 1.6) { const d = mesh(new THREE.BoxGeometry(0.7, 0.02, 0.1), mat(C.white), { cast: false }); d.position.set(k, TOP + 0.045, 5.1); g.add(d); }
-
-    // árboles en las orillas
+    // árboles en las orillas (la esquina de atrás a la derecha queda libre para la escena)
     seed = 11 + i * 17;
-    [[-6.6, -5.2], [-6.6, 3.2, true], [6.2, -5.3]].forEach(([x, z, p]) => g.add(tree(x, z, p)));
-    // adornos del tema: estampas con dibujos (y banderas en las islas de viajes)
+    [[-6.6, -5.2], [-6.6, 3.2, true]].concat(soon ? [[6.2, -5.3]] : []).forEach(([x, z, p]) => g.add(tree(x, z, p)));
+    // adornos del tema: estampas con dibujos atrás (y banderas en las islas de viajes)
     if (!soon) {
-      const spots = [[-6.7, -1.1], [-3.3, -5.6], [0.2, -5.7], [3.3, -5.6], [6.7, 0.4]];
+      const spots = [[-6.7, -1.1], [-4.2, -5.6], [-1.3, -5.7], [1.6, -5.6]];
       if (th.flags) {
-        ['mx', 'us', 'jp', 'br', 'fr', 'ca'].slice(0, 3).forEach((c, k) => { const f = flagPole(c, [-3.6, 0.1, 3.6][k], -5.8); g.add(f); flags.push(f.userData.flag); });
-        g.add(decoSign(th.deco[0], -6.7, -1.1), decoSign(th.deco[1], 6.7, 0.4));
+        ['mx', 'us', 'jp', 'br', 'fr', 'ca'].slice(0, 3).forEach((c, k) => { const f = flagPole(c, [-4.2, -1.3, 1.6][k], -5.8); g.add(f); flags.push(f.userData.flag); });
+        g.add(decoSign(th.deco[0], -6.7, -1.1));
       } else spots.forEach(([x, z], k) => g.add(decoSign(th.deco[k % th.deco.length], x, z)));
     } else [[-6.7, -1.2], [6.5, 1.2], [3.4, -5.4], [-3.2, -5.5]].forEach(([x, z]) => g.add(tree(x, z)));
 
@@ -335,7 +335,11 @@ function init() {
       g.userData = { soon: true, title: u.t };
       return g;
     }
-    const sch = school(); sch.position.set(5.2, TOP, -2.4); sch.rotation.y = -0.35; g.add(sch); flags.push(sch.userData.flag);
+    // escena animada de la isla según su tema (rutina, alberca, bici, zoológico…)
+    const scene3 = makeScene(sceneKind(u.t), SK);
+    scene3.group.position.y = TOP; g.add(scene3.group);
+    scene3.update(SCENE_STILL_T); // pose inicial, por si no se anima (otra isla o "reducir movimiento")
+    g.userData.scene = scene3;
 
     // lección especial (opcional): una base dorada al final del camino
     const sp = typeof SPECIAL_BY !== 'undefined' ? SPECIAL_BY['g' + state.grade + 'u' + (i + 1)] : null;
@@ -369,7 +373,7 @@ function init() {
       g.add(pad);
       if (kind === 'now') nowPad = pad;
       if (!locked && !done && !p.special && (missing.includes(p.id) || (!missing.length && kind === 'now'))) {
-        const a = arrow(); a.scale.setScalar(1.3); a.position.set(pad.position.x, pad.position.y + 1.45, pad.position.z); a.userData.base = a.position.y; g.add(a); arrows.push(a);
+        const a = arrow(); a.scale.setScalar(1.3); a.position.set(pad.position.x, pad.position.y + 1.45, pad.position.z); a.userData.base = a.position.y; a.userData.pad = pad; g.add(a); arrows.push(a);
       }
       if (p.id === standId) standPad = pad;
     });
@@ -390,7 +394,7 @@ function init() {
     const me = typeof window.myAvatar === 'function' ? window.myAvatar() : null;
     briObj = me ? mono3d(me) : bri(); world.add(briObj);
     const nowIsle = isles.findIndex(g => g.userData.hasNow);
-    if (rebuild.grade !== state.grade) { focus = nowIsle >= 0 ? nowIsle : 0; rebuild.grade = state.grade; jump(); }
+    if (rebuild.grade !== state.grade) { focus = nowIsle >= 0 ? nowIsle : 0; rebuild.grade = state.grade; jump(); sceneT0 = performance.now(); }
     placeLabels(); updateNav();
     planHop();
   }
@@ -473,6 +477,7 @@ function init() {
     const from = controls.target.clone(), fromCam = camera.position.clone();
     const to = new THREE.Vector3(focus * SPACING, 1.2, 0), off = fromCam.clone().sub(from);
     fly = { t0: performance.now(), from, to, off };
+    sceneT0 = performance.now();
     updateNav(); if (typeof sfx === 'function') sfx('tap');
   }
   function updateNav() {
@@ -544,7 +549,21 @@ function init() {
     if (nowPad && !still) nowPad.scale.setScalar(1 + Math.sin(t * 4) * 0.05);
     pads.forEach(m => { const p = m.userData.pad; if (p !== nowPad) p.scale.setScalar(p === hover && !p.userData.locked ? 1.08 : 1); });
     if (!still) flags.forEach((f, i) => { f.rotation.y = Math.sin(t * 3 + i) * 0.35; });
-    arrows.forEach((a, i) => { a.position.y = a.userData.base + (still ? 0 : Math.abs(Math.sin(t * 3.5 + i * 0.6)) * 0.45); if (!still) a.rotation.y = t * 1.2; });
+    // La flecha va arriba de la cabeza del muñequito cuando él está en esa misma base (antes se encimaban)
+    arrows.forEach((a, i) => {
+      let base = a.userData.base;
+      if (briObj && briObj.visible) {
+        a.userData.pad.getWorldPosition(v);
+        if (Math.hypot(briObj.position.x - v.x, briObj.position.z - v.z) < 1.3) base = Math.max(base, briObj.position.y + 3.0);
+      }
+      a.userData.cur = a.userData.cur == null || still ? base : a.userData.cur + (base - a.userData.cur) * 0.15;
+      a.position.y = a.userData.cur + (still ? 0 : Math.abs(Math.sin(t * 3.5 + i * 0.6)) * 0.45); if (!still) a.rotation.y = t * 1.2;
+    });
+    // Escenas: se anima la isla que se ve (y las demás mientras la cámara viaja)
+    if (!still) {
+      const st = (performance.now() - sceneT0) / 1000;
+      isles.forEach((g, i) => { const sc = g.userData.scene; if (sc && (i === focus || fly)) sc.update(st); });
+    }
     controls.update();
     renderer.render(scene, camera);
     updateLabels();
