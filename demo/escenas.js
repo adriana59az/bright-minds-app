@@ -43,6 +43,13 @@ const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const seg = (x, a, b) => clamp((x - a) / (b - a));
 const ease = k => k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
 const mix = (a, b, k) => a + (b - a) * k;
+// Recuadro con esquinas redondas. roundRect no existe en Chrome/WebView antes de la 99 ni en Safari antes de la 16
+// (celulares viejos), así que ahí se dibuja a mano con arcTo.
+const roundBox = (x, l, t, w, h, r) => {
+  if (x.roundRect) return x.roundRect(l, t, w, h, r);
+  x.moveTo(l + r, t); x.arcTo(l + w, t, l + w, t + h, r); x.arcTo(l + w, t + h, l, t + h, r);
+  x.arcTo(l, t + h, l, t, r); x.arcTo(l, t, l + w, t, r); x.closePath();
+};
 const pong = x => { const f = ((x % 2) + 2) % 2; return f < 1 ? f : 2 - f; }; // 0→1→0
 
 export function makeScene(kind, K) {
@@ -53,6 +60,10 @@ export function makeScene(kind, K) {
     return cache[key] || (cache[key] = K.mat(c, { extra }));
   };
   const root = new THREE.Group();
+  // Vectores de trabajo que se reusan en cada cuadro (no crear objetos nuevos por cuadro: en celulares lentos da tirones)
+  const UP = new THREE.Vector3(0, 1, 0), _off = new THREE.Vector3(), _hp = new THREE.Vector3(), _p = new THREE.Vector3(), _bp = new THREE.Vector3();
+  const off = (x, y, z, a) => _off.set(x, y, z).applyAxisAngle(UP, a); // desplazamiento girado con el personaje
+  const wp = (o, v) => root.worldToLocal(o.getWorldPosition(v)); // posición de una pieza en las coordenadas de la escena
 
   /* ---------- piezas sencillas ---------- */
   const put = (m, x, y, z, p) => { m.position.set(x, y, z); (p || root).add(m); return m; };
@@ -71,7 +82,7 @@ export function makeScene(kind, K) {
       x.font = `800 72px ${K.FONT}`;
       x.fillStyle = bg; x.strokeStyle = '#1E2A5A'; x.lineWidth = 10;
       x.beginPath();
-      if (round) x.roundRect(8, 8, w - 16, h - 16, 40); else x.rect(8, 8, w - 16, h - 16);
+      if (round) roundBox(x, 8, 8, w - 16, h - 16, 40); else x.rect(8, 8, w - 16, h - 16);
       x.fill(); x.stroke();
       x.fillStyle = fg; x.textAlign = 'center'; x.textBaseline = 'middle';
       let s = 72; while (x.measureText(text).width > w - 50 && s > 30) { s -= 4; x.font = `800 ${s}px ${K.FONT}`; }
@@ -315,9 +326,9 @@ export function makeScene(kind, K) {
     const smoke = particles(3, 0xffffff, 0.12);
     box(13, 0.04, 0.12, 0x8A5A3B, 0, 0.02, 4.82); box(13, 0.04, 0.12, 0x8A5A3B, 0, 0.02, 5.18);
     const teddy = grp(-6.2, 0, 3.4); ball(0.3, 0xB9773F, 0, 0.3, 0, teddy); ball(0.22, 0xB9773F, 0, 0.7, 0, teddy); [-0.15, 0.15].forEach(xx => ball(0.08, 0xB9773F, xx, 0.88, 0, teddy));
+    const home = new THREE.Vector3(4.7, 0, -0.6), far = new THREE.Vector3(6.4, 0, -2.6);
     return t => {
       const P = 6, f = t % P;
-      const home = new THREE.Vector3(4.7, 0, -0.6), far = new THREE.Vector3(6.4, 0, -2.6);
       // 0-0.8 avienta, 0.8-2.2 vuela la pelota, el perro corre; 2.2-4 regresa con la pelota
       pose(kid, { aB: f < 0.8 ? -3 + f * 2 : -0.4 });
       if (f < 0.8) { ballM.position.set(4.3, 1.9 - f * 0.3, -0.3); }
@@ -326,7 +337,7 @@ export function makeScene(kind, K) {
       dog.position.lerpVectors(home, far, ease(run));
       dog.rotation.y = f < 2.5 ? Math.atan2(-(far.z - home.z), far.x - home.x) : Math.atan2(-(home.z - far.z), home.x - far.x);
       dog.update(t, f < 0.8 || f > 4.5);
-      if (f >= 2.2 && f < 4.5) { const p = dog.userData.hd.getWorldPosition(new THREE.Vector3()); root.worldToLocal(p); ballM.position.set(p.x, p.y - 0.12, p.z); ballM.position.add(new THREE.Vector3(0.3, 0, 0).applyAxisAngle(new THREE.Vector3(0, 1, 0), dog.rotation.y)); }
+      if (f >= 2.2 && f < 4.5) { const p = wp(dog.userData.hd, _p); ballM.position.set(p.x, p.y - 0.12, p.z); ballM.position.add(off(0.3, 0, 0, dog.rotation.y)); }
       if (f >= 4.5) ballM.position.set(4.3, 1.3, -0.3);
       ctail.rotation.z = Math.sin(t * 2) * 0.4;
       const tx = ((t * 1.6) % 16) - 7;
@@ -390,7 +401,7 @@ export function makeScene(kind, K) {
         const x = mix(4.3, 6.4, (f - 5.5) / 3); kid.position.set(x, 0, 0.1); kid.rotation.y = 0; pose(kid, { aB: -1.3 });
       } else goAlong(kid, [[6.4, 0.1], [4.4, -0.6], [5.0, -2.25]], (f - 8.5) / 3.5, t);
       if (can.visible) {
-        const p = kid.userData.armB.getWorldPosition(new THREE.Vector3()); root.worldToLocal(p);
+        const p = wp(kid.userData.armB, _p);
         can.position.set(p.x, p.y - 0.2, p.z + 0.4); can.rotation.x = 0.4;
       }
       drops.forEach((d, i) => { const k = ((t * 1.5 + i / 5) % 1); d.visible = f > 5.5 && f < 8.5; d.position.set(can.position.x + (i - 2) * 0.03, can.position.y - k * 0.9, can.position.z + 0.35); });
@@ -429,7 +440,7 @@ export function makeScene(kind, K) {
       yum.visible = (t % 5) > 3; yum.position.set(4.9, 2.4, -0.2);
       stroll(waiter, [[-5.8, 5], [2.5, 5]], t, 6);
       pose(waiter, { ...walkPose(t, 9, 0.6), aA: -1.5, aB: -1.5 });
-      tray.position.copy(waiter.position).add(new THREE.Vector3(0, 1.05, 0).add(new THREE.Vector3(0, 0, 0.55).applyAxisAngle(new THREE.Vector3(0, 1, 0), waiter.rotation.y)));
+      tray.position.copy(waiter.position).add(off(0, 0, 0.55, waiter.rotation.y)); tray.position.y += 1.05;
       tray.rotation.y = waiter.rotation.y;
     };
   };
@@ -616,7 +627,7 @@ export function makeScene(kind, K) {
       // pintura
       const n = Math.floor((t / 1.6) % 7); if (n !== lastPaint) { paintCanvas(n); lastPaint = n; }
       pose(painter, { aB: -1.9 + Math.sin(t * 7) * 0.2, sB: Math.sin(t * 4) * 0.25, aA: -0.8 });
-      const p = painter.userData.armA.getWorldPosition(new THREE.Vector3()); root.worldToLocal(p); palette.position.set(p.x, p.y - 0.35, p.z - 0.25);
+      const p = wp(painter.userData.armA, _p); palette.position.set(p.x, p.y - 0.35, p.z - 0.25);
     };
   };
 
@@ -694,10 +705,10 @@ export function makeScene(kind, K) {
       tr.userData.top.rotation.y = Math.sin(t) * 0.05;
       const sp = Math.max(0, Math.sin(t * 1.2));
       trunk.rotation.z = -sp * 2.2;
-      spray.forEach((s, i) => { const k = ((t * 1.5 + i / 8) % 1); s.visible = sp > 0.7; const base = new THREE.Vector3(5.6, 1.9, -2.2); s.position.set(base.x + k * 0.9, base.y + Math.sin(k * Math.PI) * 0.9, base.z - k * 0.5 + (i % 3) * 0.1); });
+      spray.forEach((s, i) => { const k = ((t * 1.5 + i / 8) % 1); s.visible = sp > 0.7; s.position.set(5.6 + k * 0.9, 1.9 + Math.sin(k * Math.PI) * 0.9, -2.2 - k * 0.5 + (i % 3) * 0.1); });
       stroll(keeper, [[3.6, 1.2], [6.8, 1.2]], t, 5);
       pose(keeper, { ...walkPose(t), aB: -0.15 });
-      const hp = keeper.userData.armB.getWorldPosition(new THREE.Vector3()); root.worldToLocal(hp); bucket.position.set(hp.x, hp.y - 0.55, hp.z);
+      const hp = wp(keeper.userData.armB, _hp); bucket.position.set(hp.x, hp.y - 0.55, hp.z);
       monkey.position.y = Math.abs(Math.sin(t * 3)) * 0.35; marm.rotation.z = Math.sin(t * 6) * 0.6 - 2.4;
     };
   };
@@ -728,7 +739,7 @@ export function makeScene(kind, K) {
       const kx = 6.0 + Math.sin(t * 0.8) * 1.0, ky = 4.6 + Math.sin(t * 1.6) * 0.4, kz = -3.5;
       kite.position.set(kx, ky, kz); kite.rotation.z = Math.sin(t * 1.6) * 0.3; tail.forEach((b, i) => { b.position.x = Math.sin(t * 3 + i) * 0.12; });
       pose(flyer, { aB: -2.2 + Math.sin(t * 1.6) * 0.2, aA: -0.3 });
-      const hp = flyer.userData.armB.getWorldPosition(new THREE.Vector3()); root.worldToLocal(hp); hp.y -= 0.45;
+      const hp = wp(flyer.userData.armB, _hp); hp.y -= 0.45;
       line.geometry.setFromPoints([hp, kite.position]);
       sayP.visible = (t % 6) < 3; sayP.position.set(5.0, 3.4, -3.2);
       const P = 2.4, f = (t % (P * 2)), right = f < P, k = (f % P) / P;
@@ -766,8 +777,8 @@ export function makeScene(kind, K) {
       eaters.forEach((e, i) => {
         stroll(e, [[-5.8, 4.8 + i * 0.6], [2.6, 4.8 + i * 0.6]], t, 6, i * 1.5);
         pose(e, { ...walkPose(t + i), aB: -1.5 + Math.max(0, Math.sin(t * 2 + i)) * -0.6 });
-        const hp = e.userData.armB.getWorldPosition(new THREE.Vector3()); root.worldToLocal(hp);
-        cones[i].position.copy(hp).add(new THREE.Vector3(0, -0.1, 0).add(new THREE.Vector3(0, 0, 0.4).applyAxisAngle(new THREE.Vector3(0, 1, 0), e.rotation.y)));
+        const hp = wp(e.userData.armB, _hp);
+        cones[i].position.copy(hp).add(off(0, 0, 0.4, e.rotation.y)); cones[i].position.y -= 0.1;
       });
       say.visible = (t % 7) < 3.5; say.position.set(-1.5, 2.6, 5.0);
     };
@@ -799,7 +810,7 @@ export function makeScene(kind, K) {
       sap.scale.setScalar(0.15 + ease(seg(f, 1, 6)) * 0.85);
       can.visible = f > 1 && f < 6;
       pose(kid, f > 1 && f < 6 ? { aB: -1.3, bend: 0.1 } : { bend: 0.4 * Math.sin(seg(f, 0, 1) * Math.PI), aA: -1, aB: -1 });
-      const hp = kid.userData.armB.getWorldPosition(new THREE.Vector3()); root.worldToLocal(hp);
+      const hp = wp(kid.userData.armB, _hp);
       can.position.set(hp.x + 0.35, hp.y - 0.25, hp.z); can.rotation.z = -0.4;
       drops.forEach((d, i) => { const k = ((t * 1.6 + i / 4) % 1); d.visible = can.visible; d.position.set(can.position.x + 0.3, can.position.y - k * 0.8, can.position.z + (i - 1.5) * 0.04); });
       // reciclar
@@ -807,7 +818,7 @@ export function makeScene(kind, K) {
       if (r < 2.5) { goAlong(recy, [[3.8, 2.4], [6.1, 2.1]], r / 2.5, t); bottle.visible = true; }
       else if (r < 3.2) { recy.position.set(6.1, 0, 2.1); recy.rotation.y = Math.PI; pose(recy, { aB: -2.2 }); bottle.visible = r < 2.9; }
       else { goAlong(recy, [[6.1, 2.1], [3.8, 2.4]], (r - 3.2) / 1.8, t); bottle.visible = false; }
-      const bp = recy.userData.armB.getWorldPosition(new THREE.Vector3()); root.worldToLocal(bp); bottle.position.set(bp.x, bp.y - 0.5, bp.z);
+      const bp = wp(recy.userData.armB, _bp); bottle.position.set(bp.x, bp.y - 0.5, bp.z);
       // ballena
       const wx = ((t * 0.8) % 14) - 7, up = Math.sin(t * 1.4);
       whale.position.set(wx, -0.25 + Math.max(0, up) * 0.35, 5.0); whale.rotation.z = Math.cos(t * 1.4) * 0.1; tailW.rotation.z = Math.sin(t * 4) * 0.4;
@@ -841,14 +852,14 @@ export function makeScene(kind, K) {
       else if (f < 6) { shopper.position.set(5.3, 0, -2.6); shopper.rotation.y = Math.PI; pose(shopper, { aB: f > 4 && f < 5 ? -1.6 : -0.9, aA: -0.9 }); }
       else goAlong(shopper, [[5.3, -2.6], [6.7, -1.6], [6.7, 2.2], [3.9, 2.2]], (f - 6) / 4, t);
       if (f < 3 || f >= 6) pose(shopper, { ...walkPose(t), aA: -0.9, aB: -0.9 });
-      cart.position.copy(shopper.position).add(new THREE.Vector3(0, 0, 0.75).applyAxisAngle(new THREE.Vector3(0, 1, 0), shopper.rotation.y)); cart.rotation.y = shopper.rotation.y + Math.PI / 2;
+      cart.position.copy(shopper.position).add(off(0, 0, 0.75, shopper.rotation.y)); cart.rotation.y = shopper.rotation.y + Math.PI / 2;
       goods.forEach((g, i) => { g.visible = f > 5 || i === 0; });
       const ck = seg(f, 4, 5); coin.visible = ck > 0 && ck < 1; coin.position.set(5.3, 1.3 + Math.sin(ck * Math.PI) * 0.8, mix(-2.4, -4.4, ck)); coin.rotation.x = ck * 12;
       price.visible = f > 3 && f < 4.2; price.position.set(5.0, 2.6, -2.4);
       thanks.visible = f > 5 && f < 6.5; thanks.position.set(5.6, 3.0, -4.6);
       pose(seller, { aA: -1, aB: f > 4.8 && f < 6 ? -2.2 : -1 });
       stroll(kid2, [[-5.8, 5], [2.4, 5]], t, 6); pose(kid2, { ...walkPose(t), aB: -0.2 });
-      const hp = kid2.userData.armB.getWorldPosition(new THREE.Vector3()); root.worldToLocal(hp); bag.position.set(hp.x, hp.y - 0.45, hp.z);
+      const hp = wp(kid2.userData.armB, _hp); bag.position.set(hp.x, hp.y - 0.45, hp.z);
     };
   };
 
@@ -995,7 +1006,7 @@ export function makeScene(kind, K) {
       opts.forEach((o, i) => { o.visible = thinkB.visible; const a = t * 1.2 + i * TAU / 4; o.position.set(5.4 + Math.cos(a) * 0.65, 2.4 + Math.sin(a) * 0.35, -2.5); });
       says.forEach((b, i) => { b.visible = i === n % 4 && f > 4.8 && f < 6.5; b.position.set(5.4, 3.1, -2.4); });
       myCone.visible = f > 5.6; if (f > 6.5) pose(kid, { ...walkPose(t), aB: -1.4 });
-      const hp = kid.userData.armB.getWorldPosition(new THREE.Vector3()); root.worldToLocal(hp); myCone.position.set(hp.x, hp.y - 0.25, hp.z).add(new THREE.Vector3(0, 0, 0.3).applyAxisAngle(new THREE.Vector3(0, 1, 0), kid.rotation.y));
+      const hp = wp(kid.userData.armB, _hp); myCone.position.set(hp.x, hp.y - 0.25, hp.z).add(off(0, 0, 0.3, kid.rotation.y));
       pose(seller, { aA: -1.2, aB: f > 5 && f < 6 ? -1.8 : -1.0 });
       const wf = t % 8;
       if (wf < 3) goAlong(walker, [[-5.5, 5.4], [-2.4, 5.4]], wf / 3, t);
@@ -1034,8 +1045,8 @@ export function makeScene(kind, K) {
       gb.rotation.y = t * 0.8;
       stroll(traveler, [[3.8, 2.2], [3.8, -1.6], [5.6, -2.6]], t, 5);
       pose(traveler, { ...walkPose(t), aB: 0.4 });
-      const hp = traveler.userData.armB.getWorldPosition(new THREE.Vector3()); root.worldToLocal(hp);
-      bag.position.copy(hp).add(new THREE.Vector3(0, -1.2, 0)).add(new THREE.Vector3(0, 0, -0.35).applyAxisAngle(new THREE.Vector3(0, 1, 0), traveler.rotation.y)); bag.position.y = 0; bag.rotation.y = traveler.rotation.y;
+      const hp = wp(traveler.userData.armB, _hp);
+      bag.position.copy(hp).add(off(0, 0, -0.35, traveler.rotation.y)); bag.position.y = 0; bag.rotation.y = traveler.rotation.y;
       pose(cam, { aA: -1.6, aB: -1.6, sA: -0.3, sB: -0.3 });
       flash.visible = (t % 3) < 0.2; flash.position.set(-3.0, 2.2, 5.4);
       say.visible = (t % 7) > 3.5; say.position.set(-3.0, 2.8, 5.0);
@@ -1073,7 +1084,7 @@ export function makeScene(kind, K) {
       else if (f < 8.6) { reader.visible = true; goAlong(reader, [doorP, [4.3, -1.4]], seg(f, 7, 8.6), t); }
       else { reader.position.set(4.3, 0, -1.4); reader.rotation.y = f < 9.2 ? -1.2 : 0.3; pose(reader, { aA: -1.4, aB: -1.4, head: 0 }); flag.rotation.x = f > 9.2 ? 0 : flag.rotation.x; }
       letter.visible = (f > 3.6 && f < 4.5) || f > 9.0;
-      if (f < 4.5) { const hp = post.userData.armB.getWorldPosition(new THREE.Vector3()); root.worldToLocal(hp); letter.position.set(hp.x + 0.2, hp.y - 0.45, hp.z + 0.3); letter.rotation.set(0, 0, 0); }
+      if (f < 4.5) { const hp = wp(post.userData.armB, _hp); letter.position.set(hp.x + 0.2, hp.y - 0.45, hp.z + 0.3); letter.rotation.set(0, 0, 0); }
       else { letter.position.set(4.3 + 0.15, 1.0, -1.0); letter.rotation.set(-0.5, 0.3, 0); }
       pose(talker, { lA: -Math.PI / 2, lB: -Math.PI / 2, aB: -2.9, sB: -0.4, aA: -0.4 });
       pose(friend, { aA: -2.9, sA: -0.4 });
@@ -1147,7 +1158,7 @@ export function makeScene(kind, K) {
         if (i === 0) pose(w, { sB: 2.9, sA: 0.3 + j * 0.3 });
         else pose(w, { aA: -1.2 + Math.sin(t * 14 + i) * 0.3, aB: -1.2 - Math.sin(t * 14 + i) * 0.3, sA: -0.3, sB: -0.3 });
       });
-      const hp = winners[0].userData.armB.getWorldPosition(new THREE.Vector3()); root.worldToLocal(hp); trophy.position.set(hp.x + 0.1, hp.y + 0.55, hp.z); trophy.rotation.y = t;
+      const hp = wp(winners[0].userData.armB, _hp); trophy.position.set(hp.x + 0.1, hp.y + 0.55, hp.z); trophy.rotation.y = t;
       caps.forEach((c, i) => { const k = ((t * 0.45 + i / 3) % 1); c.position.set(4.0 + i * 1.3, 1.5 + Math.sin(k * Math.PI) * 2.8, -1.0); c.rotation.set(t * 3 + i, t * 2, 0); });
       confetti.forEach((c, i) => { const k = ((t * 0.35 + i / 20) % 1); c.position.set(3.7 + (i * 0.61) % 3.3, 4.2 - k * 4.2, -4 + (i * 0.37) % 3.6); c.rotation.set(t * 3 + i, t * 2 + i, 0); });
       banner.position.y = 2.9 + Math.sin(t * 2) * 0.03;
@@ -1155,7 +1166,7 @@ export function makeScene(kind, K) {
       grads.forEach((g, i) => {
         stroll(g, [[-5.8, 4.7 + i * 0.6], [2.5, 4.7 + i * 0.6]], t, 7, i * 2);
         pose(g, { ...walkPose(t + i), aB: -2.6 });
-        const p = g.userData.armB.getWorldPosition(new THREE.Vector3()); root.worldToLocal(p); diplomas[i].position.set(p.x, p.y + 0.45, p.z);
+        const p = wp(g.userData.armB, _p); diplomas[i].position.set(p.x, p.y + 0.45, p.z);
       });
     };
   };

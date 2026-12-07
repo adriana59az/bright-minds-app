@@ -128,27 +128,27 @@ function init() {
   }
   /* ---------- tema de cada isla según su unidad (animales, banderas, tiendas…) ---------- */
   const THEMES = [
-    [/people and animals/i, { grass: 0xA6CF6A, deco: ['🦁', '🐘', '🦒', '🦓', '🐒'] }],
-    [/animal|toy|pet/i, { grass: 0x9BDB7C, deco: ['🐶', '🐱', '🐰', '🧸', '🐴'] }],
-    [/hello|english/i, { grass: C.grass, deco: ['👋', '🔤', '💬', '🔢', '📅'] }],
-    [/classroom|school/i, { grass: 0x8ED39A, deco: ['✏️', '📚', '🎒', '🖍️', '📏'] }],
-    [/family|body/i, { grass: 0x9FD98A, deco: ['👪', '❤️', '🏠', '😊', '👶'] }],
-    [/routine|daily/i, { grass: 0x92D3A8, deco: ['⏰', '🪥', '🍳', '🛏️', '🧹'] }],
-    [/hobb|sport/i, { grass: 0x86CF7A, deco: ['⚽', '🎸', '🎨', '🏀', '🚲'] }],
-    [/neighbourhood|town|city/i, { grass: 0x9CCB8E, deco: ['🏪', '🚌', '🚦', '🏥', '🏦'] }],
-    [/happening/i, { grass: 0x8FD88C, deco: ['🪁', '🎠', '🎈', '📸', '🌳'] }],
-    [/yesterday|weekend/i, { grass: 0xA2D486, deco: ['📅', '📸', '🎡', '🍦', '🎟️'] }],
-    [/planet|nature/i, { grass: 0x74C66A, deco: ['🌍', '🌋', '🐧', '🐋', '♻️'] }],
-    [/shopping|money/i, { grass: 0xA9D98C, deco: ['🛒', '💰', '🏷️', '🛍️', '🍎'] }],
+    [/people and animals/i, { grass: 0xA6CF6A, deco: ['🦁', '🐘', '🦒', '🦓'] }],
+    [/animal|toy|pet/i, { grass: 0x9BDB7C, deco: ['🐶', '🐱', '🐰', '🧸'] }],
+    [/hello|english/i, { grass: C.grass, deco: ['👋', '🔤', '💬', '🔢'] }],
+    [/classroom|school/i, { grass: 0x8ED39A, deco: ['✏️', '📚', '🎒', '🖍️'] }],
+    [/family|body/i, { grass: 0x9FD98A, deco: ['👪', '❤️', '🏠', '😊'] }],
+    [/routine|daily/i, { grass: 0x92D3A8, deco: ['⏰', '🪥', '🍳', '🛏️'] }],
+    [/hobb|sport/i, { grass: 0x86CF7A, deco: ['⚽', '🎸', '🎨', '🏀'] }],
+    [/neighbourhood|town|city/i, { grass: 0x9CCB8E, deco: ['🏪', '🚌', '🚦', '🏥'] }],
+    [/happening/i, { grass: 0x8FD88C, deco: ['🪁', '🎠', '🎈', '📸'] }],
+    [/yesterday|weekend/i, { grass: 0xA2D486, deco: ['📅', '📸', '🎡', '🍦'] }],
+    [/planet|nature/i, { grass: 0x74C66A, deco: ['🌍', '🌋', '🐧', '🐋'] }],
+    [/shopping|money/i, { grass: 0xA9D98C, deco: ['🛒', '💰', '🏷️', '🛍️'] }],
     [/life and experiences|experiences|travel|holiday/i, { grass: 0x95D57F, deco: ['✈️', '🧳', '🗺️', '📷'], flags: true }],
-    [/future|plans/i, { grass: 0x8CCFA0, deco: ['🚀', '🔭', '⛅', '🌟', '💼'] }],
-    [/health|wellbeing/i, { grass: 0x93DA8E, deco: ['🍎', '💪', '🩺', '🥦', '💧'] }],
-    [/choices/i, { grass: 0x9AD39A, deco: ['🤔', '⚖️', '🎢', '🍕', '👕'] }],
-    [/communication/i, { grass: 0x8DD1A0, deco: ['📱', '✉️', '☎️', '💬', '📍'] }],
-    [/stor|opinion/i, { grass: 0xA0D492, deco: ['📖', '🏰', '🐉', '✨', '🎭'] }],
-    [/a2 key|exam/i, { grass: 0x8ED48E, deco: ['🏆', '🎓', '📝', '⭐', '🥇'] }],
+    [/future|plans/i, { grass: 0x8CCFA0, deco: ['🚀', '🔭', '⛅', '🌟'] }],
+    [/health|wellbeing/i, { grass: 0x93DA8E, deco: ['🍎', '💪', '🩺', '🥦'] }],
+    [/choices/i, { grass: 0x9AD39A, deco: ['🤔', '⚖️', '🎢', '🍕'] }],
+    [/communication/i, { grass: 0x8DD1A0, deco: ['📱', '✉️', '☎️', '💬'] }],
+    [/stor|opinion/i, { grass: 0xA0D492, deco: ['📖', '🏰', '🐉', '✨'] }],
+    [/a2 key|exam/i, { grass: 0x8ED48E, deco: ['🏆', '🎓', '📝', '⭐'] }],
   ];
-  const themeOf = t => (THEMES.find(([re]) => re.test(t)) || [0, { grass: C.grass, deco: ['⭐', '🎈', '📚', '🌈', '🎵'] }])[1];
+  const themeOf = t => (THEMES.find(([re]) => re.test(t)) || [0, { grass: C.grass, deco: ['⭐', '🎈', '📚', '🌈'] }])[1];
   const emojiTex = {};
   function decoSign(emoji, x, z) { // estampa redonda (blanca con borde tinta) con el dibujo del tema, sobre un poste
     const g = new THREE.Group();
@@ -382,7 +382,13 @@ function init() {
   }
 
   function clearWorld() {
-    world.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) [].concat(o.material).forEach(m => m.dispose()); });
+    // También se liberan los dibujos (texturas) de cada isla: si no, la memoria de la tarjeta de video crece con cada
+    // lección terminada y en celulares con poca memoria el mapa se pone negro. Las que se guardan para reusar se quedan.
+    const keep = new Set([...Object.values(emojiTex), ...Object.values(flagTex), ...Object.values(padTex)]);
+    world.traverse(o => {
+      if (o.geometry) o.geometry.dispose();
+      if (o.material) [].concat(o.material).forEach(m => { if (m.map && !keep.has(m.map)) m.map.dispose(); m.dispose(); });
+    });
     world.clear(); isles = []; pads = []; flags = []; arrows = []; nowPad = null; standPad = null; labelsEl.innerHTML = '';
   }
 
@@ -473,11 +479,12 @@ function init() {
   }
   function goTo(i) {
     const units = G[state.grade].units;
+    const was = focus;
     focus = Math.max(0, Math.min(units.length - 1, i));
     const from = controls.target.clone(), fromCam = camera.position.clone();
     const to = new THREE.Vector3(focus * SPACING, 1.2, 0), off = fromCam.clone().sub(from);
     fly = { t0: performance.now(), from, to, off };
-    sceneT0 = performance.now();
+    if (focus !== was) sceneT0 = performance.now(); // en la primera o la última isla no se reinicia la escena
     updateNav(); if (typeof sfx === 'function') sfx('tap');
   }
   function updateNav() {
@@ -531,7 +538,11 @@ function init() {
       const k = Math.min(1, (performance.now() - fly.t0) / 900), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
       controls.target.lerpVectors(fly.from, fly.to, e);
       camera.position.copy(controls.target).add(fly.off);
-      if (k === 1) fly = null;
+      if (k === 1) {
+        fly = null;
+        // las islas que ya no se ven vuelven a su pose quieta (si no, se quedan congeladas a medio movimiento)
+        isles.forEach((g, i) => { const sc = g.userData.scene; if (sc && i !== focus) sc.update(SCENE_STILL_T); });
+      }
     }
     sunLight.position.set(controls.target.x + 9, 16, 8); sunLight.target.position.copy(controls.target);
     const at = standPad || nowPad;
