@@ -15,6 +15,7 @@ Plataforma web de inglés para que niños de primaria (1.º a 6.º) practiquen e
 |---|---|
 | `demo/index.html` | Toda la app: estilos, contenido (`const G`), vistas de inicio, alumno, papá o mamá y maestra, y el reproductor de lecciones |
 | `demo/mundo3d.js` | Mundo 3D del alumno e isla del inicio (Three.js, módulo ES) |
+| `demo/escenas.js` | Escena animada de cada isla según su tema (rutina, alberca, bici, zoológico…). Unidad nueva: agrega su tema en `KINDS` |
 | `demo/vendor/` | Three.js 0.170 y OrbitControls (MIT). No los edites |
 | `index.html` | Redirige a `demo/` |
 | `tests/recorrer_unidades.py` | Juega todas las páginas con las respuestas correctas |
