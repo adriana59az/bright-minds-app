@@ -350,13 +350,13 @@ function init() {
       const tube = mesh(new THREE.TubeGeometry(curve, 120, 0.36, 8, false), mat(C.sand), { cast: false });
       tube.scale.y = 0.18; tube.position.y = TOP * 0.82 + 0.05; g.add(tube);
     }
-    let nowFound = isles.some(x => x.userData.hasNow);
+    const nowId = typeof window.nowPageId === 'function' ? window.nowPageId(state.grade) : null;
     const miss = typeof window.missingPages === 'function' ? window.missingPages(state.grade) : null, missing = miss ? miss.ids : [];
     const il = typeof window.isleLocked === 'function' ? window.isleLocked(state.grade, i) : 0; // isla cerrada hasta terminar la anterior
     stops.forEach((p, j) => {
       const done = !!state.done[p.id], trial = typeof pageTrialLocked === 'function' && pageTrialLocked(p), locked = !!(p.locked || !p.ex || trial || il);
       let kind = p.special && !trial && !il ? (done ? 'specialDone' : 'special') : done ? 'done' : locked ? 'locked' : 'open';
-      if (kind === 'open' && !nowFound) { kind = 'now'; nowFound = true; g.userData.hasNow = true; }
+      if (kind === 'open' && p.id === nowId) { kind = 'now'; g.userData.hasNow = true; } // la que sigue de la última que terminó
       const label = { done: '✓', locked: '🔒', now: '▶', open: String(j + 1), special: '★', specialDone: '★' }[kind];
       const colors = { done: C.sun, now: C.coral, open: C.white, locked: 0xD9DEE8, special: 0xFFE7A0, specialDone: C.sun };
       const pad = new THREE.Group();
@@ -372,7 +372,8 @@ function init() {
       pads.push(top, base);
       g.add(pad);
       if (kind === 'now') nowPad = pad;
-      if (!locked && !done && !p.special && (missing.includes(p.id) || (!missing.length && kind === 'now'))) {
+      // flecha en la que sigue; si ya casi termina la isla (3 o menos), también en las que le faltan
+      if (!locked && !done && !p.special && (kind === 'now' || (miss && miss.all && missing.includes(p.id)))) {
         const a = arrow(); a.scale.setScalar(1.3); a.position.set(pad.position.x, pad.position.y + 1.45, pad.position.z); a.userData.base = a.position.y; a.userData.pad = pad; g.add(a); arrows.push(a);
       }
       if (p.id === standId) standPad = pad;

@@ -4101,6 +4101,17 @@ function standPageId(g){
   return order.filter(id=>state.done[id]).pop()||null; // avance viejo sin fecha: la última del camino
 }
 window.standPageId=standPageId;
+/* La base "que sigue" (▶ y flecha): la primera abierta DESPUÉS de la última que terminó en esa isla.
+   Si se saltó alguna y ya no hay más adelante, regresa a la primera que le falta. */
+function nowPageId(g){
+  for(let i=0;i<G[g].units.length;i++){
+    const ps=G[g].units[i].pages,il=isleLocked(g,i);
+    const open=ps.filter(p=>!state.done[p.id]&&!(p.locked||!p.ex||pageTrialLocked(p)||il));
+    if(!open.length)continue;
+    const lastDone=ps.map(p=>!!state.done[p.id]).lastIndexOf(true);
+    return (open.find(p=>ps.indexOf(p)>lastDone)||open[0]).id;}
+  return null;}
+window.nowPageId=nowPageId;
 function renderKid(){
   if(state.nudge&&state.nudge[state.kid]){const m=state.nudge[state.kid];delete state.nudge[state.kid];save();setTimeout(()=>toast("📌 "+m,4000,"warn"),400);}
   const T=trialOn();
@@ -4118,7 +4129,7 @@ function renderKid(){
   if(miss){MB.innerHTML=`<span class="ar" aria-hidden="true">👉</span><span>${miss.all?`Para abrir la <b>Isla ${miss.next+1}</b> te ${miss.pages.length>1?"faltan":"falta"}:`:`En la <b>Isla ${miss.isle+1}</b> te saltaste:`}</span>${miss.pages.map(p=>`<button class="miss-btn" data-id="${p.id}">${p.t}</button>`).join("")}`;
     MB.querySelectorAll(".miss-btn").forEach(b=>b.addEventListener("click",()=>{sfx("tap");openLesson(PAGE[b.dataset.id].p);}));}
   const standId=standPageId(state.grade),meOn=`<span class="me-on">${monoSVG(myAvatar(),74,"mono")}${charSVG(buddy(),34,"bud")}</span>`;
-  let nowSet=false;
+  const nowId=nowPageId(state.grade);
   d.units.forEach((u,i)=>{
     const isle=el("section",{class:"isle"+(u.pages.length?"":" soon")});
     isle.append(el("div",{class:"sign"},`<small>Isla ${i+1}</small><h3>${u.t}</h3>`));
@@ -4139,7 +4150,7 @@ function renderKid(){
     u.pages.forEach((p,j)=>{
       const done=!!state.done[p.id],tl=pageTrialLocked(p),locked=p.locked||!p.ex||tl||!!il;
       let cls="stop"+(done?" done":"")+(locked?" locked":"")+(miss&&miss.ids.includes(p.id)?" missing":"");
-      const isNow=!done&&!locked&&!nowSet;if(isNow){cls+=" now";nowSet=true;}
+      const isNow=p.id===nowId;if(isNow)cls+=" now";
       const st=el("div",{class:cls,style:`left:${pts[j][0]}%;top:${pts[j][1]}px`});
       const b=el("button",{"aria-label":`${p.t}${done?", terminada":locked?", bloqueada":""}`},done?`<svg viewBox="0 0 60 60"><use href="#${p.sticker}"/></svg>`:locked?"🔒":isNow?"▶":String(j+1));
       if(tl&&p.ex){b.title="Se abre con el Plan Familia";b.addEventListener("click",()=>{sfx("bad");trialGate();});}
