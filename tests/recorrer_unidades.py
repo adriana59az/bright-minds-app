@@ -16,6 +16,30 @@ from playwright.sync_api import sync_playwright
 
 DEMO = pathlib.Path(__file__).resolve().parent.parent / "demo" / "index.html"
 
+# Micrófono de mentira: el navegador "escucha" lo que diga window.__oido
+MICRO_FALSO = """
+window.__oido = "";
+window.SpeechRecognition = window.webkitSpeechRecognition = class {
+  start() { setTimeout(() => {
+    this.onresult && this.onresult({ results: [[{ transcript: window.__oido }]] });
+    this.onend && this.onend(); }, 10); }
+  stop() {} abort() {}
+};
+"""
+
+
+def pagina(b):
+    pg = b.new_page(viewport={"width": 1100, "height": 900})
+    pg.add_init_script(MICRO_FALSO)
+    return pg
+
+
+def decir(pg, frase):
+    """El niño toca el micrófono y dice la frase."""
+    pg.evaluate("t => window.__oido = t", frase)
+    pg.click("#p-body .mic")
+    pg.wait_for_selector("#p-check:not([disabled])")
+
 
 def contestar(pg, ex):
     t = ex["type"]
@@ -33,6 +57,8 @@ def contestar(pg, ex):
             # texto exacto: "in" no debe tocar la ficha "morning."
             pg.locator("#p-body .chips:not(.answer) .chip:not(.used)",
                        has_text=re.compile("^" + re.escape(w) + "$")).first.click()
+    elif t == "speak":
+        decir(pg, ex["phrase"])
     pg.click("#p-check")
 
 
@@ -60,7 +86,7 @@ def jugar_pagina(pg):
 def revisar_prueba(b, fallas):
     """Con el código de prueba se juegan completas las 3 primeras lecciones de la Isla 1 de 1.º,
     y el avance de cada niño queda guardado aparte."""
-    pg = b.new_page(viewport={"width": 1100, "height": 900})
+    pg = pagina(b)
     pg.goto(DEMO.as_uri())
     pg.evaluate("localStorage.clear()")
     pg.reload()
@@ -215,7 +241,7 @@ def revisar_prueba(b, fallas):
 def revisar_pistas(b, fallas):
     """Si falla 3 veces seguidas, aparece la pista y sigue en el mismo ejercicio.
     Al acertar una palabra en 1.º a 4.º se ve deletreada (D-O-G · DOG)."""
-    pg = b.new_page(viewport={"width": 1100, "height": 900})
+    pg = pagina(b)
     pg.goto(DEMO.as_uri())
     pg.evaluate("localStorage.clear()")
     pg.reload()
@@ -251,11 +277,59 @@ def revisar_pistas(b, fallas):
     pg.close()
 
 
+def revisar_hablar(b, fallas):
+    """En Speaking se compara lo que se oyó con la frase: lo distinto no pasa,
+    se puede reintentar y al tercer intento se deja seguir."""
+    pg = pagina(b)
+    pg.goto(DEMO.as_uri())
+    pg.evaluate("localStorage.clear()")
+    pg.reload()
+    pg.evaluate("show('kid')")
+    if pg.is_visible("#avmaker"):
+        pg.click("#av-done")
+    pg.evaluate("""(() => { const p = PAGE['g4u1p3'].p; openLesson(p);
+        idx = p.ex.findIndex(e => e.type === 'speak'); renderEx(); })()""")
+    n = pg.evaluate("idx")
+    if pg.evaluate("L.ex[idx].phrase") != "Are you listening? Yes, I am!":
+        fallas.append("Hablar: cambió la frase de g4u1p3; actualiza esta prueba")
+    if not pg.is_disabled("#p-check"):
+        fallas.append("Hablar: se puede tocar Revisar sin haber hablado")
+    decir(pg, "Could you listening")
+    pg.click("#p-check")
+    msg = pg.inner_text("#p-msg")
+    if pg.evaluate("checked") or msg.startswith(("¡", "Great")):
+        fallas.append(f"Hablar: aceptó 'Could you listening' ({msg!r})")
+    if "Could you listening" not in msg or pg.locator("#p-body .say-words .miss").count() != 4:
+        fallas.append(f"Hablar: no dice qué escuchó ni marca las palabras que faltan ({msg!r})")
+    decir(pg, "are you listening yes I am")
+    pg.click("#p-check")
+    if not pg.inner_text("#p-msg").startswith(("¡", "Great")):
+        fallas.append("Hablar: no aceptó la frase bien dicha después de un intento")
+    pg.click("#p-check")
+    # Al tercer intento fallido se deja seguir, pero cuenta como fallado
+    pg.evaluate("idx = L.ex.findIndex(e => e.type === 'speak'); renderEx()")
+    for _ in range(3):
+        decir(pg, "hello")
+        pg.click("#p-check")
+    if not pg.evaluate("checked") or "Buen esfuerzo" not in pg.inner_text("#p-msg"):
+        fallas.append("Hablar: al tercer intento no se le dejó seguir")
+    # Casos del comparador
+    casos = [("Stand up, please!", "stand up", False),
+             ("Hello! My name is Sam. I'm seven years old.", "hello my name is Sam I am 7 years old", True),
+             ("My favourite season is spring. I like flowers.", "my favorite season is spring I like flowers", True),
+             ("I can ride a bike but I can't play the piano.", "I can ride a bike but I can play the piano", False)]
+    for frase, oido, bien in casos:
+        if pg.evaluate("([f, h]) => sayMatch(f, [h]).ok", [frase, oido]) != bien:
+            fallas.append(f"Hablar: {oido!r} para {frase!r} debería {'pasar' if bien else 'no pasar'}")
+    print(f"Hablar revisado (g4u1p3, ejercicio {n + 1})")
+    pg.close()
+
+
 def main():
     fallas, paginas, diplomas = [], 0, 0
     with sync_playwright() as p:
         b = p.chromium.launch()
-        pg = b.new_page(viewport={"width": 1100, "height": 900})
+        pg = pagina(b)
         errores = []
         pg.on("pageerror", lambda e: errores.append(str(e)))
         pg.goto(DEMO.as_uri())
@@ -265,6 +339,7 @@ def main():
         # Soy alumno -> código -> datos del papá -> privacidad -> clave de dibujos
         revisar_prueba(b, fallas)
         revisar_pistas(b, fallas)
+        revisar_hablar(b, fallas)
         # Código hecho por la maestra: abre todo
         pg.click("#ch-kid")
         pg.fill("#code-in", "BM1A-Q4ZN")
