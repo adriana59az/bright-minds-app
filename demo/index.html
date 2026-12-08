@@ -117,6 +117,7 @@ main{max-width:1080px;margin:0 auto;padding:28px 20px 80px}
 .pairs .col{display:grid;gap:10px}
 .mic{width:110px;height:110px;border-radius:50%;border:3px solid var(--ink);background:var(--coral);color:#fff;display:grid;place-items:center;margin:8px auto 12px;box-shadow:4px 4px 0 var(--ink)}
 .mic.rec{animation:pulse 1s infinite}
+.say-words span.miss{color:var(--coral);text-decoration:underline wavy;text-underline-offset:5px}
 @keyframes pulse{50%{transform:scale(1.06)}}
 .speak-out{text-align:center;color:var(--muted);min-height:24px}
 .foot{display:flex;align-items:center;gap:14px;padding:16px 28px 22px}
@@ -4280,7 +4281,10 @@ let runT0=0,runBad=0,runSaid="";
 function withName(p){
   const raw=JSON.stringify(p);if(!raw.includes("{name}"))return p;
   const n=(state.kid?kidFirst():"Bri").replace(/[\\"]/g,"");
-  return JSON.parse(raw.split("{name}").join(n));}
+  const out=JSON.parse(raw.split("{name}").join(n));
+  // En "speak" el nombre no se califica: el reconocimiento casi nunca escribe bien los nombres
+  (p.ex||[]).forEach((e,i)=>{if(e.type==="speak"&&String(e.phrase).includes("{name}"))out.ex[i].nm=n;});
+  return out;}
 function openLesson(p){
   if(pageTrialLocked(p))return trialGate();
   const il=pageIsleLock(p);if(il)return isleLockToast(il);
@@ -4361,18 +4365,33 @@ function renderEx(){
     pairs.append(a,b);wrap.append(pairs);
   }
   if(ex.type==="speak"){
-    wrap.append(el("div",{class:"prompt"},ex.phrase));
+    // La frase va palabra por palabra para poder marcar las que faltaron
+    const pr=el("div",{class:"prompt say-words"});
+    ex.phrase.split(/\s+/).forEach((w,i)=>{if(i)pr.append(" ");const sp=document.createElement("span");sp.textContent=w;pr.append(sp);});
+    wrap.append(pr);
     const lis=el("button",{class:"listen",on:{click:()=>speak(ex.phrase)}},"Escuchar primero");
     wrap.append(lis);
     const mic=el("button",{class:"mic","aria-label":"Grabar mi voz"},`<svg width="46" height="46" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="#fff"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>`);
-    const out=el("p",{class:"speak-out"},"Toca el micrófono y dilo. Cuando termines, toca Revisar.");ans="self";setTimeout(()=>setReady(true),0);
+    const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    const out=el("p",{class:"speak-out","aria-live":"polite"});
+    // Sin reconocimiento de voz (algunos navegadores) no se puede revisar: el niño lo dice y sigue
+    const selfMode=t=>{out.textContent=t;ans="self";setReady(true);};
+    if(SR)out.textContent="Toca el micrófono y dilo en inglés. Luego toca Revisar.";
+    else setTimeout(()=>selfMode("Tu navegador no puede escucharte. Dilo en voz alta y toca Revisar."),0);
+    let quiet=0;
     mic.addEventListener("click",()=>{
-      const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-      if(!SR){out.textContent="Tu navegador no puede escuchar. Dilo en voz alta y toca Revisar.";ans="self";setReady(true);return;}
-      const r=new SR();r.lang="en-US";r.interimResults=false;mic.classList.add("rec");out.textContent="Te escucho…";
-      r.onresult=e=>{const t=e.results[0][0].transcript;out.innerHTML=`Escuché: <b>${t}</b>`;ans=t;setReady(true);};
-      r.onerror=()=>{out.textContent="No te escuché bien. Inténtalo otra vez o toca Revisar.";ans="self";setReady(true);};
-      r.onend=()=>mic.classList.remove("rec");r.start();});
+      if(!SR){selfMode("Tu navegador no puede escucharte. Dilo en voz alta y toca Revisar.");return;}
+      if(checked||mic.classList.contains("rec"))return;
+      const r=new SR();r.lang="en-US";r.interimResults=false;r.maxAlternatives=5;mic.classList.add("rec");out.textContent="Te escucho…";
+      r.onresult=e=>{const alts=[...e.results[0]].map(a=>a.transcript);ans=alts;
+        out.textContent="Escuché: ";const b=document.createElement("b");b.textContent=sayMatch(ex.phrase,alts,ex.nm).heard||"…";out.append(b);setReady(true);};
+      r.onerror=e=>{
+        if(e.error==="no-speech"||e.error==="aborted"){
+          quiet++;if(quiet>=3)selfMode("El micrófono no te oye. Dilo en voz alta y toca Revisar.");
+          else out.textContent="No te escuché. Acércate al celular y toca el micrófono otra vez.";}
+        else selfMode("No puedo usar el micrófono aquí. Dilo en voz alta y toca Revisar.");};
+      r.onend=()=>mic.classList.remove("rec");
+      try{r.start();}catch(err){mic.classList.remove("rec");}});
     wrap.append(mic,out);
   }
   B.append(wrap);
@@ -4388,14 +4407,86 @@ function options(list){
   return box;
 }
 const norm=s=>s.toLowerCase().replace(/[^a-z' ]/g,"").replace(/\s+/g," ").trim();
+/* ---- Revisar lo que dijo el niño (Speaking) ----
+   Se compara palabra por palabra lo que escuchó el navegador con la frase. Da igual:
+   mayúsculas, puntuación, contracciones (it's = it is), números (7 = seven), favorite/favourite
+   y una letra de diferencia en palabras largas. Desde 4 palabras se perdona 1 palabra distinta o de menos;
+   las frases cortas (3 palabras o menos) tienen que salir completas. Nunca se perdona que falte
+   "not", "no" o "never", porque cambian el sentido. El nombre del niño no se califica. */
+const NUM1=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"],
+  NUM10=["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
+const numWords=n=>{n=+n;return n<20?NUM1[n]:n<100?NUM10[n/10|0]+(n%10?" "+NUM1[n%10]:""):n===100?"one hundred":String(n);};
+const SAY_SAME={favorite:"favourite",color:"colour",colors:"colours",gray:"grey",mom:"mum",okay:"ok",tshirt:"t shirt",cannot:"can not","can't":"can not","won't":"will not","let's":"let us"};
+const SAY_KEY=new Set(["not","no","never"]); // si falta una de estas, la frase dice lo contrario
+const SAY_FILLER=new Set(["um","uh","umm","uhm","er","erm","hmm","mm"]);
+function sayTokens(s){
+  const out=[];
+  String(s||"").replace(/[’‘`´]/g,"'").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase()
+    .replace(/(\d+):00\b/g,"$1").split(/\s+/).forEach((raw,i)=>{
+    raw.replace(/-/g," ").replace(/[^a-z0-9' ]/g,"").split(" ").forEach(w=>{
+      w=w.replace(/^'+|'+$/g,"");if(!w)return;
+      if(/^\d+$/.test(w))w=numWords(w);
+      w=SAY_SAME[w]||w.replace(/n't$/," not").replace(/'re$/," are").replace(/'ve$/," have").replace(/'ll$/," will").replace(/'d$/," would").replace(/'m$/," am").replace(/'s$/," is");
+      w.split(" ").forEach(x=>{x=SAY_SAME[x]||x;if(x&&!SAY_FILLER.has(x))x.split(" ").forEach(y=>out.push({w:y,i}));});});});
+  return out;
+}
+function lev(a,b){const d=[...Array(b.length+1).keys()];
+  for(let i=1;i<=a.length;i++){let prev=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,prev+(a[i-1]===b[j-1]?0:1));prev=t;}}
+  return d[b.length];}
+const sameWord=(a,b)=>a===b||a.length>=5&&b.length>=5&&lev(a,b)<=1;
+// Regresa {ok, err (palabras de diferencia), heard (lo que se oyó), miss (índices de palabras de la frase que faltaron)}
+function sayMatch(phrase,alts,name){
+  const wild=new Set(name?sayTokens(name).map(t=>t.w):[]);
+  const E=sayTokens(phrase).map(t=>({...t,wild:wild.has(t.w)}));
+  const real=E.filter(t=>!t.wild).length,allow=real<=3?0:1;
+  let best=null;
+  (Array.isArray(alts)?alts:[alts]).forEach(heard=>{
+    const H=sayTokens(heard).map(t=>t.w),n=E.length,m=H.length;
+    const D=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+    for(let i=1;i<=n;i++)D[i][0]=D[i-1][0]+(E[i-1].wild?0:1);
+    for(let j=1;j<=m;j++)D[0][j]=j;
+    for(let i=1;i<=n;i++)for(let j=1;j<=m;j++){const e=E[i-1];
+      D[i][j]=Math.min(D[i-1][j-1]+(e.wild||sameWord(e.w,H[j-1])?0:1),D[i-1][j]+(e.wild?0:1),D[i][j-1]+1);}
+    const miss=new Set();let i=n,j=m;
+    while(i>0){const e=E[i-1];
+      if(j>0&&D[i][j]===D[i-1][j-1]+(e.wild||sameWord(e.w,H[j-1])?0:1)){if(!(e.wild||sameWord(e.w,H[j-1])))miss.add(e.i);i--;j--;}
+      else if(D[i][j]===D[i-1][j]+(e.wild?0:1)){if(!e.wild)miss.add(e.i);i--;}
+      else j--;}
+    const r={ok:D[n][m]<=allow&&!E.some(e=>SAY_KEY.has(e.w)&&miss.has(e.i)),err:D[n][m],heard:String(heard||"").trim(),miss};
+    if(!best||r.err<best.err)best=r;});
+  return best||{ok:false,err:E.length,heard:"",miss:new Set(E.map(t=>t.i))};
+}
+const SPEAK_PASS=3; // al tercer intento que no sale, se le deja seguir para no frustrarlo
+function speakMissed(ex,m){
+  if(!tries)runBad++;tries++;
+  const words=[...document.querySelectorAll("#p-body .say-words span")];
+  words.forEach((w,k)=>w.classList.toggle("miss",m.miss.has(k)));
+  const out=document.querySelector("#p-body .speak-out"),msg=$("#p-msg");
+  ans=null;
+  if(tries>=SPEAK_PASS){
+    checked=true;sfx("tap");speak(ex.phrase);
+    msg.textContent="¡Buen esfuerzo! Escucha cómo se dice y síguela practicando.";msg.className="msg";
+    if(out)out.textContent="";
+    $("#p-check").textContent="Continuar";setReady(true);return;}
+  sfx("bad");setReady(false);
+  const faltan=[...m.miss].sort((a,b)=>a-b).map(k=>words[k]&&words[k].textContent.replace(/[^\w'’-]/g,"")).filter(Boolean);
+  msg.textContent=(m.heard?`Casi. Escuché “${m.heard}”.`:"No te escuché.")+(faltan.length&&m.heard?` Fíjate en: ${faltan.join(", ")}.`:"")
+    +(tries===SPEAK_PASS-1?" Escúchala y prueba una vez más.":" Escúchala y vuelve a intentarlo.");
+  msg.className="msg bad";
+  if(out)out.textContent="Toca el micrófono otra vez.";
+  if(tries===SPEAK_PASS-1)speak(ex.phrase);
+}
 $("#p-check").addEventListener("click",()=>{
   const ex=L.ex[idx];
   if(checked){idx++;if(idx>=L.ex.length)finish();else renderEx();return;}
   let ok;
-  if(ex.type==="speak")ok=ans==="self"||norm(ans).includes(norm(ex.phrase).split(" ").slice(0,2).join(" "));
+  if(ex.type==="speak"){
+    if(ans==="self")ok=true; // el navegador no puede escuchar: se confía en el niño
+    else{const m=sayMatch(ex.phrase,ans,ex.nm);if(!m.ok){speakMissed(ex,m);return;}ok=true;
+      document.querySelectorAll("#p-body .say-words span").forEach(w=>w.classList.remove("miss"));}
+  }
   else if(ex.type==="choose"||ex.type==="listen")ok=ans===ex.a; // la opción elegida trae su clave exacta (algunas son solo dibujos)
   else ok=norm(ans)===norm(ex.a);
-  if(ex.type==="speak"&&!ok)ok=true; // en la demo se acepta el intento de habla
   if(!ok){ // no se revela la respuesta: lo vuelve a intentar, y a los 3 fallos seguidos recibe una pista
     if(!tries)runBad++; // el ejercicio cuenta como fallado una sola vez
     sfx("bad");
