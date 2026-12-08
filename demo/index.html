@@ -110,7 +110,7 @@ main{max-width:1080px;margin:0 auto;padding:28px 20px 80px}
 .big{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:44px;line-height:1}
 .chips{display:flex;flex-wrap:wrap;gap:10px;min-height:56px}
 .answer{border-bottom:3px solid var(--ink);padding:6px 0 10px;margin-bottom:18px}
-.chip{border:2px solid var(--ink);background:#fff;border-radius:10px;padding:6px 14px;font-weight:700;font-size:19px}
+.chip{border:2px solid var(--ink);background:#fff;border-radius:10px;padding:6px 14px;font-weight:700;font-size:19px;min-height:48px;min-width:48px}
 .chip.used{visibility:hidden}
 .letters .chip{min-width:52px;font-family:"Baloo 2",system-ui,sans-serif;font-size:26px;font-weight:800;text-align:center;padding:4px 10px}
 .pairs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -386,7 +386,8 @@ body:not([data-view=home]) .roles{margin-left:auto;width:auto}
 @media (max-width:760px){.hero3d{height:220px}.home{grid-template-columns:1fr;gap:24px}.home h1{font-size:34px}.access-body{padding:20px 16px}}
 
 /* ---------- mundo de aventura ---------- */
-:root{--sea:#4DB3E6;--sea2:#3A9BD1;--sand:#F7DFA6;--grass:#7CC96A;--grass2:#5DB04F;--wood:#B9773F}
+/* Verde claro solo para el pasto de las islas; --grass sigue siendo el verde de la marca (#2F9E62) */
+:root{--sea:#4DB3E6;--sea2:#3A9BD1;--sand:#F7DFA6;--isle-grass:#7CC96A;--wood:#B9773F}
 #v-kid{margin:-28px calc(50% - 50vw) -80px;padding:28px 20px 80px;min-height:100vh;position:relative;overflow:hidden;
   background:radial-gradient(circle at 20% 10%,rgba(255,255,255,.25) 0 2px,transparent 3px) 0 0/46px 46px,
   repeating-linear-gradient(170deg,transparent 0 38px,rgba(255,255,255,.14) 38px 41px),var(--sea)}
@@ -408,7 +409,7 @@ body:not([data-view=home]) .roles{margin-left:auto;width:auto}
 .grade-title h2{font-size:40px;font-weight:800;-webkit-text-stroke:1.5px var(--ink);paint-order:stroke fill}
 .grade-title span{font-family:"Baloo 2",system-ui,sans-serif;font-weight:600;background:var(--ink);padding:2px 12px;border-radius:999px;font-size:15px;text-shadow:none}
 
-.isle{position:relative;margin:0 auto 46px;width:min(100%,720px);background:var(--grass);border:12px solid var(--sand);
+.isle{position:relative;margin:0 auto 46px;width:min(100%,720px);background:var(--isle-grass);border:12px solid var(--sand);
   border-radius:46% 54% 50% 50% / 14% 16% 12% 14%;box-shadow:0 0 0 3px var(--ink),0 14px 0 3px rgba(30,42,90,.28);padding:22px 20px 26px;
   opacity:0;transform:translateY(40px) scale(.97);transition:opacity .6s,transform .6s cubic-bezier(.2,1.3,.4,1)}
 .isle.in{opacity:1;transform:none}
@@ -637,8 +638,8 @@ body:not([data-view=home]) .roles{margin-left:auto;width:auto}
 .pd-pg{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px dashed var(--rule);font-size:15px}
 .pd-pg:last-child{border-bottom:0}
 .pd-pg .t{flex:1;min-width:0}.pd-pg small{color:var(--muted)}
-.chip{font-size:12px;font-weight:700;border:1.5px solid var(--ink);border-radius:999px;padding:1px 8px;background:#fff;white-space:nowrap}
-.chip.g{background:#D8F0E2}.chip.y{background:#FFF1C7}.chip.r{background:#FCDDE5}
+.pd-chip{font-size:12px;font-weight:700;border:1.5px solid var(--ink);border-radius:999px;padding:1px 8px;background:#fff;white-space:nowrap}
+.pd-chip.g{background:#D8F0E2}.pd-chip.y{background:#FFF1C7}.pd-chip.r{background:#FCDDE5}
 .pd-skill{display:grid;grid-template-columns:110px 1fr 74px;gap:10px;align-items:center;width:100%;margin:4px 0;padding:6px;border:2px solid transparent;border-radius:10px;background:none;text-align:left}
 .pd-skill[aria-pressed=true]{border-color:var(--ink);background:var(--soft)}
 .pd-skill .track{height:16px;border-radius:999px;background:var(--soft);overflow:hidden}
@@ -4100,6 +4101,17 @@ function standPageId(g){
   return order.filter(id=>state.done[id]).pop()||null; // avance viejo sin fecha: la última del camino
 }
 window.standPageId=standPageId;
+/* La base "que sigue" (▶ y flecha): la primera abierta DESPUÉS de la última que terminó en esa isla.
+   Si se saltó alguna y ya no hay más adelante, regresa a la primera que le falta. */
+function nowPageId(g){
+  for(let i=0;i<G[g].units.length;i++){
+    const ps=G[g].units[i].pages,il=isleLocked(g,i);
+    const open=ps.filter(p=>!state.done[p.id]&&!(p.locked||!p.ex||pageTrialLocked(p)||il));
+    if(!open.length)continue;
+    const lastDone=ps.map(p=>!!state.done[p.id]).lastIndexOf(true);
+    return (open.find(p=>ps.indexOf(p)>lastDone)||open[0]).id;}
+  return null;}
+window.nowPageId=nowPageId;
 function renderKid(){
   if(state.nudge&&state.nudge[state.kid]){const m=state.nudge[state.kid];delete state.nudge[state.kid];save();setTimeout(()=>toast("📌 "+m,4000,"warn"),400);}
   const T=trialOn();
@@ -4117,7 +4129,7 @@ function renderKid(){
   if(miss){MB.innerHTML=`<span class="ar" aria-hidden="true">👉</span><span>${miss.all?`Para abrir la <b>Isla ${miss.next+1}</b> te ${miss.pages.length>1?"faltan":"falta"}:`:`En la <b>Isla ${miss.isle+1}</b> te saltaste:`}</span>${miss.pages.map(p=>`<button class="miss-btn" data-id="${p.id}">${p.t}</button>`).join("")}`;
     MB.querySelectorAll(".miss-btn").forEach(b=>b.addEventListener("click",()=>{sfx("tap");openLesson(PAGE[b.dataset.id].p);}));}
   const standId=standPageId(state.grade),meOn=`<span class="me-on">${monoSVG(myAvatar(),74,"mono")}${charSVG(buddy(),34,"bud")}</span>`;
-  let nowSet=false;
+  const nowId=nowPageId(state.grade);
   d.units.forEach((u,i)=>{
     const isle=el("section",{class:"isle"+(u.pages.length?"":" soon")});
     isle.append(el("div",{class:"sign"},`<small>Isla ${i+1}</small><h3>${u.t}</h3>`));
@@ -4138,7 +4150,7 @@ function renderKid(){
     u.pages.forEach((p,j)=>{
       const done=!!state.done[p.id],tl=pageTrialLocked(p),locked=p.locked||!p.ex||tl||!!il;
       let cls="stop"+(done?" done":"")+(locked?" locked":"")+(miss&&miss.ids.includes(p.id)?" missing":"");
-      const isNow=!done&&!locked&&!nowSet;if(isNow){cls+=" now";nowSet=true;}
+      const isNow=p.id===nowId;if(isNow)cls+=" now";
       const st=el("div",{class:cls,style:`left:${pts[j][0]}%;top:${pts[j][1]}px`});
       const b=el("button",{"aria-label":`${p.t}${done?", terminada":locked?", bloqueada":""}`},done?`<svg viewBox="0 0 60 60"><use href="#${p.sticker}"/></svg>`:locked?"🔒":isNow?"▶":String(j+1));
       if(tl&&p.ex){b.title="Se abre con el Plan Familia";b.addEventListener("click",()=>{sfx("bad");trialGate();});}
@@ -4314,6 +4326,11 @@ function renderEx(){
   if(ex.type==="spell"){
     wrap.append(el("div",{class:"prompt"},ex.prompt));
     if(ex.say){wrap.append(el("button",{class:"listen",on:{click:()=>speak(ex.say)}},"Escuchar"));setTimeout(()=>speak(ex.say),300);}
+  }
+  // En 1.º y 2.º los niños casi no leen: "Ordena" trae botón Escuchar con la oración completa
+  if(ex.type==="order"&&orderAudio()){
+    const say=ex.say||ex.words.join(" ");
+    wrap.append(el("button",{class:"listen",on:{click:()=>speak(say)}},"Escuchar"));setTimeout(()=>speak(say),300);
   }
   if(ex.type==="order"||ex.type==="spell"){
     const isSpell=ex.type==="spell";
@@ -5074,7 +5091,7 @@ function renderParent(){
     const ic=pct===100?"✅":ud?"✏️":"○",open=ui===firstOpen;
     return `<div class="pd-unit"><button aria-expanded="${open}" aria-controls="pdu-${ui}"><span aria-hidden="true">${ic}</span><b>Unit ${ui+1} · ${u.t}</b><span class="pd-dots" aria-hidden="true">${up.map(p=>`<i class="${st.best[p.id]?"d":""}"></i>`).join("")}</span><span class="pct">${pct}%</span></button>
       <div class="pd-pages" id="pdu-${ui}"${open?"":" hidden"}>${up.map((p,pi)=>{const e=st.best[p.id],r=e?e.ok/e.n:0;
-        return `<div class="pd-pg"><span aria-hidden="true">${e?"⭐":"○"}</span><span class="t">${pi+1} · ${p.t} <small>· ${p.sk.join(" ")}</small></span>${e?`<span class="chip ${r>=.8?"g":r>=.6?"y":"r"}">${e.ok} de ${e.n}</span>`:'<span class="chip">Pendiente</span>'}</div>`;}).join("")}</div></div>`;}).join("");
+        return `<div class="pd-pg"><span aria-hidden="true">${e?"⭐":"○"}</span><span class="t">${pi+1} · ${p.t} <small>· ${p.sk.join(" ")}</small></span>${e?`<span class="pd-chip ${r>=.8?"g":r>=.6?"y":"r"}">${e.ok} de ${e.n}</span>`:'<span class="chip">Pendiente</span>'}</div>`;}).join("")}</div></div>`;}).join("");
   $("#pd-units").querySelectorAll(".pd-unit>button").forEach(b=>b.addEventListener("click",()=>{const o=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",o);b.nextElementSibling.hidden=!o;}));
   // Lo último que hizo
   const rel=t=>{const d=Math.round((+st.today-new Date(t).setHours(0,0,0,0))/DAY);return d<=0?"Hoy":d===1?"Ayer":new Date(t).toLocaleDateString("es-MX",{weekday:"short",day:"numeric"});};
@@ -5136,7 +5153,7 @@ function rosterRows(){
 }
 function renderRoster(){
   const g=$("#roster-group").value,q=$("#roster-q").value.trim().toLowerCase();
-  $("#roster").innerHTML=rosterRows().filter(r=>(!g||r[1]===g)&&(!q||r[0].toLowerCase().includes(q))).map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[7]!=null&&r[7]>=7?`<span class="chip r">${lastTxt(r[7])}</span>`:lastTxt(r[7])}</td>${r.slice(3,7).map(v=>`<td>${typeof v==="number"?lv(v):'<span style="color:var(--muted)">Sin práctica</span>'}</td>`).join("")}</tr>`).join("")||`<tr><td colspan="8" style="color:var(--muted)">No hay alumnos con ese nombre.</td></tr>`;
+  $("#roster").innerHTML=rosterRows().filter(r=>(!g||r[1]===g)&&(!q||r[0].toLowerCase().includes(q))).map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[7]!=null&&r[7]>=7?`<span class="pd-chip r">${lastTxt(r[7])}</span>`:lastTxt(r[7])}</td>${r.slice(3,7).map(v=>`<td>${typeof v==="number"?lv(v):'<span style="color:var(--muted)">Sin práctica</span>'}</td>`).join("")}</tr>`).join("")||`<tr><td colspan="8" style="color:var(--muted)">No hay alumnos con ese nombre.</td></tr>`;
 }
 $("#roster-group").addEventListener("change",renderRoster);
 $("#roster-q").addEventListener("input",renderRoster);
@@ -5185,7 +5202,7 @@ function renderAdmin(){
     .map(([i,t,b,to])=>`<div class="ad-alert"><span aria-hidden="true">${i}</span><span class="t">${t}</span><button class="ad-btn" data-to="${to}">${b}</button></div>`).join("");
   $("#ad-alerts").querySelectorAll("[data-to]").forEach(b=>b.addEventListener("click",()=>{const t=b.dataset.to;if(t.startsWith("g:"))goGroup(t.slice(2));else adTab(t);}));
   $("#ad-money").innerHTML=`<span>${PAYING} suscripciones × $${PRICE}</span><b>${money(total)}</b><span>IVA 16 % incluido</span><b>${money(iva)}</b><span>Comisiones de cobro (aprox. 3.6 %)</span><b>−${money(fee)}</b><span class="tot">Queda para Bright Minds</span><b class="tot">${money(total-iva-fee)}</b>`;
-  const payChip=p=>`<span class="chip ${p==="Al día"?"g":p==="Vencido"?"r":"y"}">${p}</span>`;
+  const payChip=p=>`<span class="pd-chip ${p==="Al día"?"g":p==="Vencido"?"r":"y"}">${p}</span>`;
   const kidPins=(f,ph)=>f.kids.map(k=>{const msg=encodeURIComponent(`Hola, soy Miss Esmeralda. La clave de dibujos de ${firstName(k.name)} para entrar a Bright Minds en Casa es: ${(k.pin||[]).join(" ")}`);
     return `<div class="ad-pin"><span>${firstName(k.name)}</span>${k.pin?pinShow(k.pin):'<span style="color:var(--muted)">Sin clave</span>'}${k.pin?`<a class="ad-btn" target="_blank" rel="noopener" href="https://wa.me/52${ph}?text=${msg}" aria-label="Mandar la clave de ${firstName(k.name)} por WhatsApp">Mandar</a>`:""}</div>`;}).join("");
   $("#adm-families").innerHTML=fams.map(f=>`<tr><td>${f.parent.name}</td><td>${f.parent.phone}</td><td>${kidPins(f,f.parent.phone)}</td><td>${f.kids.map(k=>k.group).join(", ")}</td><td>${payChip("Prueba · demo")}</td></tr>`).join("")+
@@ -5584,7 +5601,11 @@ renderEx=function(){renderExBase();armHint();};
 // Cada letra que toca el niño se oye ("Escucha y deletrea" y "Ordena las letras")
 $("#p-body").addEventListener("click",e=>{
   const c=e.target.closest(".chips:not(.answer) .chip");
-  if(c&&L&&!checked&&L.ex[idx].type==="spell")speak(c.textContent.toUpperCase()+".");});
+  if(!c||!L||checked)return;
+  const t=L.ex[idx].type;
+  if(t==="spell")speak(c.textContent.toUpperCase()+".");
+  else if(t==="order"&&orderAudio())speak(c.textContent); // en 1.º y 2.º cada palabra de "Ordena" se oye
+});
 /* ---- Al acertar: se oye la palabra deletreada y luego completa (D-O-G… DOG!) ----
    En 1.º a 4.º pasa en todo ejercicio cuya respuesta es una palabra en inglés; si es una frase, se dice completa.
    Las respuestas en español no se leen con la voz en inglés. */
@@ -5599,6 +5620,8 @@ function isEnglish(t){t=String(t||"");if(/[áéíóúñ¿¡]/i.test(t))return fa
   const ws=t.toLowerCase().replace(/[^a-z' ]/g," ").split(/\s+/).filter(Boolean);
   return ws.length>0&&ws.every(w=>!ESP.has(w))&&ws.some(w=>ENG.has(w))&&ws.every(w=>ENG.has(w)||w.length>2);}
 const lessonGrade=()=>{const m=L&&String(L.id).match(/^g(\d)/);return m?+m[1]:state.grade;};
+const ORDER_AUDIO_UPTO=2; // grados con audio en "Ordena"
+function orderAudio(){const ex=L&&L.ex[idx];return !!ex&&lessonGrade()<=ORDER_AUDIO_UPTO&&isEnglish(ex.say||(ex.words||[]).join(" "));}
 const oneWord=t=>/^[A-Za-z]{1,12}$/.test(String(t||"").replace(/[!?.,]+$/,""));
 const spellDash=w=>w.toUpperCase().replace(/[^A-Z]/g,"").split("").join("-");
 // Dice la respuesta: deletreada y completa si es una palabra (en 1.º a 4.º), o completa si es frase. Regresa el texto para la pantalla.
