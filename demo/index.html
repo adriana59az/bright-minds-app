@@ -4240,27 +4240,49 @@ function unlockAudio(){
   try{const u=new SpeechSynthesisUtterance(" ");u.volume=0;speechSynthesis.speak(u);}catch(e){}
 }
 ["pointerdown","touchend","keydown"].forEach(t=>document.addEventListener(t,unlockAudio,{capture:true,passive:true}));
+/* Deletreo despacio: "D. O. G. Dog!" ya no se manda de un jalón (la voz lo decía muy rápido).
+   Cada letra se dice sola, un poco más lenta, con una pausa entre letras; luego la palabra completa.
+   Pasa en todos lados donde se deletrea (juegos, "Escucha y deletrea", respuestas y contenido como "C, A, T. Cat.").
+   Ajuste: SPELL_GAP es la pausa después de cada letra (con lo que dura la letra, queda ~0.8 s de una a otra). */
+const SPELL_RATE=.8,SPELL_GAP=350,SPELL_WORD_GAP=600;
+let saySeq=0;
+function spellParts(t){
+  const m=String(t).match(/^\s*((?:[A-Z][.,-]\s*){2,})(.*)$/);
+  if(!m)return null;
+  const parts=m[1].match(/[A-Z]/g).map((c,i,a)=>({t:c+".",rate:SPELL_RATE,gap:i<a.length-1?SPELL_GAP:SPELL_WORD_GAP}));
+  if(m[2].trim())parts.push({t:m[2].trim()});
+  return parts;}
+// Calla la voz y corta un deletreo que vaya a la mitad
+function hush(){saySeq++;clearTimeout(sayTimer);try{speechSynthesis.cancel()}catch(e){}}
 function speak(t){
   if(!t)return;
   if(!TTS){voiceHelp();return;}
+  const parts=spellParts(t)||[{t}],my=++saySeq;
   try{
     clearTimeout(sayTimer);
     if(speechSynthesis.paused)speechSynthesis.resume();
     const busy=speechSynthesis.speaking||speechSynthesis.pending;
     if(busy)speechSynthesis.cancel();
-    const go=()=>{
-      const u=new SpeechSynthesisUtterance(t);
+    const go=i=>{
+      if(my!==saySeq)return;
+      const p=parts[i],u=new SpeechSynthesisUtterance(p.t);
       if(!enVoice)pickVoice();
       u.lang="en-US";if(enVoice){try{u.voice=enVoice;u.lang=enVoice.lang.replace("_","-");}catch(e){}}
-      u.rate=.85;
-      let started=false;
-      u.onstart=()=>{started=true;};
-      u.onerror=e=>{if(e.error!=="interrupted"&&e.error!=="canceled")voiceHelp();};
+      u.rate=p.rate||.85;
+      let started=false,done=false;
+      // Al terminar una parte, espera la pausa y dice la siguiente
+      const next=()=>{if(done||my!==saySeq)return;done=true;clearTimeout(sayTimer);
+        if(i+1<parts.length)sayTimer=setTimeout(()=>go(i+1),p.gap||0);};
+      u.onstart=()=>{started=true;
+        // Algunos Android no avisan cuando termina: si pasan 2.5 s, sigue con la que va
+        if(i+1<parts.length)setTimeout(next,2500);};
+      u.onend=next;
+      u.onerror=e=>{done=true;if(e.error!=="interrupted"&&e.error!=="canceled")voiceHelp();};
       sayUtt=u; // si no se guarda, Chrome a veces la borra antes de terminar
       speechSynthesis.speak(u);
-      setTimeout(()=>{if(!started&&sayUtt===u&&!speechSynthesis.speaking)voiceHelp();},4000);
+      if(i===0)setTimeout(()=>{if(!started&&sayUtt===u&&!speechSynthesis.speaking)voiceHelp();},4000);
     };
-    if(busy)sayTimer=setTimeout(go,150);else go();
+    if(busy)sayTimer=setTimeout(()=>go(0),150);else go(0);
   }catch(e){voiceHelp();}
 }
 let runT0=0,runBad=0,runSaid="";
@@ -4273,7 +4295,7 @@ function openLesson(p){
   if(pageTrialLocked(p))return trialGate();
   const il=pageIsleLock(p);if(il)return isleLockToast(il);
   L=withName(p);idx=0;runT0=Date.now();runBad=0;runSaid="";lastFocus=document.activeElement;$("#player").classList.add("on");renderEx();$("#p-close").focus();}
-function closeLesson(){$("#player").classList.remove("on");clearTimeout(sayTimer);try{speechSynthesis.cancel()}catch(e){};L=null;renderKid();if(lastFocus)lastFocus.focus();}
+function closeLesson(){$("#player").classList.remove("on");hush();L=null;renderKid();if(lastFocus)lastFocus.focus();}
 $("#p-close").addEventListener("click",closeLesson);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&L)closeLesson();});
 const KIND={listen:"Listening",choose:"Reading",match:"Reading",order:"Writing",spell:"Writing",speak:"Speaking"};
@@ -5632,7 +5654,7 @@ function openGame(kind){
   $("#vgame").classList.add("on");vgScore();
   if(kind==="memo")memoStart();else{VG.list=pickWords(kind==="spell"?8:6);vgRound();}
   $("#vg-close").focus();}
-function closeGame(){$("#vgame").classList.remove("on");try{speechSynthesis.cancel()}catch(e){};VG=null;renderWords();if(vgFocus)vgFocus.focus();}
+function closeGame(){$("#vgame").classList.remove("on");hush();VG=null;renderWords();if(vgFocus)vgFocus.focus();}
 function vgScore(){$("#vg-score").textContent="⭐ "+Object.keys(state.words||{}).length+" palabras";}
 function vgLearn(w){if(learnWord(w))VG.learned.push(w);vgScore();}
 function vgBar(x){$("#vg-bar").style.width=Math.round(x*100)+"%";}
