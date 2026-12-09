@@ -351,7 +351,6 @@ function init() {
       tube.scale.y = 0.18; tube.position.y = TOP * 0.82 + 0.05; g.add(tube);
     }
     const nowId = typeof window.nowPageId === 'function' ? window.nowPageId(state.grade) : null;
-    const miss = typeof window.missingPages === 'function' ? window.missingPages(state.grade) : null, missing = miss ? miss.ids : [];
     const il = typeof window.isleLocked === 'function' ? window.isleLocked(state.grade, i) : 0; // isla cerrada hasta terminar la anterior
     stops.forEach((p, j) => {
       const done = !!state.done[p.id], trial = typeof pageTrialLocked === 'function' && pageTrialLocked(p), locked = !!(p.locked || !p.ex || trial || il);
@@ -372,8 +371,8 @@ function init() {
       pads.push(top, base);
       g.add(pad);
       if (kind === 'now') nowPad = pad;
-      // flecha en la que sigue; si ya casi termina la isla (3 o menos), también en las que le faltan
-      if (!locked && !done && !p.special && (kind === 'now' || (miss && miss.all && missing.includes(p.id)))) {
+      // una sola flecha en todo el mapa: en la que sigue de la última que terminó
+      if (kind === 'now') {
         const a = arrow(); a.scale.setScalar(1.3); a.position.set(pad.position.x, pad.position.y + 1.45, pad.position.z); a.userData.base = a.position.y; a.userData.pad = pad; g.add(a); arrows.push(a);
       }
       if (p.id === standId) standPad = pad;
@@ -406,12 +405,14 @@ function init() {
     planHop();
   }
 
-  /* Salto del muñequito: si resolvió una base nueva, brinca desde donde estaba, pasando por las bases de en medio */
+  /* Salto del muñequito: se para en la base que sigue (la de la flecha). Cuando termina una lección,
+     brinca desde donde estaba a la nueva que sigue, pasando por las bases de en medio.
+     Si ya terminó todo, se queda en la última que resolvió. */
   function planHop() {
-    const at = standPad || nowPad; hop = null;
+    const at = nowPad || standPad; hop = null;
     if (!at) { lastStand = null; return; }
     world.updateMatrixWorld(true);
-    const key = state.kid + '|' + state.grade, id = standPad ? standId : null;
+    const key = state.kid + '|' + state.grade, id = at.userData.page.id;
     const here = { key, id, isle: isles.indexOf(at.parent), j: at.userData.j, pos: at.getWorldPosition(new THREE.Vector3()) };
     const before = lastStand; lastStand = here;
     if (!before || before.key !== key || before.id === id || still) return;
@@ -546,7 +547,7 @@ function init() {
       }
     }
     sunLight.position.set(controls.target.x + 9, 16, 8); sunLight.target.position.copy(controls.target);
-    const at = standPad || nowPad;
+    const at = nowPad || standPad;
     if (briObj && hop) {
       const k = Math.max(0, (performance.now() - hop.t0) / hop.seg), n = hop.path.length - 1, i = Math.min(n - 1, Math.floor(k)), f = Math.min(1, k - i);
       const a = hop.path[i], b = hop.path[i + 1];
