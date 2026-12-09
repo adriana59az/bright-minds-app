@@ -317,7 +317,12 @@ def revisar_hablar(b, fallas):
     casos = [("Stand up, please!", "stand up", False),
              ("Hello! My name is Sam. I'm seven years old.", "hello my name is Sam I am 7 years old", True),
              ("My favourite season is spring. I like flowers.", "my favorite season is spring I like flowers", True),
-             ("I can ride a bike but I can't play the piano.", "I can ride a bike but I can play the piano", False)]
+             ("I can ride a bike but I can't play the piano.", "I can ride a bike but I can play the piano", False),
+             # Una palabra de contenido distinta no pasa; una palabra chiquita sí se perdona
+             ("I usually play football, but today I'm reading.", "I usually play football but today I'm breathing", False),
+             ("I usually play football, but today I'm reading.", "I usually play football today I'm reading", True),
+             ("I usually play football, but today I'm reading.", "I usually play football but today I reading", True),
+             ("My favourite season is spring. I like flowers.", "my favorite season is summer I like flowers", False)]
     for frase, oido, bien in casos:
         if pg.evaluate("([f, h]) => sayMatch(f, [h]).ok", [frase, oido]) != bien:
             fallas.append(f"Hablar: {oido!r} para {frase!r} debería {'pasar' if bien else 'no pasar'}")
