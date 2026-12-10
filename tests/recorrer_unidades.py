@@ -178,10 +178,12 @@ def revisar_prueba(b, fallas):
     pg.locator(".isle").nth(1).locator(".stop button").nth(0).click()
     if pg.is_visible("#player") or "Isla 1" not in pg.text_content("#toast"):
         fallas.append("Islas: la isla 2 se abrió sin terminar la isla 1")
-    # Mateo se saltó las 3 primeras: el aviso y las flechas le dicen cuáles le faltan
-    if not pg.is_visible("#isle-miss") or "Good morning!" not in pg.inner_text("#isle-miss") \
-            or pg.locator(".isle").nth(0).locator(".stop.missing").count() != 3:
-        fallas.append("Islas: no se señalan las bases que Mateo se saltó")
+    # Mateo se saltó las 3 primeras: el aviso nombra solo UNA (la primera que se saltó)
+    # y en todo el mapa hay una sola flecha, en la base que sigue
+    aviso = pg.inner_text("#isle-miss") if pg.is_visible("#isle-miss") else ""
+    if "Good morning!" not in aviso or pg.locator("#isle-miss .miss-btn").count() != 1 \
+            or pg.locator(".stop.missing").count() != 1:
+        fallas.append("Islas: el aviso o la flecha no señalan solo la que sigue a Mateo")
     # Las actividades dicen el nombre del niño que entró, no "Sofi"
     pid = pg.evaluate("""Object.keys(PAGE).find(id => JSON.stringify(PAGE[id].p).includes('{name}'))""")
     pg.evaluate(f"openLesson(PAGE['{pid}'].p)")
@@ -189,9 +191,11 @@ def revisar_prueba(b, fallas):
     if "{name}" in texto or "My name is Mateo" not in texto:
         fallas.append(f"Nombre: en {pid} no se cambió {{name}} por Mateo")
     pg.evaluate("closeLesson()")
-    # El muñequito se para en la última base que resolvió, no en la primera pendiente
-    if pg.evaluate("standPageId(1)") != "g1u1p4" or not pg.locator(".isle").nth(0).locator(".stop").nth(3).locator(".me-on").count():
-        fallas.append("Muñequito: no quedó parado en la última base que resolvió Mateo (g1u1p4)")
+    # El muñequito se para en la base que sigue de la última que resolvió (la de la flecha)
+    sigue = pg.locator(".isle").nth(0).locator(".stop").nth(4)
+    if pg.evaluate("nowPageId(1)") != "g1u1p5" or not sigue.locator(".me-on").count() \
+            or "missing" not in (sigue.get_attribute("class") or "") or pg.locator(".me-on").count() != 1:
+        fallas.append("Muñequito: no quedó parado en la base que sigue a Mateo (g1u1p5) con la flecha")
     # Recargar la página (como cerrar y abrir el navegador) y volver a entrar como Ana
     pg.reload()
     pg.click("#ch-kid")
