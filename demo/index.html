@@ -4256,8 +4256,9 @@ function unlockAudio(){
 /* Deletreo despacio: "D. O. G. Dog!" ya no se manda de un jalón (la voz lo decía muy rápido).
    Cada letra se dice sola, un poco más lenta, con una pausa entre letras; luego la palabra completa.
    Pasa en todos lados donde se deletrea (juegos, "Escucha y deletrea", respuestas y contenido como "C, A, T. Cat.").
-   Ajuste: SPELL_GAP es la pausa después de cada letra (con lo que dura la letra, queda ~0.8 s de una a otra). */
-const SPELL_RATE=.8,SPELL_GAP=350,SPELL_WORD_GAP=600;
+   Ajuste: SPELL_GAP es la pausa después de cada letra (con lo que dura la letra, queda ~0.5 s de una a otra).
+   2026-12-09: antes era .8 / 350 ms / 600 ms y se sentía demasiado lento; esto es un punto intermedio. */
+const SPELL_RATE=.9,SPELL_GAP=120,SPELL_WORD_GAP=350;
 let saySeq=0;
 function spellParts(t){
   const m=String(t).match(/^\s*((?:[A-Z][.,-]\s*){2,})(.*)$/);
@@ -4267,6 +4268,8 @@ function spellParts(t){
   return parts;}
 // Calla la voz y corta un deletreo que vaya a la mitad
 function hush(){saySeq++;clearTimeout(sayTimer);try{speechSynthesis.cancel()}catch(e){}}
+// Dice algo después de una pausa, pero no si mientras tanto se cambió de ejercicio (hush) o ya habló otra cosa
+function speakSoon(t,ms){const s=saySeq;setTimeout(()=>{if(s===saySeq)speak(t);},ms);}
 function speak(t){
   if(!t)return;
   if(!TTS){voiceHelp();return;}
@@ -4343,20 +4346,20 @@ function renderEx(){
     const btn=el("button",{class:"listen",on:{click:()=>speak(ex.say)}},`<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#1E2A5A"/><path d="M16 8a5 5 0 0 1 0 8M18.5 5.5a8.5 8.5 0 0 1 0 13" fill="none" stroke="#1E2A5A" stroke-width="2" stroke-linecap="round"/></svg> Escuchar`);
     const cap=emCaption(ex);
     wrap.append(btn);wrap.append(options(ex.opts.map(o=>({k:o.k,html:o.img?`<svg width="96" height="72"><use href="#${o.img}"/></svg>${o.k}`:o.sw?`<span class="swatch" style="background:${o.sw}"></span>`:o.em?`<span class="emo" aria-hidden="true">${o.em}</span>${cap?`<span class="cap" aria-hidden="true">${o.k}</span>`:""}`:o.big?`<span class="big">${o.k}</span>`:o.k,label:(o.sw||o.em)?o.k:null}))));
-    setTimeout(()=>speak(ex.say),300);
+    speakSoon(ex.say,300);
   }
   if(ex.type==="choose"){
     wrap.append(el("div",{class:"prompt"},ex.prompt));
-    if(ex.say){wrap.append(el("button",{class:"listen",on:{click:()=>speak(ex.say)}},"Escuchar"));setTimeout(()=>speak(ex.say),300);}
+    if(ex.say){wrap.append(el("button",{class:"listen",on:{click:()=>speak(ex.say)}},"Escuchar"));speakSoon(ex.say,300);}
     wrap.append(options(ex.opts.map(o=>({k:o,html:o}))));}
   if(ex.type==="spell"){
     wrap.append(el("div",{class:"prompt"},ex.prompt));
-    if(ex.say){wrap.append(el("button",{class:"listen",on:{click:()=>speak(ex.say)}},"Escuchar"));setTimeout(()=>speak(ex.say),300);}
+    if(ex.say){wrap.append(el("button",{class:"listen",on:{click:()=>speak(ex.say)}},"Escuchar"));speakSoon(ex.say,300);}
   }
   // En 1.º y 2.º los niños casi no leen: "Ordena" trae botón Escuchar con la oración completa
   if(ex.type==="order"&&orderAudio()){
     const say=ex.say||ex.words.join(" ");
-    wrap.append(el("button",{class:"listen",on:{click:()=>speak(say)}},"Escuchar"));setTimeout(()=>speak(say),300);
+    wrap.append(el("button",{class:"listen",on:{click:()=>speak(say)}},"Escuchar"));speakSoon(say,300);
   }
   if(ex.type==="order"||ex.type==="spell"){
     const isSpell=ex.type==="spell";
@@ -4432,15 +4435,18 @@ const norm=s=>s.toLowerCase().replace(/[^a-z' ]/g,"").replace(/\s+/g," ").trim()
 /* ---- Revisar lo que dijo el niño (Speaking) ----
    Se compara palabra por palabra lo que escuchó el navegador con la frase. Da igual:
    mayúsculas, puntuación, contracciones (it's = it is), números (7 = seven), favorite/favourite
-   y una letra de diferencia en palabras largas. Desde 4 palabras se perdona 1 palabra distinta o de menos;
-   las frases cortas (3 palabras o menos) tienen que salir completas. Nunca se perdona que falte
-   "not", "no" o "never", porque cambian el sentido. El nombre del niño no se califica. */
+   y una letra de diferencia en palabras largas. Desde 4 palabras se perdona 1 palabra de más, o 1 palabra
+   chiquita (a, the, is, my…, ver SAY_SMALL) distinta o de menos; una palabra de contenido distinta nunca pasa
+   ("today I'm breathing" no vale por "today I'm reading"). Las frases cortas (3 palabras o menos) tienen que
+   salir completas. "not", "no" y "never" no están en SAY_SMALL: si faltan, no pasa. El nombre del niño no se califica. */
 const NUM1=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"],
   NUM10=["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
 const numWords=n=>{n=+n;return n<20?NUM1[n]:n<100?NUM10[n/10|0]+(n%10?" "+NUM1[n%10]:""):n===100?"one hundred":String(n);};
 const SAY_SAME={favorite:"favourite",color:"colour",colors:"colours",gray:"grey",mom:"mum",okay:"ok",tshirt:"t shirt",cannot:"can not","can't":"can not","won't":"will not","let's":"let us"};
-const SAY_KEY=new Set(["not","no","never"]); // si falta una de estas, la frase dice lo contrario
 const SAY_FILLER=new Set(["um","uh","umm","uhm","er","erm","hmm","mm"]);
+// Palabras chiquitas que el reconocedor de voz suele comerse o cambiar. Solo estas se perdonan;
+// si la palabra distinta es de contenido (reading → breathing) la frase no pasa.
+const SAY_SMALL=new Set("a an the is am are was were be to and but or of in on at for with from by my your his her its our their it i you he she we they me him us them this that do does did so too up".split(" "));
 function sayTokens(s){
   const out=[];
   String(s||"").replace(/[’‘`´]/g,"'").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase()
@@ -4474,8 +4480,9 @@ function sayMatch(phrase,alts,name){
       if(j>0&&D[i][j]===D[i-1][j-1]+(e.wild||sameWord(e.w,H[j-1])?0:1)){if(!(e.wild||sameWord(e.w,H[j-1])))miss.add(e.i);i--;j--;}
       else if(D[i][j]===D[i-1][j]+(e.wild?0:1)){if(!e.wild)miss.add(e.i);i--;}
       else j--;}
-    const r={ok:D[n][m]<=allow&&!E.some(e=>SAY_KEY.has(e.w)&&miss.has(e.i)),err:D[n][m],heard:String(heard||"").trim(),miss};
-    if(!best||r.err<best.err)best=r;});
+    const missed=E.filter(e=>!e.wild&&miss.has(e.i));
+    const r={ok:D[n][m]<=allow&&missed.every(e=>SAY_SMALL.has(e.w)),err:D[n][m],heard:String(heard||"").trim(),miss};
+    if(!best||r.ok&&!best.ok||r.ok===best.ok&&r.err<best.err)best=r;});
   return best||{ok:false,err:E.length,heard:"",miss:new Set(E.map(t=>t.i))};
 }
 const SPEAK_PASS=3; // al tercer intento que no sale, se le deja seguir para no frustrarlo
@@ -5710,7 +5717,7 @@ function missed(msg){
 }
 // Cada pregunta nueva arranca el reloj de la pista
 const renderExBase=renderEx;
-renderEx=function(){renderExBase();armHint();};
+renderEx=function(){hush();renderExBase();armHint();}; // al pasar a otro ejercicio se calla la voz del anterior
 // Cada letra que toca el niño se oye ("Escucha y deletrea" y "Ordena las letras")
 $("#p-body").addEventListener("click",e=>{
   const c=e.target.closest(".chips:not(.answer) .chip");
@@ -5742,9 +5749,9 @@ function sayAnswer(t,forceSpell){
   t=String(t||"").trim();if(!t||!isEnglish(t)&&!forceSpell)return "";
   const w=t.replace(/[!?.,]+$/,"");
   if(oneWord(w)&&(forceSpell||lessonGrade()<=SPELL_UPTO)){
-    setTimeout(()=>speak(w.length>1?spellText(w)+" "+w+"!":w.toUpperCase()+"."),400);
+    speakSoon(w.length>1?spellText(w)+" "+w+"!":w.toUpperCase()+".",400);
     return w.length>1?`${spellDash(w)} · ${w.toUpperCase()}`:"";}
-  setTimeout(()=>speak(t),400);return "";
+  speakSoon(t,400);return "";
 }
 $("#p-check").addEventListener("click",()=>{
   if(!L||wasChecked||!checked)return;
@@ -5807,7 +5814,7 @@ function vgRound(){
   const B=$("#vg-body");vgBar(VG.i/VG.list.length);
   if(VG.i>=VG.list.length)return vgEnd();
   const v=VG.list[VG.i],next=el("button",{class:"btn",style:"margin-top:18px"},VG.i===VG.list.length-1?"Terminar":"Siguiente");
-  next.addEventListener("click",()=>{VG.i++;vgRound();});
+  next.addEventListener("click",()=>{hush();VG.i++;vgRound();});
   const say=()=>speak(spellText(v.w));
   B.innerHTML="";
   if(VG.kind==="spell"){
